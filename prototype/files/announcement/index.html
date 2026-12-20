@@ -1,0 +1,55 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>The announcement · Project K</title>
+<style>
+@font-face{font-family:ink;src:url(../visitor-italic.ttf)}
+@font-face{font-family:book;src:url(../ninth-serif.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#eeeadd;color:#221e1c;font-family:book,serif}
+main{width:min(90%,840px);margin:4vh auto 12vh;container-type:inline-size}
+header,footer,b,small,button,em{font:600 11px/1.4 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase}
+header,footer,.head{display:flex;justify-content:space-between;align-items:center}
+header,footer{padding:10px 0;border-bottom:1px solid}button{font:inherit;background:none;border:none;color:inherit;cursor:pointer;padding:10px 0}
+h1{font:normal clamp(33px,6.6cqw,58px)/1 ink;margin:0}.head{margin:4cqw 0 5cqw}
+section{position:relative;display:flex;flex-direction:row-reverse;gap:2cqw;margin-bottom:2.4cqw}
+figure{position:relative;margin:0;flex:1;min-width:0;background:#151513;box-shadow:0 0 0 2px #191713;isolation:isolate}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+.start figure{height:33cqw}
+b{position:absolute;top:0;right:0;padding:5px 9px;background:#7c2436;color:#fff7e5;z-index:2}
+p{margin:0;font:normal clamp(19px,2.7cqw,24px)/1.14 book;letter-spacing:.01em;text-wrap:pretty;background:#fffaf0;color:#161615;padding:.56em .72em;box-shadow:0 0 0 1.5px #181615,2px 3px 0 #19181360;max-width:90%;width:fit-content;position:relative}
+small{display:block;margin-bottom:5px;font-size:clamp(10px,1.33cqw,12px);color:#81263c}
+.f{background:#e1ebdf;align-self:flex-end}.f small{color:#274739}
+.start p{position:absolute;bottom:6%;left:4%}.start .f{left:auto;right:4%}
+.story{display:block}.story figure{height:35cqw}.story p{position:absolute;right:3%;bottom:10%;max-width:39%;font-size:clamp(22px,3.8cqw,35px);transform:rotate(-1.5deg)}
+.story .look{height:24cqw;width:86%;margin:-2cqw auto 5cqw;transform:rotate(-1deg);box-shadow:0 0 0 2px #111,0 0 0 8px #eeeadd}
+.end figure{display:flex;flex-direction:column;justify-content:space-between;gap:3cqw;padding:5cqw 2cqw 2cqw;min-height:32cqw}
+.end p{max-width:95%}.end figure:last-child p:last-child{font-family:ink;font-size:clamp(24px,3.9cqw,34px)}
+footer{margin-top:5cqw;border-top:1px solid;border-bottom:0}
+@media(max-width:620px){
+main{width:91%;margin-top:1vh}header,footer{font-size:10px;letter-spacing:.04em}.head{margin:8cqw 0}
+section{gap:2.7cqw;margin-bottom:4cqw}.start figure{height:67cqw}
+p{font-size:clamp(17px,4.8cqw,21px);padding:9px;line-height:1.08}small{font-size:9px;letter-spacing:.03em}
+.story figure{height:71cqw}.story p{max-width:66%;bottom:3%;font-size:22px}
+.story .look{margin:4cqw auto 7cqw;height:35cqw;width:96%;box-shadow:0 0 0 2px #171411}
+.end figure{padding:10cqw 1.8cqw 3cqw;gap:6cqw;min-height:75cqw}.end p{max-width:100%}
+b{font-size:10px;padding:4px 6px}}
+.start figure{height:41cqw}.start figure:first-child p{left:auto;right:4%;max-width:72%}
+@media(min-width:621px){.end figure:last-child p:last-child{margin-bottom:-4cqw}.end{margin-bottom:7cqw}}
+@media(max-width:620px){.start figure:first-child p{max-width:92%}}.end figure{min-height:46cqw;padding-top:4cqw}.end figure:last-child p:first-of-type{align-self:flex-end}
+.end figure:last-child p:last-child{align-self:flex-start}
+.f{background:#f1f0e7}b{background:#372b2b}footer a{color:inherit}
+@media(max-width:620px){.start figure{height:72cqw}.end figure{min-height:107cqw;padding-top:10cqw}.end p{font-size:clamp(16px,4.6cqw,21px)}.end figure:last-child p:last-child{font-size:22px}}
+</style>
+<main><header><button id="return">↶ Desk</button><span>28 Nov 2026</span><button id=motion>Still frames</button></header>
+<div class=head><h1>The announcement</h1></div>
+<section class=start>
+<figure><b>01</b><canvas id=phone aria-label="Kruti reads her phone beside the window."></canvas><p><small>Kruti · 18:08</small>Forget my name and enjoy ur life</p></figure>
+<figure><b>02</b><canvas id=rain></canvas><p class=f><small>Faiz · 18:21</small>Why what happened? May ik?</p></figure>
+</section>
+<section class=story>
+<figure><b>03</b><canvas id=read aria-label="Faiz looks down at his phone."></canvas><p><small>Kruti · 18:21</small>Daddy got transferred back to mumbai</p></figure>
+<figure class=look><canvas id=eyes aria-label="His brows draw together behind his glasses."></canvas></figure>
+</section>
+<section class=end>
+<figure><b>04</b><canvas id=hand></canvas><p class=f><small>Faiz · 18:22</small>Can't u stay behind with ur mom?</p><p><small>Kruti · 18:22</small>He is saying no</p></figure>
+<figure><b>05</b><canvas id=book aria-label="Kruti rests her cheek in her hand."></canvas><p class=f><small>Faiz · 18:37</small>No I'm saying ki you'll stay</p><p><small>Kruti · 18:37</small>I don't want to go</p></figure>
+</section><footer>28 November<button id=again>↑ Read again</button></footer></main>
+<script src=graphite.js></script><script src=scene.js></script></html>

@@ -1,3 +1,27 @@
+function graphite(g,id){
+ // Local strokes on page folds, cloth, shadow edges and the sides of the desk.
+ const masks=[
+ ['M0 0H710L205 310L0 365Z M0 706Q405 561 828 788Q1240 652 1672 570V941H0Z M874 441L1133 374L1012 657Z',-.49],
+ ['M0 789L337 514L628 647L679 909H0Z M0 0H690V124L409 88L47 223Z M721 714L1560 583L1672 943H768Z',.71],
+ ['M0 0H370L589 353L0 881Z M1420 0H1672V941L1280 745L1522 377Z',-.76],
+ ['M0 0H437L396 334L118 548L0 591Z M1162 0H1672V941H915L1220 449Z M0 941V716L530 676L832 764L569 941Z',-.44],
+ ['M0 0H305L236 220L0 319Z M133 528L230 272L380 207L506 365L322 454Z M986 362H1536V539H1160Z M0 550H330L177 1019H0Z',-.61],
+ ['M0 0H278L211 512L383 839H0Z M623 0H887V887H571L709 569L776 201Z M887 0H1097L990 595L1177 887H887Z M1607 0H1774V887H1638L1545 476Z',.69]]
+ const [outline,angle]=masks[id]
+ let seed=1234,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ g.save();g.clip(new Path2D(outline));g.globalCompositeOperation='source-over'
+ for(const [a,spacing] of [[angle,6],[angle+1.34,13]]){
+  g.save();g.translate(840,470);g.rotate(a)
+  for(let y=-1080;y<1080;y+=spacing+rand()*2){
+   for(let x=-1100;x<1100;){
+    let n=31+rand()*124
+    g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+n*.58,y+rand()*5-2,x+n,y-2+rand()*4)
+    g.strokeStyle=rand()<.23?'rgba(255,249,223,.18)':'rgba(16,13,11,.29)'
+    g.lineWidth=.6+rand()*1.4;g.stroke();x+=n+rand()*11
+   }
+  }g.restore()
+ }g.restore()
+}
 (async()=>{
 'use strict'
 const host=document.querySelector('#visitor'),reader=document.querySelector('main')
@@ -41,6 +65,7 @@ main,article{width:89vw}header,footer,button{font-size:10px}h1{margin:7cqw 0}
 :host(.still) *{transition:none!important}
 #after{position:fixed;inset:0;background:#080807;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;z-index:20;outline:0}
 #flight{z-index:21}#room{overflow:visible}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:24;background:#eeeadd}
 </style>
 <main><header><button id=albumBack>← Album &nbsp; / &nbsp; <b>IX</b></button><button id=motion>Still frames</button></header>
 <h1>The ninth photograph</h1>
@@ -49,7 +74,7 @@ main,article{width:89vw}header,footer,button{font-size:10px}h1{margin:7cqw 0}
 <button id=photo aria-label="Enter the photograph"><span class=print><canvas id=print></canvas></span><i aria-hidden=true>↗</i></button></section>
 <footer><i>IX</i><span>01 &nbsp; / &nbsp; 02</span></footer></main>
 <div id=after tabindex="-1" hidden><div id=black><div id=words></div><button id=down>Scroll ↓</button></div>
-<article><header>28 November 2026<button id=back>↶ The dare</button></header><section id=room><canvas aria-label="Rain streaks the window" id=rain></canvas><canvas id=cup></canvas><canvas id=desk></canvas><canvas aria-label="The phone lights up with a notification" id=phone></canvas></section><footer>IX<span>02 &nbsp; / &nbsp; 02</span></footer></article></div>
+<article><header>28 November 2026<button id=back>↶ The dare</button></header><section id=room><canvas aria-label="Rain streaks the window" id=rain></canvas><canvas id=cup></canvas><canvas id=desk></canvas><canvas aria-label="The phone lights up with a notification" id=phone></canvas></section><footer><button id="announce">← The Announcement</button><span>02 &nbsp; / &nbsp; 02</span></footer></article></div>
 <canvas id=flight hidden></canvas>`
 const $=s=>root.querySelector(s),canvas=$('#flight');let ctx=canvas.getContext('2d')
 let pendingJump=false
@@ -91,12 +116,12 @@ const plates=art.map((im,i)=>{
    g.globalCompositeOperation='color';g.fillStyle='#566f60';g.fillRect(0,0,W,H)
    if(i===1){g.fillStyle='#f5ebd8';g.globalCompositeOperation='color';g.fillRect(48,763,505,73)}
  }else{
-   g.filter='saturate(1.15)';g.globalAlpha=.9;g.drawImage(im,0,0)
+   g.filter='saturate(.74)';g.globalAlpha=.9;g.drawImage(im,0,0)
  }
  g.restore()
  g.globalCompositeOperation='multiply';g.fillStyle='#fffbf2';g.fillRect(0,0,W,H)
  g.globalCompositeOperation='source-over'
- return g.canvas
+ graphite(g,i);return g.canvas
 })
 const paper=surface(320,216)
 paper.fillStyle='#ede7d8';paper.fillRect(0,0,320,216)
@@ -223,7 +248,7 @@ function schedule(){
 }
 function paint(now){
  queued=false
- if(document.hidden)return
+ if(document.hidden||page)return
  const offset=host.getBoundingClientRect().top
  const viewing=offset<h-1||inside||flight
  document.body.classList.toggle('visiting',viewing)
@@ -256,6 +281,32 @@ function enter(){
  saved=scrollY;flight=true;schedule();start=performance.now();canvas.hidden=false;main.inert=true
  document.documentElement.style.overflow='hidden'
 }
+const announce=$('#announce')
+let page
+function closePage(){
+ if(!page)return
+ page.remove();page=null;after.inert=false
+ announce.textContent='← The Announcement'
+ announce.focus({preventScroll:true});schedule()
+}
+announce.onclick=()=>{
+ if(page)return
+ page=document.createElement('iframe')
+ page.title='The Announcement'
+ page.style.visibility='hidden'
+ page.src='files/announcement/index.html'+(still?'#still':'')
+ announce.textContent='Opening…'
+ root.append(page)
+ const pending=page
+ setTimeout(()=>{if(page===pending&&page.style.visibility==='hidden')closePage()},15000)
+}
+addEventListener('message',e=>{
+ if(!page||e.source!==page.contentWindow)return
+ if(e.data==='announcement-back')closePage()
+ if(e.data==='announcement-ready'){
+  page.style.visibility='visible';after.inert=true;page.focus()
+ }
+})
 function back(){
  schedule();
  flight=inside=false;main.inert=false;after.hidden=canvas.hidden=true
@@ -273,6 +324,7 @@ host.addEventListener('continue',openPanels)
 if(pendingJump&&Math.abs(host.getBoundingClientRect().top-h)<3)openPanels()
 addEventListener('keydown',e=>{
  if(e.defaultPrevented||document.querySelector('dialog').open||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='Escape'&&page){e.preventDefault();closePage();return}
  if(e.key==='Escape'&&(inside||flight)){e.preventDefault();back();return}
  if(flight)return
  if(inside){
