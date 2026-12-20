@@ -3,7 +3,7 @@
 #album::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#384663,#101928);opacity:calc(1 - var(--fade,0))}
 #album#album article{width:min(86vw,104svh);padding:min(2.6vw,3svh);pointer-events:auto;transform:translateY(calc(-85svh * var(--lift,0)));opacity:calc(1 - var(--lift,0))}
 #album .photos button{display:flex;flex-direction:column;gap:.65cqw;align-items:center;line-height:1.2;font-size:1.95cqw;text-align:center;min-width:0}
-#visitor{display:block;background:#090d1c;overflow-anchor:none}
+#visitor{display:block;background:#efeadd;overflow-anchor:none}
 body.visiting>header,body.visiting>footer{visibility:hidden}
 @media(max-aspect-ratio:1/1){
  #album#album article{width:min(89vw,46svh);padding:min(4vw,2svh)}

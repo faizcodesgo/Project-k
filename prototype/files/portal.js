@@ -1,50 +1,62 @@
 (async()=>{
 'use strict'
-const host=document.getElementById('visitor'),reader=document.querySelector('main')
+const host=document.querySelector('#visitor'),reader=document.querySelector('main')
 const root=host.attachShadow({mode:'open'})
 root.innerHTML=`<style>
-*{box-sizing:border-box}
-:host{color:#f4ebd7;letter-spacing:normal;font:18px NinthPrint,Georgia,serif}
-main{position:fixed;inset:0;overflow:hidden;background:#080806}
-canvas,#black{position:absolute;inset:0;width:100%;height:100%}
-header,footer{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 3.4vw}
-header{top:0;height:10%;background:linear-gradient(#050505cf,transparent)}
-footer{bottom:0;height:14%;background:linear-gradient(transparent,#050505dc)}
-small,button,#loading{font:600 11px/1.4 'Courier New',monospace;letter-spacing:.125em;text-transform:uppercase}
-small{display:flex;align-items:center;gap:14px;text-shadow:0 1px 3px black}
-small:before{content:"";width:28px;height:2px;background:#b94e51}
-button{color:inherit;min-height:44px;cursor:pointer;padding:9px 13px;background:#0c0c0bea;border:1px solid #fff4cf52}
-button:hover,button:focus-visible{border-color:#fff3d8;color:#fff;outline:1px solid #fff3d8;outline-offset:3px}
-#next{background:#f5eddb;color:#191815;border:0;padding:12px 22px}
-#next:hover{background:#fffaf1;color:black}
-#caption{font:clamp(22px,3.1vw,44px)/1 VisitorItalic,Georgia,serif;text-shadow:1px 2px 7px #000}
-#black{background:#000;display:grid;place-items:center;text-align:center;pointer-events:auto}
-#title{font:clamp(32px,5.1vw,90px)/1.07 NinthPrint,Georgia,serif;max-width:90%;letter-spacing:.02em}
-#hint{position:absolute;bottom:6%;font:11px monospace;letter-spacing:.15em;text-transform:uppercase;color:#ccc4b3}
-#loading{position:absolute;inset:0;background:#11110f;display:grid;place-content:center;text-align:center}
-#hit{position:absolute;opacity:0;border:0;background:none}
-#hit:focus-visible{opacity:1}
-#hit:focus-visible:after{content:"Enter the photograph";background:#111;padding:12px}
-#alt{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
-[hidden]{display:none!important}
-@media(max-width:700px),(max-height:500px){small,button,#loading{font-size:10px;letter-spacing:.06em}small{gap:7px}small:before{width:14px}button,#next{padding:8px 10px;min-height:38px}#caption{font-size:clamp(19px,5vw,28px)}}
-@media(max-aspect-ratio: 1/1){header{height:9%}footer{height:11%}#caption{max-width:47%;text-wrap:balance}#next{max-width:50%}}
-@media(max-width:520px){small{font-size:9px}small:before{display:none}}main{z-index:4}</style>
-<main hidden>
-<canvas aria-hidden="true"></canvas>
-<button id="hit" aria-label="Enter the photograph" hidden></button>
-<header><button id="albumBack">← Album</button><small id="section">The Files</small><button id="motion" aria-pressed="false">Still frames</button></header>
-<footer><div id="caption"></div><button id="next">Scroll ↓</button></footer>
-<div id="black" hidden><div id="title"></div><button id="hint" hidden>Scroll ↓</button></div>
-<div role="status" id="alt"></div>
-<div id="loading">Opening the album…</div>
-</main>`
-const origin=()=>scrollY+reader.getBoundingClientRect().bottom-innerHeight
-const stage=root.querySelector('main')
-
-const $=s=>root.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:false})
+*{box-sizing:border-box}:host{position:relative;letter-spacing:normal;line-height:normal;font-size:16px;margin:0;background:#efeadd;color:#201f1a;font-family:NinthPrint,Georgia,serif}
+:host:before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23a)' opacity='.18' d='M0 0h180v180H0z'/%3E%3C/svg%3E");pointer-events:none}
+[hidden]{display:none!important}button{cursor:pointer;background:none;border:0;color:inherit;padding:0}button:focus-visible{outline:3px solid #aa3242;outline-offset:6px}
+main,article{width:min(86vw,860px);margin:auto;container-type:inline-size;padding:4vh 0 9vh}
+header,footer,button,small{font:600 11px/1.5 'Courier New',monospace;letter-spacing:.13em;text-transform:uppercase}
+header,footer{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid;padding-bottom:9px}
+header b,footer i{color:#842337}header button{min-height:32px}
+h1{font:normal clamp(36px,6.1cqw,60px)/1 VisitorItalic;margin:3.6cqw 0 4cqw}
+section{position:relative}canvas{display:block;width:100%;height:100%}
+section canvas{position:absolute;outline:solid 2px #1a1915;background:#151513}
+#book{height:53cqw}#wide{width:71%;height:81%}#hand{right:0;top:14%;width:27%;height:49%}
+#eye{right:2%;top:68%;width:52%;height:31%;transform:rotate(-3deg);box-shadow:0 0 0 6px #eee8d9}
+#ask{height:57cqw;margin-top:4cqw}#face{width:44%;height:93%}
+#ask:before{content:'';position:absolute;inset:23% 1% 12% 44%;background:radial-gradient(ellipse,#27231e42,transparent 69%)}
+p{margin:0;position:absolute;left:48%;top:2%;font:normal 3.65cqw/1 VisitorItalic}
+#photo{position:absolute;right:1%;width:59%;top:23%;aspect-ratio:1.58;transform:rotate(-5deg);filter:drop-shadow(2px 5px 3px #15120c45) drop-shadow(4px 11px 11px #15120c26);transition:transform .38s, filter .38s}
+.print{display:block;background:#fffbef;padding:1.2cqw;height:100%;clip-path:polygon(0 0,100% 0,100% calc(100% - 5cqw),calc(100% - 5cqw) 100%,0 100%)}
+.print:after{content:'';position:absolute;bottom:0;right:0;width:5cqw;height:5cqw;background:linear-gradient(135deg,#a8a294,#fffdf1 48%,transparent 51%);filter:drop-shadow(-2px -2px 2px #0005)}
+#photo i{position:absolute;right:2cqw;top:2cqw;display:grid;place-items:center;width:clamp(32px,4.8cqw,44px);aspect-ratio:1;background:#fff9e9;color:#681829;border:1px solid #522c2266;font:bold clamp(21px,3cqw,30px)/1 Georgia;transition:transform .3s}
+#photo:is(:hover,:focus-visible){transform:rotate(-2deg) translateY(-7px) scale(1.025);filter:drop-shadow(3px 11px 8px #16110c52) drop-shadow(6px 17px 18px #16110c24)}
+#photo:is(:hover,:focus-visible) i{transform:translate(3px,-3px)}
+#photo:active{transform:scale(.985) rotate(-3deg)}
+footer{margin-top:4cqw;border:0;border-top:1px solid;padding:15px 0}
+#flight{position:fixed;inset:0;z-index:4;pointer-events:none}
+:host(.dark){background:#080807;color:#efeada}:host(.dark):before{display:none}
+#black{height:220svh;background:black;text-align:center}
+#words{position:sticky;top:0;height:100svh;display:grid;place-content:center;font-size:clamp(26px,5vw,80px);padding:7vw}
+#down{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);padding:14px}
+#room{height:102cqw;margin:6cqw 0}#rain{width:69%;height:28%}#cup{right:0;top:8%;width:29%;height:34%}#desk{top:31%;width:68%;height:44%}#phone{top:60%;right:1%;width:55%;height:36%;box-shadow:0 0 0 6px #080807}
+article button{padding:10px 0}
+@media(max-width:620px){
+main,article{width:89vw}header,footer,button{font-size:10px}h1{margin:7cqw 0}
+#book{height:97cqw}#wide{width:86%;height:58%}#hand{top:47%;width:44%;height:25%;box-shadow:0 0 0 4px #efeadd}#eye{height:23%;width:79%;left:2%;top:74%}
+#ask{height:119cqw;margin-top:7cqw}#face{width:61%;height:56%}p{left:66%;font-size:6.4cqw;line-height:1.1;top:8%}#photo{width:89%;right:2%;top:51%}.print{padding:2cqw}
+#room{height:162cqw}#rain{width:100%;height:25%}#cup{left:0;top:27%;width:28%;height:32%}#desk{right:0;top:31%;width:69%;height:42%}#phone{width:86%;top:70%;height:29%}}
+:host(.still) *{transition:none!important}
+#after{position:fixed;inset:0;background:#080807;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;z-index:20;outline:0}
+#flight{z-index:21}#room{overflow:visible}
+</style>
+<main><header><button id=albumBack>← Album &nbsp; / &nbsp; <b>IX</b></button><button id=motion>Still frames</button></header>
+<h1>The ninth photograph</h1>
+<section id=book><canvas id=wide aria-label="Faiz tugs a print from the album"></canvas><canvas id=hand aria-label="His hands grip the print"></canvas><canvas id=eye aria-label="A glance through his glasses"></canvas></section>
+<section id=ask><canvas id=face aria-label="Faiz adjusts his glasses"></canvas><p>I have one last dare for you.</p>
+<button id=photo aria-label="Enter the photograph"><span class=print><canvas id=print></canvas></span><i aria-hidden=true>↗</i></button></section>
+<footer><i>IX</i><span>01 &nbsp; / &nbsp; 02</span></footer></main>
+<div id=after tabindex="-1" hidden><div id=black><div id=words></div><button id=down>Scroll ↓</button></div>
+<article><header>28 November 2026<button id=back>↶ The dare</button></header><section id=room><canvas aria-label="Rain streaks the window" id=rain></canvas><canvas id=cup></canvas><canvas id=desk></canvas><canvas aria-label="The phone lights up with a notification" id=phone></canvas></section><footer>IX<span>02 &nbsp; / &nbsp; 02</span></footer></article></div>
+<canvas id=flight hidden></canvas>`
+const $=s=>root.querySelector(s),canvas=$('#flight');let ctx=canvas.getContext('2d')
+let pendingJump=false
+function deferJump(){pendingJump=true}
+host.addEventListener('continue',deferJump)
 const art=await Promise.all(['01-discovery','02-dare','03-crossing','04-notification'].map(async name=>{
- const im=new Image();im.src='files/'+name+'.png';await im.decode();return im
+ const im=new Image();im.fetchPriority='low';im.src='files/'+name+'.png';await im.decode();return im
 }))
 const {min,max,hypot,sin,cos,PI,round}=Math,W=1672,H=941
 const clamp=a=>max(0,min(1,a)),smooth=x=>(x=clamp(x),x*x*(3-2*x)),ease=(x,a,b)=>smooth((x-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x
@@ -92,20 +104,10 @@ for(let y=20;y<216;y+=17){paper.fillStyle='#46392f55';paper.fillRect(0,y,320,1)}
 paper.fillStyle='#702732aa';paper.fillRect(46,0,1,216)
 for(let [x,y,a,b] of grains){paper.fillStyle='rgba(35,28,29,'+.23*a+')';paper.fillRect(x*320,y*216,1+3*b,1)}
 const media=matchMedia('(prefers-reduced-motion: reduce)')
-let still=media.matches,w,h,dpr,portrait,unit,clock=0,last=0,queued=false,flight=false,start=0,pausedAt=0,inside=false,blackUntil=0,position=0,printBox,heroView
-const header=$('header'),footer=$('footer'),next=$('#next'),hit=$('#hit'),motion=$('#motion'),black=$('#black'),title=$('#title'),hint=$('#hint')
-function show(el,visible){if(el.hidden===visible)el.hidden=!visible}
-function copy(el,text){if(el.textContent!==text)el.textContent=text}
+
+let w,h,clock=0,still=media.matches,flight=false,start,fromX,fromY,inside=false,until=0,saved=0
+const photo=$('#photo'),after=$('#after'),main=$('main'),words=$('#words'),down=$('#down')
 function box(x,y,b,d){ctx.beginPath();ctx.rect(x,y,b,d);ctx.clip()}
-function panel(img,x,y,b,d,cx,cy,scale,overlay){
- ctx.save();box(x,y,b,d)
- const left=x+b/2-cx*scale,top=y+d/2-cy*scale
- ctx.translate(left,top);ctx.scale(scale,scale)
- ctx.drawImage(img,0,0)
- if(overlay)overlay()
- ctx.restore()
- return {left,top,scale}
-}
 function dust(t){
  ctx.save();ctx.globalCompositeOperation='screen'
  for(let [x,y,a,b] of grains.slice(0,94)){
@@ -123,87 +125,6 @@ function rain(t,x,y,b,d){
  }
  ctx.stroke();ctx.restore()
 }
-function discovery(s){
- const z=ease(s,0,1.25)
- const x=0,y=portrait?h*.075:0,b=w,d=portrait?h*.833:h
- if(portrait){
-   const top=h*.28
-   panel(plates[0],0,y,b,top,1250,461,max(b/650,top/452))
-   panel(plates[0],0,y+top+5,b,d-top-5,743,481,max(b/740,(d-top)/850)*(1+z*.09),()=>dust(clock))
- }else panel(plates[0],x,y,b,d,lerp(836,771,z),lerp(470,467,z),max(w/W,h/H)*(1+.09*z),()=>dust(clock))
-}
-function dare(s){
- const lean=ease(s,1.7,3.4)
- const light=()=>{
-   rain(clock,924,164,433,224)
-   const pulse=.5+.5*sin(clock*1.68)
-   ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=.12+.17*pulse
-   shade(ctx,1081,550,116,'#bfd4e8');ctx.restore()
- }
- if(portrait){
-   const y=.079*h,split=.50*h
-   const a=max(w/688,(split-y)/711)
-   panel(plates[1],0,y,w,split-y,372,361,a)
-   const b=max(w/965,(h*.40)/720)
-   heroView=panel(plates[1],0,split+5,w,h*.40,1159,424,b,light)
-   printBox=[0,split,w,h*.40]
- }else{
-   const a=min(w/W,h/H)*lerp(1,1.024,lean)
-   heroView=panel(plates[1],0,0,w,h,836,470,a,light)
-   printBox=[heroView.left+731*a,heroView.top+165*a,850*a,513*a]
- }
- if(flight)return
- const [x,y,b,d]=printBox
- Object.assign(hit.style,{left:x+'px',top:y+'px',width:b+'px',height:d+'px'})
-}
-// Two adjoining cuts travel at different speeds. Each crop shares an edge
-// with the next, so reversing a scroll retraces the same drawing.
-function reveal(s){
- if(s>=2.86){dare(s);return}
- discovery(s)
- if(s<=.38)return
- const grip=ease(s,.38,1.15),eyes=ease(s,.92,1.93),join=ease(s,1.86,2.86)
- const gap=lerp(6,0,join),edge=w*(portrait?.06:.46)
- function cut(points,draw){
-   ctx.save();const path=new Path2D()
-   for(const [x,y] of points)path.lineTo(x,y)
-   path.closePath();ctx.clip(path)
-   ctx.fillStyle='#0c0c0c';ctx.fillRect(0,0,w,h)
-   draw();ctx.restore()
-   ctx.strokeStyle='#eee9db';ctx.lineWidth=gap*2
-   if(gap>.1)ctx.stroke(path)
- }
- // Reveal the fingers tugging on the print, then widen to the eyes.
- let x=lerp(w*1.12,edge,grip),y=lerp(h*.41,-h*.1,eyes)
- if(y>0)cut([[x,-10],[w+10,-10],[w+10,y],[x-.065*w,y+h*.065]],()=>{
-   panel(plates[0],x-.08*w,0,w-x+.08*w,h*.5,843,412,max(w*(portrait?1:.63)/542,h*.50/390))
- })
- if(join>0){
-   ctx.save()
-   if(portrait)box(0,h*(1-join),w,h)
-   dare(s);ctx.restore()
- }
- if(eyes>0){
-   let top=lerp(h*1.16,portrait?.079*h:0,eyes)-join*h*.2
-   let left=lerp(w*.19,-w*.12,eyes)
-   let bottom=portrait?top+h*.421:h*1.12
-   let right=lerp(w+8,portrait?w+8:-w*.13,ease(join,.21,1))
-   if(portrait){top+=join*h*.2;bottom=top+h*.421}
-   cut([[left,top+h*.11*(1-join)],[right,top],[right,bottom],[left,bottom+(portrait?0:h*.07)]],()=>{
-     const a=max(w/719,h*(portrait?.5:1)/637)
-     const dest=join>0?heroView:null
-     const q=ease(join,0,.59)
-     const scale=dest&&!portrait?lerp(a,dest.scale,q):a
-     const cx=dest&&!portrait?lerp(366,836,q):366
-     const cy=portrait?317:lerp(351,470,q)
-     if(portrait)panel(plates[1],0,top,w,h*.421,lerp(366,372,join),lerp(317,361,join),lerp(a,max(w/688,h*.421/711),join))
-     else panel(plates[1],0,0,w,h,cx,cy,scale)
-   })
- }
-}
-
-// Project a bent sheet as 16 narrow strips. Each page has a separate centre, roll,
-// hinge angle, radius and distance to camera. Depth order reverses on replay.
 function flyingPage(i,z,t,S){
  const [a,b,c,d]=grains[i+41],theta=2*PI*a+i*2.3+1.8*t
  const dist=(.07+.19*b)*S/z,sz=S*(.032+.036*c)/z
@@ -229,13 +150,8 @@ function flyingPage(i,z,t,S){
 }
 function passage(t){
  const S=hypot(w,h),into=ease(t,0,.34),rush=ease(t,.1,.94),end=ease(t,.76,1)
- const {left,top,scale}=heroView
- const fromX=left+1104*scale,fromY=top+290*scale
  const cx=lerp(fromX,w*.5,into)+w*.079*sin(PI*2*rush),cy=lerp(fromY,h*.46,into)-h*.066*sin(PI*rush)
- if(into<1){
-   ctx.save();ctx.translate(cx,cy);ctx.scale(1+into*3,1+into*3);ctx.translate(-fromX,-fromY)
-   dare(3.4);ctx.restore()
- }
+
  ctx.save();ctx.translate(cx,cy)
  if(into<1){
    const radius=1.12*S*into
@@ -257,9 +173,34 @@ function passage(t){
  for(const [i,z] of pages)flyingPage(i,z,t,S)
  ctx.restore();ctx.fillStyle='rgba(0,0,0,'+end+')';ctx.fillRect(0,0,w,h)
 }
-function room(s){
- const close=ease(s,2.8,4.9),lit=ease(s,4.12,4.45)
- function overlay(){
+
+const frames=[
+ ['wide',0,804,481,1430,877],['hand',0,863,401,385,354],['eye',1,367,321,590,177],
+ ['face',1,360,376,660,732],['print',1,1144,412,724,417],
+ ['rain',3,821,180,950,323],['cup',3,254,512,490,561],['desk',3,836,470,1610,880],['phone',3,700,582,685,456]]
+function resize(){
+ w=innerWidth;h=innerHeight
+ const d=min(devicePixelRatio,1750/w,1750/h)
+ canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)
+ for(const [id] of frames){
+   const el=$('#'+id);el.width=round(el.offsetWidth*min(2,devicePixelRatio));el.height=round(el.offsetHeight*min(2,devicePixelRatio))
+ }
+}
+function draw([id,i,x,y,b,d]){
+ const el=$('#'+id),rect=el.getBoundingClientRect()
+ if(rect.bottom< -90||rect.top>h+90)return
+ const progress=still?.5:clamp((h-rect.top)/(h+rect.height))
+ const k=max(el.width/b,el.height/d)*(1+progress*(id==='hand'?.18:.06))
+ const g=el.getContext('2d')
+ const dy=(progress-.5)*d*.043
+ g.setTransform(k,0,0,k,el.width*.5-x*k,el.height*.5-(y+dy)*k)
+ g.drawImage(plates[i],0,0)
+ const old=ctx;ctx=g
+ if(id==='wide')dust(clock)
+ if(id==='print')rain(clock,931,165,426,190)
+ if(i===3){
+   const lit=id==='phone'?(still?1:ease((h-rect.top)/rect.height,.62,1.02)):0
+
    rain(clock,500,0,608,354)
    shade(ctx,701,582,286,'rgba(0,0,0,'+(.86*(1-lit))+')')
    if(lit<1){
@@ -272,131 +213,87 @@ function room(s){
    ctx.save();ctx.globalCompositeOperation='screen'
    shade(ctx,704,586,235,'rgba(168,212,244,'+(.32*lit)+')')
    ctx.restore()
+   ctx.fillStyle='rgba(0,0,0,'+(.13*(1-lit))+')';ctx.fillRect(0,0,W,H)
  }
- if(portrait){
-   panel(plates[3],0,h*.08,w,h*.38,840,199,max(w/1450,h*.38/394),()=>rain(clock,500,0,608,354))
-   panel(plates[3],0,h*.46+5,w,h*.45,735,641,max(w/836,h*.45/559)*(1+.29*close),overlay)
- }else{
-   // The rain panel narrows as the pool of light takes over the page.
-   const open=ease(s,2.22,3.26),focus=ease(s,3.34,4.52)
-   const line=h*lerp(1.1,.32,open)-h*.46*focus
-   panel(plates[3],0,0,w,h,lerp(836,700,close),lerp(509,573,close),max(w/W,h/850)*(1+.69*close),overlay)
-   if(line>-.1*h){
-     ctx.save();ctx.beginPath();ctx.moveTo(-6,-6);ctx.lineTo(w+6,-6)
-     ctx.lineTo(w+6,line);ctx.lineTo(-6,line+h*.095);ctx.closePath();ctx.clip()
-     const gutter=new Path2D();gutter.moveTo(-6,line+h*.095);gutter.lineTo(w+6,line)
-     const size=max(w/1100,h/510)
-     panel(plates[3],0,0,w,h,844,186+(h*.5-line*.52)/size,size,()=>rain(clock,500,0,608,354))
-     ctx.restore();ctx.strokeStyle='#ddd8cc';ctx.lineWidth=5;ctx.stroke(gutter)
-   }
- }
- ctx.fillStyle='rgba(0,0,0,'+(1-ease(s,1.96,2.83)*(.53+.46*lit))+')';ctx.fillRect(0,0,w,h)
+ ctx=old
 }
-function place(){
- w=innerWidth;h=innerHeight;portrait=w/h<1.11
- dpr=min(devicePixelRatio,1900/w,1650/h)
- canvas.width=round(w*dpr);canvas.height=round(h*dpr)
- ctx.setTransform(dpr,0,0,dpr,0,0)
- unit=max(240,min(570,h*.65))
- host.style.height=round(unit*(inside?9.55:4.4))+'px'
-}
-function go(s,animate=false){
- scrollTo({top:round(origin()+(s+(inside?4.4:1))*unit),behavior:animate&&!still?'smooth':'instant'});schedule()
-}
-function toAlbum(){
- flight=inside=false;document.documentElement.style.overflow=''
- place();go(-1);document.getElementById('next').focus({preventScroll:true})
-}
-$('#albumBack').onclick=toAlbum
-host.addEventListener('continue',()=>go(.26,true))
-function begin(){
- if(flight||inside||position<(still?1.6:2.86))return
- flight=true;start=performance.now()
- document.documentElement.style.overflow='hidden';show(header,false);show(footer,false);show(hit,false)
- copy($('#alt'),'Travelling through the photograph.');schedule()
-}
-function leave(){
- flight=false;inside=false;blackUntil=0
- document.documentElement.style.overflow=''
- place();go(3.4);requestAnimationFrame(()=>next.focus({preventScroll:true}))
+let queued=false,timer
+function schedule(){
+ if(!queued){queued=true;requestAnimationFrame(paint)}
 }
 function paint(now){
  queued=false
  if(document.hidden)return
- const offset=(scrollY-origin())/unit
- if(!flight&&inside&&offset<4.39&&now>=blackUntil){inside=false;place()}
- const visible=offset*unit>1||flight
- show(stage,visible);document.body.classList.toggle('visiting',visible)
- reader.inert=visible
- if(!visible){last=0;position=-1;return}
- const entry=still?1:ease(offset,0,1)
- stage.style.clipPath=entry===1?'none':'polygon(0 '+(112*(1-entry))+'%,100% '+(100*(1-entry))+'%,100% 100%,0 100%)'
- header.style.opacity=footer.style.opacity=entry
- if(last&&!still)clock+=min(65,now-last)/1000
- last=now
- ctx.fillStyle='#080807';ctx.fillRect(0,0,w,h)
+ const offset=host.getBoundingClientRect().top
+ const viewing=offset<h-1||inside||flight
+ document.body.classList.toggle('visiting',viewing)
+ const inactive=offset<=0||inside||flight
+ if(reader.inert!==inactive)reader.inert=inactive
+ if(!viewing){if(offset<h+90)draw(frames[0]);return}
+ if(flight)schedule()
  if(flight){
    const t=still?1:clamp((now-start)/2500)
-   if(t<1){passage(t);schedule();return}
-   flight=false;inside=true;blackUntil=now+(still?0:1200)
-   document.documentElement.style.overflow=still?'':'hidden';place();go(0)
+   ctx.clearRect(0,0,w,h)
+   if(t<1){passage(t);return}
+   flight=false;inside=true;canvas.hidden=true;main.inert=true;after.hidden=false
+   host.classList.add('dark');after.scrollTop=0;after.focus({preventScroll:true});until=now+(still?0:1200);resize()
  }
- position=max(0,(scrollY-origin())/unit-(inside?4.4:1))
- const s=still?(inside?(position<.79?.4:position<1.8?1.42:position<3.3?2.94:position<4.2?3.86:5.15):(position<1.6?0:3.4)):position
- const waiting=inside&&now<blackUntil
- if(inside&&!waiting&&document.documentElement.style.overflow)document.documentElement.style.overflow=''
- const titles=inside&&(waiting||s<1.99)
- show(black,titles);show(header,!titles);show(footer,!titles);show(hit,!inside&&s>=2.86)
- motion.setAttribute('aria-pressed',String(still));copy(motion,still?'Use motion':'Still frames')
- if(titles){
-   let second=s>1
-   copy(title,second?'WE WERE WRONG.':'WE THOUGHT THE STORY WAS OVER.')
-   title.style.opacity=waiting?0:still?1:second?(.24+.76*ease(s,1,1.26))*(1-.76*ease(s,1.72,1.99)):(1-.76*ease(s,.64,1))*ease(now,blackUntil,blackUntil+780)
-   title.style.fontSize=second?'clamp(35px,7vw,118px)':''
-   show(hint,!waiting&&now>blackUntil+790)
-   if(now<blackUntil+850||waiting)schedule()
+ if((!still&&(!inside||after.scrollTop>h))||now<until+700){clearTimeout(timer);timer=setTimeout(schedule,32)}
+ clock=still?0:now/1000
+ if(inside){
+   const s=after.scrollTop/h,second=s>.59
+   after.style.overflow=now>=until?'auto':'hidden'
+   const text=second?'WE WERE WRONG.':'WE THOUGHT THE STORY WAS OVER.'
+   if(words.textContent!==text)words.textContent=text
+   words.style.opacity=still?1:ease(now,until,until+630)*(second?.22+.78*ease(s,.59,.83):1-.78*ease(s,.38,.59))
+   down.hidden=now<until+500||s>1.24
+ }
+ frames.slice(inside?5:0,inside?9:5).forEach(draw)
+}
+function enter(){
+ if(flight||inside)return
+ const r=photo.getBoundingClientRect();fromX=r.left+r.width*.5;fromY=r.top+r.height*.35
+ saved=scrollY;flight=true;schedule();start=performance.now();canvas.hidden=false;main.inert=true
+ document.documentElement.style.overflow='hidden'
+}
+function back(){
+ schedule();
+ flight=inside=false;main.inert=false;after.hidden=canvas.hidden=true
+ host.classList.remove('dark');document.documentElement.style.overflow='';resize();scrollTo(0,saved);photo.focus({preventScroll:true})
+}
+function toggle(v){still=v;host.classList.toggle('still',v);schedule();$('#motion').textContent=v?'Use motion':'Still frames'}
+photo.onclick=enter;$('#back').onclick=back;$('#motion').onclick=()=>toggle(!still);media.onchange=()=>toggle(media.matches)
+down.onclick=()=>after.scrollTo({top:after.scrollTop<h*.59?h*.96:h*2.2,behavior:still?'instant':'smooth'})
+function jump(top){scrollTo({top,behavior:still?'instant':'smooth'})}
+function album(){jump(scrollY+host.getBoundingClientRect().top-h)}
+$('#albumBack').onclick=album
+host.removeEventListener('continue',deferJump)
+function openPanels(){jump(scrollY+host.getBoundingClientRect().top)}
+host.addEventListener('continue',openPanels)
+if(pendingJump&&Math.abs(host.getBoundingClientRect().top-h)<3)openPanels()
+addEventListener('keydown',e=>{
+ if(e.defaultPrevented||document.querySelector('dialog').open||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='Escape'&&(inside||flight)){e.preventDefault();back();return}
+ if(flight)return
+ if(inside){
+   if(e.key==='ArrowLeft'){e.preventDefault();if(after.scrollTop<1)back();else after.scrollBy({top:-h*.85,behavior:still?'instant':'smooth'})}
+   if(e.key==='ArrowRight'&&performance.now()>=until){e.preventDefault();after.scrollBy({top:h*.85,behavior:still?'instant':'smooth'})}
    return
  }
- if(!inside){
-   reveal(s)
-   copy($('#section'),'The Files   /   IX')
-   copy($('#caption'),s<1.3?'The ninth photograph':portrait&&s>2.66?'I have one last dare for you.':'')
-   copy(next,s<2.86?'Scroll ↓':'Enter the photograph ↗')
-   copy($('#alt'),s<1.58?'Pixel Faiz pulls a hidden print from the binding.':'Faiz adjusts his glasses and holds out the print. I have one last dare for you.')
- }else{
-   room(s)
-   copy($('#section'),'28 November 2026')
-   copy($('#caption'),'')
-   copy(next,s<4.42?'Scroll ↓':'Return to the dare ↶')
-   copy($('#alt'),s<4.42?'A dark phone lies on an open notebook. Rain taps against the window.':'A notification illuminates the phone and the open notebook.')
+ const top=host.getBoundingClientRect().top
+ if(top>=h-1)return
+ if(e.key==='Escape'){e.preventDefault();album()}
+ if(e.key==='ArrowLeft'){e.preventDefault();if(top< -2)jump(scrollY+top);else album()}
+ if(e.key==='ArrowRight'){
+   e.preventDefault()
+   if(photo.getBoundingClientRect().bottom<=h)photo.focus({preventScroll:true})
+   else jump(scrollY+top+host.offsetHeight-h)
  }
- if(!still&&!ambient)ambient=setTimeout(()=>{ambient=0;schedule()},38)
-}
-let ambient=0
-function schedule(){if(!queued){queued=true;requestAnimationFrame(paint)}}
-function advance(){
- if(flight||(inside&&performance.now()<blackUntil))return
- if(!inside){if(position>=(still?1.6:2.86))begin();else go(still?3.4:position<.85?1.15:position<1.8?1.94:3.4,true)}
- else if(position<(still?.79:1))go(1.44)
- else if(position<(still?1.8:2))go(2.94)
- else if(position<(still?4.2:4.42))go(5.15)
- else leave()
-}
-motion.onclick=()=>{still=!still;schedule()}
-media.onchange=()=>{still=media.matches;schedule()}
-hint.onclick=advance;next.onclick=advance;hit.onclick=begin
+})
+addEventListener('resize',()=>{resize();schedule()})
 addEventListener('scroll',schedule,{passive:true})
-addEventListener('resize',()=>{const s=(scrollY-origin())/unit-(inside?4.4:1);place();if(flight)dare(3.4);if(!stage.hidden)go(s)})
-document.addEventListener('visibilitychange',()=>{
- if(document.hidden)pausedAt=performance.now()
- else{if(flight&&pausedAt)start+=performance.now()-pausedAt;last=0;schedule()}
-})
-addEventListener('keydown',e=>{
- if(e.defaultPrevented||stage.hidden||document.querySelector('dialog').open)return
- if(e.key==='Escape'){e.preventDefault();if(inside||flight)leave();else toAlbum();return}
- if(e.altKey||e.metaKey||e.ctrlKey||flight)return
- if(e.key==='ArrowRight'){e.preventDefault();advance()}
- if(e.key==='ArrowLeft'){e.preventDefault();if(!inside){if(position<.3)toAlbum();else go(still?0:position>2?1.94:position>1.3?1.15:0,true)}else if(position>3.3)go(2.94);else if(position>1.94)go(1.44);else if(position>.9)go(0);else leave()}
-})
-place();schedule();show($('#loading'),false)
-})().catch(e=>{console.error(e);document.getElementById('next').textContent='Unable to load the photograph'})
+after.addEventListener('scroll',schedule,{passive:true})
+let paused
+document.onvisibilitychange=()=>{if(document.hidden)paused=performance.now();else{if(flight)start+=performance.now()-paused;schedule()}}
+toggle(still);resize();schedule()
+})()
