@@ -12,3 +12,4 @@ body.visiting>header,body.visiting>footer{visibility:hidden}
 @media(max-height:500px) and (orientation:landscape){
  #album#album article{width:95svh;padding:1.5svh}
 }
+@font-face{font-family:NinthPrint;src:url(ninth-serif.ttf);font-display:swap}

@@ -88,6 +88,7 @@ function measure(){
 function draw(){
   pending=false
   const y=scrollY
+  if(index===last && y>stops[last]+1)return
   const current=stops.reduce((best,stop,i)=>Math.abs(stop-y)<Math.abs(stops[best]-y)?i:best,0)
   const approach=(selector,start,end)=>{
     if(motion.matches)return 1
