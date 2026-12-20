@@ -1,0 +1,88 @@
+#garden .widePrint{width:min(84vw,91svh);aspect-ratio:4/3;overflow:visible;clip-path:none;background-position-x:66%}
+#garden article>img{width:100%;height:100%;display:block;opacity:var(--frame)}
+#laugh{position:absolute;width:39%;bottom:-6%;right:-10%;background:#fff4d8;padding:1.4%;color:#402620;rotate:6deg;box-shadow:0 .3em 2em #11090966;transform:translateY(calc(45% * (1 - var(--frame))))}
+#laugh img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+#laugh img+img,#laugh[aria-pressed=true] img:first-child{display:none}
+#laugh[aria-pressed=true] img+img{display:block}
+#laugh span{display:block;padding-top:.6em;letter-spacing:0;font-size:clamp(10px,1vw,14px)}
+#supper{background:radial-gradient(ellipse at 27% 65%,#512c24,transparent 65%),#110e15}
+#home-again{isolation:isolate}
+#home-again:before{content:"";position:absolute;inset:-9% 0;z-index:-1;background:linear-gradient(90deg,#06061844,#090918be 47%,#100f1cfa 83%),url(IMG-20261204-WA0085.jpg) left 64%/65% auto no-repeat;transform:translateY(calc(7% - 12% * var(--echo)))}
+#home-again article{margin-left:32vw;width:min(52vw,17em);text-shadow:0 2px 8px #000}
+#home-again p+p{margin:1.8em 0 0 15%;opacity:var(--reply);transform:translateY(calc(1em * (1 - var(--reply))));font-style:normal}
+.keepsake{background:linear-gradient(95deg,#170e21 3%,#291a30d6 38%,#65456555),url(benches.png) center/cover fixed}
+.stillLife:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(112deg,#ffce880f 0 8%,transparent 8% 17%),linear-gradient(transparent 65%,#160f20de 85%);transform:translateX(calc(-8% * var(--chip)))}
+.cupPhoto svg{display:block;transform:rotate(24deg)}
+.vessel{opacity:var(--chip);transform:translateY(calc(34px * (1 - var(--chip))))}
+.facet{transform-origin:39px 52px;transform:translateX(calc(11px * (1 - var(--chip)))) rotate(calc(55deg * (1 - var(--chip)))) scale(calc(3.3 - 2.3 * var(--chip)))}
+#memory-box{background:radial-gradient(ellipse at center,#494053,#191725 70%)}
+.lid{transform-origin:52px 24px;transform:scaleY(calc(-.32 + 1.32 * var(--open)))}
+.post{transform:translate(calc(24px * (1 - var(--send))),calc(10px * var(--send) - 49px * var(--send) * (1 - var(--send)))) rotate(calc(17deg * (1 - var(--send))));transform-origin:center}
+#study-plan h2:first-of-type{background:linear-gradient(#ffce76aa,#ffce76aa) left 70%/calc(100% * var(--math)) 46% no-repeat}
+#study-plan aside{transform:translateY(calc(5em * (1 - var(--ring)))) rotate(calc(12deg * (1 - var(--ring))));opacity:var(--ring)}
+.lesson{background:linear-gradient(90deg,#333649 24%,#182f2e 24% 76%,#443349 76%);border:3px solid #655971;border-radius:10px;overflow:hidden}
+.lesson svg{display:block;width:100%;height:auto}
+.curve{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--write))}
+.mute{opacity:var(--signal)}
+#can-hear article>svg{height:8svh}
+@media(max-aspect-ratio:1/1){
+ #laugh{width:59%;bottom:-39%;right:-5%}
+ #garden article{translate:0 -6svh}
+ #home-again article{margin:0;width:82vw}
+ #home-again:before{background:linear-gradient(#060618aa,#09091888,#090918ee),url(IMG-20261204-WA0085.jpg) center/cover}
+ .keepsake{background-attachment:scroll}
+ .keepsake article{text-shadow:0 2px 9px #000}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #home-again p{margin-top:6svh}
+ #home-again article{font-size:4.2svh}
+
+ #study-plan article{font-size:4svh}
+ #can-hear article{width:45vw}
+ #can-hear small{margin-bottom:.4em}
+ #can-hear p{margin-top:.3em}
+}
+
+
+.pencil{opacity:calc(1 - var(--signal))}
+#study-plan aside:before{content:"☎";display:block;font-size:1.6em;transform-origin:20px center;transform:rotate(calc(12deg * sin(var(--ring) * 6.283turn)))}
+@media(prefers-reduced-motion:reduce){#study-plan aside:before{transform:none}}
+
+
+#mix{color:#ffe9bd;background:none;border:1px solid;padding:10px;cursor:pointer}
+
+
+#supper article{display:grid;gap:12px;justify-items:center}
+.reel{position:relative;width:min(86vw,44svh,calc(60svh - 108px));aspect-ratio:9/15;overflow:hidden;container-type:inline-size;background:#261822;border:5px solid #ffe7bd;box-shadow:0 16px 60px #10090988}
+.reel video,.bite,.bite:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bite{background:#ffe8c9;clip-path:polygon(0 0,100% 0,100% 108%,0 128%)}
+.bite video{filter:sepia(.76) contrast(1.18)}
+.bite:after{content:"";background:radial-gradient(#250d2866 .6px,transparent 1px) 0 0/4px 4px}
+.reel strong,.reel span,.bonus{position:absolute;bottom:7%;left:6%;font:bold italic 9cqw Georgia;letter-spacing:0;background:#ffe9bd;color:#311926;padding:.15em .36em;rotate:-4deg}
+.reel span,.bonus{opacity:0}
+.reel span{bottom:50%;rotate:-10deg;background:#ffce4e;font:900 7.5cqw Arial;border:3px solid #251826;box-shadow:4px 4px #251826}
+.bonus{font:bold 6.8cqw monospace;color:#ffeaba;background:#201833;border:3px solid;rotate:0;left:9%;width:82%;text-align:center;padding:.6em 0}
+.bonus svg{position:absolute;width:18%;right:3%;bottom:80%}
+.reel.playing strong{animation:caption 2.5s both}
+.reel.dessert .bite{animation:split 3.4s both}
+.reel.dessert span{animation:caption 2.7s .27s both}
+.reel.dessert .bonus{animation:caption 4s 3.2s both}
+.reel.dessert svg{animation:catchCone 1.3s 3.2s 3 alternate ease-in-out}
+.reel.paused *{animation-play-state:paused!important}
+@keyframes caption{0%,100%{opacity:0;transform:translateY(65%)}14%,85%{opacity:1;transform:none}}
+@keyframes split{20%,72%{clip-path:polygon(0 0,100% 0,100% 39%,0 49%)}100%{clip-path:polygon(0 0,100% 0,100% 0,0 0)}}
+@keyframes catchCone{50%{transform:translate(-200%,-70%) rotate(-15deg)}100%{transform:translateX(-410%) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.reel *{animation:none!important}.reel.dessert .bite,.reel.dessert strong{display:none}.reel.dessert .bonus{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .reel.dessert .bite video{animation:raiseBite 3.4s both}
+ .reel.dessert>video{animation:lowerStall 3.4s both}
+ .reel.dessert.paused video{animation-play-state:paused}
+}
+@keyframes raiseBite{20%,100%{transform:translateY(-25%)}}
+@keyframes lowerStall{0%,72%{transform:translateY(24%)}100%{transform:none}}
+
+
+@media(max-height:500px) and (orientation:landscape){
+ #supper article{grid-template-columns:auto auto;align-items:center;gap:4vw}
+ .reel{width:39svh}
+}

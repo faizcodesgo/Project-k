@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project K · The catch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10100f;color:#201c19;overflow:hidden}
+canvas{display:block;width:100%;height:100dvh;touch-action:none;outline-offset:-4px}
+button{position:absolute;border:0;background:transparent;color:transparent;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px dashed #d58043;outline-offset:3px}
+#hold{touch-action:none;-webkit-touch-callout:none}
+.mouseFocus button:focus-visible{outline:none}</style>
+<canvas tabindex="0" aria-label="Project K. Drag K or use arrow keys. R replays the opening."></canvas>
+<nav aria-label="Project K">
+<button hidden aria-label="shall we?"></button>
+<button hidden id="hold" aria-label="Hold to open"></button>
+<button hidden aria-label="Open in one tap"></button>
+<button hidden aria-label="Back to Lobby"></button>
+<button hidden aria-label="The Files"></button>
+<button hidden aria-label="The Vault"></button>
+<button hidden aria-label="Two Timelines"></button>
+<button hidden aria-label="Back"></button>
+</nav>
+<script>
+const el=document.querySelector('canvas'), c=el.getContext('2d')
+const img=new Image(), reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const W=1672,H=941, clamp=(x,l,h)=>Math.min(h,Math.max(l,x))
+const layer=(w=W,h=H)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a.getContext('2d')}
+const paper=layer(),letter=layer(405,390),stage=layer(),phone=layer(885,1380)
+/*RIG*/
+const ink='#161618',hand=[906,498]
+let mobile,scale,ox,oy,clock,prev,acc,drag,body,paused=false
+// Use the printed artwork as texture for the separate rigid letter and scenery.
+function textures(){
+ paper.drawImage(img,0,0)
+ letter.drawImage(img,890,495,405,390,0,0,405,390)
+ const data=letter.getImageData(0,0,405,390),d=data.data
+ for(let i=0;i<d.length;i+=4){
+  let x=i/4%405+890,y=Math.floor(i/1620)+495
+  const outside=x<903||x>1178&&y<554||y>870||y<507||x<1055&&y<577-(x-910)*.235||x<970&&y>670+(x-903)*2.3||x>1220&&y>795
+  d[i+3]=outside?0:255*clamp((196-d[i+1])/85,0,1)
+ }
+ letter.putImageData(data,0,0)
+ // Paper grain sampled in the same light as the sky, feathered behind moving elements.
+ const sky=layer(540,460)
+ for(let j=0;j<4;j++)for(let i=0;i<4;i++){
+  sky.save();sky.translate(150*(i+i%2),120*(j+j%2));sky.scale(i%2?-1:1,j%2?-1:1)
+  sky.drawImage(img,482,390,150,120,0,0,150,120);sky.restore()
+ }
+ function patch(x,y,w,h,path){
+  const l=layer();l.drawImage(sky.canvas,x,y,w,h)
+  l.globalCompositeOperation='destination-in';l.filter='blur(8px)';l.fill(path)
+  paper.drawImage(l.canvas,0,0)
+ }
+ patch(855,460,480,460,new Path2D('M879 487L1050 512L1200 470L1180 560L1330 740L1250 822L980 905L940 815Z'))
+ patch(1290,798,420,160,new Path2D('M1300 805H1690V960H1300Z'))
+ // Keep the fingers in front of the tether.
+ paper.save();paper.clip(new Path2D('M860 450H925V494L910 501L903 505L860 490Z'));paper.drawImage(img,0,0);paper.restore()
+}
+
+
+function phoneArt(){
+ const g=phone
+ const grain=layer(885,1380)
+ for(let i=0;i<9;i++)for(let j=0;j<13;j++)grain.drawImage(paper.canvas,468,391,112,117,i*112,j*117,112,117)
+ g.fillStyle="#f5e6cf";g.fillRect(0,0,885,1380);g.globalAlpha=.55;g.drawImage(grain.canvas,0,0);g.globalAlpha=1
+ function wash(sx,sy,w,h,x,y,zoom,shape,blur){
+  const a=layer(885,1380)
+  a.drawImage(paper.canvas,sx,sy,w,h,x,y,w*zoom,h*zoom)
+  a.globalCompositeOperation='destination-in';a.filter='blur('+blur+'px)';a.fill(new Path2D(shape));g.drawImage(a.canvas,0,0)
+ }
+ wash(0,0,770,386,0,60,1,'M-50 78H752V371H496V453H0Z',7)
+ wash(0,575,885,366,0,1014,1,'M-60 1080L817 1205L950 1440H-60Z',28)
+ wash(940,0,530,365,598,77,.72,'M630 90H960V309L720 206Z',15)
+
+
+
+}
+function resize(){
+ const w=el.clientWidth,h=el.clientHeight
+ mobile=w/h<1.13
+ const ratio=Math.min(2,devicePixelRatio,2100/w)
+ el.width=Math.round(w*ratio);el.height=Math.round(h*ratio)
+ scale=mobile?Math.min(el.width/885,el.height/1380):Math.min(el.width/W,el.height/H)
+ ox=(el.width/scale-(mobile?885:W))/2;oy=(el.height/scale-(mobile?1380:H))/2
+ drag=null
+ layout()
+}
+/*INVITATION*/
+function reset(){
+ clock=0;enter("lobby",false)
+ clock=0;acc=0;drag=null;prev=performance.now()
+ body={x:1060,y:reduce.matches?690:537,a:reduce.matches?0:-.36,vx:reduce.matches?0:-175,vy:0,w:0}
+ resetRig();if(reduce.matches)clock=5
+ layout();controls()
+}
+function rotate(x,y,a){return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]}
+const arm=()=>rotate(-106,-126,body.a)
+const radius2=16900, length0=86
+function tick(dt){
+ let b=body
+ if(reduce.matches&&!drag)return
+ support(dt)
+ if(clock<.92){integrateRig(dt);return}
+ b.vy+=1750*dt
+ if(drag){
+  const [rx,ry]=rotate(drag.rx,drag.ry,b.a)
+  const ax=clamp(250*(clamp(drag.x,780,1240)-b.x-rx)-28*(b.vx-b.w*ry),-9200,9200)
+  const ay=clamp(250*(clamp(drag.y,490,808)-b.y-ry)-28*(b.vy+b.w*rx)-1750,-9200,9200)
+  b.vx+=ax*dt;b.vy+=ay*dt;b.w+=(rx*ay-ry*ax)/radius2*dt
+ }
+ const [rx,ry]=arm(),dx=b.x+rx-hand[0],dy=b.y+ry-hand[1],len=Math.hypot(dx,dy)||1
+ const nx=dx/len,ny=dy/len,t=rx*ny-ry*nx
+ // A strand can pull but cannot push. Solve the off-centre impulse including rotation.
+ const hX=hand[0]-rig.x,hY=hand[1]-rig.y,lever=hX*ny-hY*nx
+ const vn=nx*(b.vx-rig.vx)+ny*(b.vy-rig.vy)+t*b.w-lever*rig.w
+ const impulse=Math.max(0,vn+(len-length0)*(len>length0?.22:1)/dt)/(1+t*t/radius2+.72+lever*lever/32000)
+ rig.vx+=nx*impulse*.72;rig.vy+=ny*impulse*.72
+ rig.w+=lever*impulse/32000
+ rig.tension=Math.min(1.25,rig.tension+impulse/190)
+ integrateRig(dt)
+ b.vx-=nx*impulse;b.vy-=ny*impulse;b.w-=impulse*t/radius2
+ // The fan of strands resists twist around the attachment.
+ b.w+=(-73*b.a-6*b.w)*dt
+ b.vx*=Math.exp(-1.1*dt);b.vy*=Math.exp(-1.1*dt)
+ b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.w*dt
+ if(b.y>754){b.y=754;b.vy=Math.min(0,b.vy)}
+ if(b.y<340){b.y=340;b.vy=Math.max(0,b.vy)}
+}
+function scene(g,base=true){
+ if(base){g.drawImage(paper.canvas,0,0);atmosphere(g)}
+ paintRig(g)
+ const b=body,[rx,ry]=arm(),x=b.x+rx,y=b.y+ry
+ const slack=Math.max(0,length0-Math.hypot(x-hand[0],y-hand[1]))
+ g.save()
+ g.translate(b.x,b.y);g.rotate(b.a);g.drawImage(letter.canvas,-185,-195);g.restore()
+ for(let i=0;i<8;i++){
+  const [u,v]=rotate(-155+i*15,-116-i*3.6+(i%3)*5,b.a)
+  const ex=b.x+u,ey=b.y+v
+  g.beginPath();g.moveTo(...hand)
+  g.quadraticCurveTo((hand[0]+ex)*.5+(3-i)*3-slack*.45,(hand[1]+ey)*.5+10+slack*.6,ex,ey)
+  g.strokeStyle=i%2?'#b43117':'#ed5d26';g.lineWidth=i%3===0?1.65:.92;g.stroke()
+ }
+}
+const noise=(x,y)=>{let a=Math.sin(x*41.173+y*87.71)*43758.545;return a-Math.floor(a)}
+const pixels=layer(250,500)
+function rift(p){
+ const w=el.width,h=el.height,s=Math.max(3,Math.ceil(w/210),Math.ceil(h/480))
+ const cols=Math.ceil(w/s),rows=Math.ceil(h/s),a=pixels.createImageData(cols,rows),buf=new Uint32Array(a.data.buffer)
+ const grow=clamp((p-.19)/.81,0,1)
+ for(let j=0;j<rows;j++){
+  const f=j/rows
+  const mid=cols*(.5+.032*Math.sin(f*9)+.008*Math.cos(f*24)+.008*(noise(j,0)-.5))
+  const n=cols*.76*grow**1.9*(.91+.12*Math.cos(f*7)+.08*noise(j,4))
+  for(let k=0;k<cols;k++){
+   const d=Math.abs(k-mid)-n
+   if(d< -4)continue
+   const z=noise(j+k*7,Math.floor(p*28)),on=Math.abs(f-.5)<p*3
+   if(on&&z<1-Math.abs(d)/(1+Math.min(p*20,5)))buf[j*cols+k]=z<.22?0xff4296ee:z<.4?0xffbcf0ff:0xff374335
+   else if(d>0||!on)buf[j*cols+k]=0xff10100c
+  }
+ }
+ pixels.putImageData(a,0,0)
+ c.imageSmoothingEnabled=false
+ c.drawImage(pixels.canvas,0,0,cols,rows,0,0,w,h)
+ c.imageSmoothingEnabled=true
+}
+function render(){
+ if(!view)return
+ if(mode!=="lobby"&&mode!=="cross"){drawUI();return}
+ if(!mobile)scene(stage)
+ c.fillStyle='#f5e6cf';c.fillRect(0,0,el.width,el.height)
+ c.save();c.scale(scale,scale);c.translate(ox,oy)
+ if(!mobile)c.drawImage(stage.canvas,0,0)
+ else{
+
+
+  c.drawImage(phone.canvas,0,0)
+  c.save()
+  atmosphere(c)
+  c.translate(-400,269)
+  scene(c,false)
+  c.restore()
+ }
+ if(!reduce.matches)rain(c)
+ c.restore()
+ if(clock<1.13)rift(clock/1.13)
+ drawUI()
+}
+function point(e){
+ return [e.clientX*el.width/el.clientWidth/scale-ox+(mobile?400:0),e.clientY*el.height/el.clientHeight/scale-oy-(mobile?269:0)]
+}
+function hit(x,y){const [u,v]=rotate(x-body.x,y-body.y,-body.a);return Math.abs(u)<187&&Math.abs(v)<185}
+el.onpointerdown=e=>{
+ const [x,y]=point(e)
+ if(mode!=="lobby"||clock<1||!hit(x,y)||drag)return
+ const [rx,ry]=rotate(x-body.x,y-body.y,-body.a)
+ drag={rx,ry,x,y,id:e.pointerId};el.setPointerCapture(e.pointerId);el.style.cursor='grabbing'
+}
+el.onpointermove=e=>{
+ const [x,y]=point(e)
+ if(drag?.id===e.pointerId){drag.x=x;drag.y=y}
+ else el.style.cursor=hit(x,y)?'grab':'default'
+}
+el.onlostpointercapture=el.onpointercancel=el.onpointerup=e=>{
+ if(drag?.id===e.pointerId){drag=null;el.style.cursor='grab';if(reduce.matches)reset()}
+}
+onkeydown=e=>{
+ if(e.key.toLowerCase()==='r')reset()
+ if(mode==="lobby"&&!reduce.matches&&e.key.startsWith('Arrow')){
+  body.vx+=e.key==='ArrowLeft'?-340:e.key==='ArrowRight'?340:0
+  body.vy-=e.key==='ArrowUp'?480:0
+ }
+}
+function advance(dt){
+ updateUI(dt)
+ if(mode!=="lobby"&&mode!=="cross"){clock+=dt;render();return}
+ acc+=dt
+ while(acc>=1/180){clock+=1/180;tick(1/180);acc-=1/180}
+ render()
+}
+function frame(now){
+ if(!paused){advance(Math.min(.12,Math.max(0,(now-prev)/1000)));prev=now}
+ requestAnimationFrame(frame)
+}
+img.onload=async()=>{await Promise.all([midnight.decode(),detail.decode(),pagesArt.decode()]);textures();prepareRig();preparePages();phoneArt();resize();reset();requestAnimationFrame(frame)}
+onresize=()=>{resize();layout();render()}
+reduce.onchange=()=>{if(mode==='lobby')reset()}
+document.onvisibilitychange=()=>{drag=null;prev=performance.now()}
+img.src="ART_SOURCE"
+</script></html>
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,48 @@
+:root{--hand:"Segoe Print","Bradley Hand","Ink Free",cursive;--rule:repeating-linear-gradient(transparent 0 1.73em,#6c8a9c42 1.73em calc(1.73em + 1px)),#f1e3c6}
+.quiet small,.pencil{font:normal .72em/1.3 var(--hand);letter-spacing:0;text-transform:none;margin-bottom:1em}
+.quiet small:before,.inscription small:before{display:none}
+.quiet svg,.pencil svg{width:3em;vertical-align:middle;stroke:currentColor;stroke-width:2;fill:none}
+.souvenir{position:relative}
+.barrette{position:absolute;width:32%;aspect-ratio:450/380;right:-7%;top:-7%;rotate:16deg;filter:drop-shadow(1px 3px 2px #24172e77)}
+.barrette:before{content:"";position:absolute;inset:0;background:url(unicorn-clip.jpeg) 59.26% 52.22%/160% auto;clip-path:polygon(0 34%,3% 22%,8% 19%,12% 11%,21% 8%,26% 0,32% 1%,31% 10%,34% 15%,31% 22%,35% 34%,48% 30%,60% 24%,68% 31%,99% 28%,100% 47%,80% 50%,76% 59%,66% 62%,65% 78%,62% 85%,54% 86%,56% 66%,52% 74%,54% 82%,45% 87%,43% 67%,37% 61%,31% 66%,30% 92%,20% 100%,20% 74%,10% 71%,11% 55%,3% 50%)}
+.stub{position:absolute;right:10%;bottom:15%;rotate:-9deg;font:bold .48em monospace;text-transform:uppercase;letter-spacing:.07em;color:#813524;background:#f3d6a2;padding:.65em 1em;border-block:4px double;box-shadow:0 .3em .8em #0007}
+.stub span{margin-left:.75em;border-left:1px dashed;padding-left:.75em}
+.pencil{display:block;margin:1em 0 0;rotate:-5deg;color:#345e9d}
+#memory-book,#album{background:radial-gradient(ellipse at center,#384663,#101928);justify-content:center;perspective:1400px;overflow:clip;padding:0;min-height:100svh}
+.leaf,#album article{container-type:inline-size;color:#282134;background:linear-gradient(90deg,#65472638,transparent 7%),var(--rule);box-shadow:0 3px #b89c77,0 6px #eee1c4,0 9px #a48662,0 1em 2em #08091380;max-width:none}
+.leaf{width:min(82vw,50svh);aspect-ratio:.7;transform-origin:left;transform:rotate(-3deg) rotateY(calc(-135deg * var(--turn)));font-size:min(3.6vw,2svh)}
+.leaf:before{content:"";position:absolute;inset:0 0 0 9%;border-left:1px solid #a8473988}
+.blank{position:absolute;inset:0;background:var(--rule);transform-origin:left;transform:rotateY(calc(-165deg * var(--open)));box-shadow:2px 2px 8px #29190924;opacity:calc(1 - var(--open))}
+.mount{--place:var(--first);position:absolute;top:8%;left:7%;width:71%;background:#fffdf1;padding:2cqw 2cqw 6cqw;box-shadow:0 1cqw 3cqw #37241a55;rotate:-8deg;opacity:var(--place);translate:0 calc(-35% * (1 - var(--place)))}
+.mount+.mount{--place:var(--second);top:27%;left:48%;width:48%;rotate:10deg;translate:calc(44% * (1 - var(--place))) 0}
+.mount img{width:100%;display:block;aspect-ratio:1.78;object-fit:cover}
+.mount:after{content:"";position:absolute;left:32%;top:-2cqw;width:36%;height:5cqw;background:#dfbd79ba;rotate:5deg;transform-origin:left;scale:var(--tape) 1}
+.kitten{position:absolute;width:27%;left:18%;top:46%;stroke:#ad4a39;stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--cat))}
+.inscription{position:absolute;left:13%;bottom:8%;rotate:-4deg;clip-path:inset(0 calc(100% * (1 - var(--ink))) 0 0)}
+.inscription small{font-size:max(10px,2.9cqw);letter-spacing:.04em;color:#984125;margin-bottom:3cqw}
+.inscription p{font:9cqw/1.26 var(--hand);margin:0}
+#album article{width:min(85vw,111svh);padding:3%;font-size:min(1.6vw,2svh);background:linear-gradient(90deg,transparent 45%,#825d3633 49.8%,#4a322950 50%,#fff5d454 51%,transparent 55%),var(--rule)}
+#album h2{text-align:center;font-size:5cqw;margin:0 0 4cqw}
+#album em{color:#a74130}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:3cqw}
+.photos button{background:#fffdf5;color:#312738;border:0;box-shadow:0 .6cqw 1.2cqw #40281544;padding:1cqw;font:normal 2cqw/1.6 var(--hand);text-transform:none;letter-spacing:0;rotate:-4deg}
+.photos button:nth-child(even){rotate:4deg}
+.photos button:is(:hover,:focus-visible){scale:1.09;rotate:0deg;z-index:1;outline:2px solid #a74130}
+.photos img,.photos span{width:100%;display:block;aspect-ratio:1.2;object-fit:cover}
+.photos span{background:url(december.png) 44% 99.8%/auto 406.35%}
+@media(max-aspect-ratio:1/1){
+ .stub{bottom:auto;top:38%;font-size:12px}
+ .pencil svg{rotate:65deg}
+ #album article{width:min(86vw,49svh);padding:4vw;background:var(--rule)}
+ #album h2{font-size:7cqw}
+ .photos{grid-template-columns:1fr 1fr;gap:3cqw}
+ .photos button{font-size:4cqw}
+ .photos img{aspect-ratio:1.8}
+ .photos span{aspect-ratio:1.8}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .leaf{width:43svh}
+ .inscription small{font-size:4cqw}
+ .pencil{font-size:.63em}
+ #album article{width:98svh;padding:2svh}
+}
