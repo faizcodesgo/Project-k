@@ -357,9 +357,9 @@ function removePage(){
 function openChapter(index){
  if(turning||stack.length!==index)return
  page=document.createElement('iframe')
- page.title=['','The Announcement','The Explanation and The Goodbye','29 November'][index]
+ page.title=['','The Announcement','The Explanation and The Goodbye','29 November','The Investigation and The Truth'][index]
  page.style.visibility='hidden'
- page.src='files/announcement/'+['','index','goodbye','day'][index]+'.html'+(still?'#still':'')
+ page.src='files/announcement/'+['','index','goodbye','day','investigation'][index]+'.html'+(still?'#still':'')
  if(index===1)announce.textContent='Opening…'
  stack.push(page)
  root.append(page)
@@ -370,7 +370,11 @@ announce.onclick=()=>openChapter(1)
 addEventListener('message',e=>{
  if(!page||e.source!==page.contentWindow)return
  if(e.data==='announcement-back'||e.data==='prev')closePage()
- if(e.data==='next')openChapter(stack.length===2?2:3)
+ if(e.data==='next'&&stack.length<5)openChapter(stack.length)
+ if(e.data==='case-closed'&&stack.length===5&&!turning){
+  while(page)removePage()
+  back();album()
+ }
  if(e.data==='announcement-ready'){
   page.style.visibility='visible';stack.at(-2).inert=true;announce.textContent='← The Announcement';turn(1)
  }

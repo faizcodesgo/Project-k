@@ -7,6 +7,10 @@ function leave(){
 }
 document.querySelector('#previous').onclick=document.querySelector('#back').onclick=leave
 addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();leave()}})
+document.querySelector('#investigate').onclick=()=>{
+ if(parent===window)location.href='investigation.html'
+ else parent.postMessage('next','*')
+}
 const im=new Image();im.src='ink.png';await im.decode()
 const [boy,girl]=await Promise.all(['notebook.png','wave.png'].map(async src=>{const img=new Image();img.src=src;await img.decode();return img}))
 const panels=[...document.querySelectorAll('main > section:not(#a):not(#b)')],media=matchMedia('(prefers-reduced-motion:reduce)')
