@@ -283,7 +283,66 @@ function enter(){
 }
 const announce=$('#announce')
 let page
+function createTurn(){
+ const sheet=document.createElement('canvas'),g=sheet.getContext('2d')
+ sheet.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26'
+ root.append(sheet)
+ let w,h,active=false,progress=0,goal=0,then=0
+ const front=after,ink=art[3]
+ function size(){w=innerWidth;h=innerHeight;const d=Math.min(1.6,devicePixelRatio);sheet.width=w*d;sheet.height=h*d;g.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size)
+
+ function settle(i){
+  active=false;front.style.clipPath='';front.style.zIndex=''
+  g.clearRect(0,0,w,h)
+  if(!i){removePage();return}
+  after.style.visibility='hidden';page.inert=false;page.focus()
+ }
+ function turn(dir){
+  if(active){goal=dir>0?1:0;return}
+  if(still){settle(dir>0);return}
+  front.style.zIndex=25;front.style.visibility='visible';page.inert=true
+  progress=dir>0?0:1;goal=1-progress;active=true;then=performance.now()
+  draw(then)
+ }
+ function draw(now){
+ const step=(now-then)/820;then=now
+ progress=Math.min(1,Math.max(0,progress+(goal?step:-step)))
+ if(progress===goal){settle(goal);return}
+ const t=progress*progress*(3-2*progress),s=Math.sin(Math.PI*t)
+ const x=w*t,lean=Math.min(h*.4,w*.43)*s,fold=w*.32*s
+ const line=(v)=>x+lean*(.45-v)+.06*w*s*Math.sin(Math.PI*v)
+ const edge=v=>line(v)+fold*(.44+.72*v)
+ const pts=[]
+ for(let k=0;k<=32;k++)pts.push(line(k/32)+'px '+k*3.125+'%')
+ front.style.clipPath='polygon('+pts.join(',')+',100% 100%,100% 0%)'
+ g.clearRect(0,0,w,h)
+ g.save();g.beginPath()
+ for(let i=0;i<=64;i++)g.lineTo(line(i/64)-1,i*h/64)
+ for(let i=64;i>=0;i--)g.lineTo(edge(i/64),i*h/64)
+ g.closePath();g.shadowColor='#100a07aa';g.shadowBlur=36*s;g.shadowOffsetX=8*s;g.fillStyle='#ebe4d3';g.fill();g.shadowColor='transparent';g.clip()
+ const grad=g.createLinearGradient(0,0,100,0)
+ for(const [a,c] of [[0,'#786f61'],[.04,'#c3baaa'],[.19,'#fffdf2'],[.36,'#f9f4e5'],[.8,'#e6dec9'],[.98,'#d6cdba'],[1,'#fffaeb']])grad.addColorStop(a,c)
+ for(let y=0;y<h;y+=2){
+  const v=y/h,l=line(v),r=edge(v);g.save();g.translate(l,y);g.scale(Math.max(.001,(r-l)/100),1)
+  g.fillStyle=grad;g.fillRect(-3,0,107,2.2)
+  g.restore()
+ }
+ g.globalAlpha=.05;g.translate(x*2,0);g.scale(-1,1);if(ink.naturalWidth){const z=Math.max(w/ink.width,h/ink.height);g.drawImage(ink,(w-z*ink.width)/2,(h-z*ink.height)/2,z*ink.width,z*ink.height)}
+ g.restore()
+ requestAnimationFrame(draw)
+}
+
+ return turn
+}
+const turn=createTurn()
 function closePage(){
+ if(!page)return
+ if(page.style.visibility==='hidden')removePage()
+ else turn(-1)
+}
+function removePage(){
+ after.style.visibility='visible'
  if(!page)return
  page.remove();page=null;after.inert=false
  announce.textContent='← The Announcement'
@@ -304,7 +363,7 @@ addEventListener('message',e=>{
  if(!page||e.source!==page.contentWindow)return
  if(e.data==='announcement-back')closePage()
  if(e.data==='announcement-ready'){
-  page.style.visibility='visible';after.inert=true;page.focus()
+  page.style.visibility='visible';after.inert=true;announce.textContent='← The Announcement';turn(1)
  }
 })
 function back(){
@@ -324,7 +383,7 @@ host.addEventListener('continue',openPanels)
 if(pendingJump&&Math.abs(host.getBoundingClientRect().top-h)<3)openPanels()
 addEventListener('keydown',e=>{
  if(e.defaultPrevented||document.querySelector('dialog').open||e.ctrlKey||e.metaKey||e.altKey)return
- if(e.key==='Escape'&&page){e.preventDefault();closePage();return}
+ if(page){if(e.key==='Escape'){e.preventDefault();closePage()}return}
  if(e.key==='Escape'&&(inside||flight)){e.preventDefault();back();return}
  if(flight)return
  if(inside){
