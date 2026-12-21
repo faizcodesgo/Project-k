@@ -1,0 +1,54 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>29 November · The Files</title>
+<style>
+@font-face{font-family:ink;src:url(../visitor-italic.ttf)}
+@font-face{font-family:book;src:url(../ninth-serif.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#eeeade;color:#191817;font:23px/1.13 book,Georgia}
+header,footer,.voice,small,button{font:600 11px/1.4 monospace;text-transform:uppercase;letter-spacing:.09em}
+header,footer{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3f3c35;padding:9px 0}
+button{color:inherit;border:none;background:none;cursor:pointer;min-height:40px}
+main{width:min(88%,975px);margin:0 auto;container-type:inline-size}
+section{height:176svh;position:relative}
+article{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:3svh 0}
+h1,h2{font:normal clamp(35px,5.8cqw,60px)/1 ink;margin:0}
+.date{display:flex;align-items:center;gap:2cqw;margin:3cqw 0;perspective:700px}
+.calendar{font:normal clamp(37px,5.1cqw,58px)/1 book;position:relative;background:#171816;color:#fffaee;padding:8px 13px 4px;border-top:6px solid #812637}
+.calendar i{position:absolute;inset:0;background:#f6f1e5;color:#221e1c;padding:8px 13px 4px;transform-origin:top;backface-visibility:hidden;font-style:normal;box-shadow:0 3px 6px #15121066}
+small,.voice{color:#7f2936;display:block;margin-bottom:6px}
+canvas{display:block;width:100%;height:min(40cqw,46svh);background:#191817;outline:2px solid #161513}
+p{margin:0;background:#fffaf0;border:1.5px solid #191817;padding:.63em .85em;width:fit-content;max-width:70%;font-size:clamp(20px,2.65cqw,29px);box-shadow:3px 3px #191817;position:relative;text-wrap:pretty;white-space:pre-line}
+.right{align-self:flex-end;margin:-3cqw 4cqw 1cqw 0}.left{margin-left:4cqw}
+#reply{height:157svh}#reply p{background:#f8f7ed}#reply .voice{color:#355745}
+#reply canvas{height:min(43cqw,54svh);margin:2cqw 0;background:transparent;outline:none}
+#reply .right{margin:0 3cqw 0 0}
+#reply .left{font:normal clamp(26px,3.85cqw,41px)/1 ink;transform:rotate(-1deg)}
+#lunch{height:190svh}#lunch p{margin:0 2cqw -1cqw auto;z-index:1}#lunch canvas{height:min(43cqw,51svh)}
+footer{border-top:1px solid;border-bottom:0;margin:3cqw 0 0}
+@media(max-width:620px){
+main{width:90%}p{max-width:94%;font-size:clamp(18px,5.6cqw,23px)}canvas{height:42svh}
+.date{margin:5cqw 0}.right{margin:-4cqw 0 3cqw 0}.left{margin:0}
+#reply canvas{height:49svh;margin:3cqw 0}#lunch canvas{height:48svh}
+#lunch p{margin:0 0 4cqw auto}small,.voice,header,footer,button{font-size:10px}
+}
+@media(max-height:600px){article{position:relative;min-height:auto}section,#reply,#lunch{height:auto}canvas,#lunch canvas,#reply canvas{height:60svh}}
+@media(prefers-reduced-motion:reduce){article{position:relative;min-height:auto}section,#reply,#lunch{height:auto}}
+html.still article{position:relative;min-height:auto}html.still section,html.still #reply,html.still #lunch{height:auto}
+</style>
+<main>
+<section><article>
+<header><button id="back">← The Goodbye</button><span>2026</span></header>
+<div class=date><div class=calendar>29<i>28</i></div><h1>November</h1></div>
+<canvas aria-label="Kruti glances back as students pass through the college gate."></canvas>
+<p class=right><span class=voice>Kruti · 16:03</span>I m attached to so many thing here,I jst can't</p>
+<p class=left><span class=voice>Kruti · 16:03</span>After years cmg banglore  was my big dream it happened over decades,noww how cm i</p>
+</article></section>
+<section id=reply><article>
+<p class=right><span class=voice>Faiz · 16:04</span>Idk why but I think u won't</p>
+<canvas aria-label="Kruti waves first. Faiz returns the gesture as she leaves."></canvas>
+<p class=left><span class=voice>Faiz · 16:04</span>Or idk I'm hoping for that maybe</p>
+</article></section>
+<section id=lunch><article>
+<p><span class=voice>Kruti · 16:04</span>I can't live alone there,he dad goes to work,I have go clg alone,eat alone sleep alone no one to trust or talk</p>
+<canvas aria-label="An imagined lunch alone. The view widens to reveal the long table."></canvas>
+<footer><button id="previous">← The Goodbye</button><button onclick="window.scrollTo(0,0)">↑ Read again</button></footer>
+</article></section>
+</main><script src=day.js></script></html>

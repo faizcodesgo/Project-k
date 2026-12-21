@@ -89,13 +89,17 @@ h2:after{transform-origin:top;transform:scaleY(var(--length,1))}
 </section>
 <div class=pair><section><div class=art role=img aria-label="Faiz looks up from his phone."></div></section><section><div class=art role=img aria-label="Kruti looks down at her phone."></div></section></div>
 <section class=closing><p class="f last"><small>Faiz · 19:09</small>Why not go crazy?</p></section>
-<footer>III<button onclick="window.scrollTo(0,0)">↑ Read again</button></footer></main>
+<footer><button id="november">29 November →</button><button onclick="window.scrollTo(0,0)">↑ Read again</button></footer></main>
 <script>
 function leave(){
  if(parent===window)history.back()
  else parent.postMessage('prev','*')
 }
 document.querySelector('[data-turn]').onclick=leave
+document.querySelector('#november').onclick=()=>{
+ if(parent===window)location.href='day.html'
+ else parent.postMessage('next','*')
+}
 addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();leave()}})
 let still=matchMedia('(prefers-reduced-motion:reduce)').matches
 const display=document.querySelector('.display')

@@ -84,10 +84,11 @@ const $=s=>root.querySelector(s),canvas=$('#flight');let ctx=canvas.getContext('
 let pendingJump=false
 function deferJump(){pendingJump=true}
 host.addEventListener('continue',deferJump)
-const art=await Promise.all(['01-discovery','02-dare','03-crossing','04-notification'].map(async name=>{
+const art=await Promise.all(['01-discovery','02-dare',null,'04-notification'].map(async name=>{
+ if(!name)return null
  const im=new Image();im.fetchPriority='low';im.src='files/'+name+'.png';await im.decode();return im
 }))
-const {min,max,hypot,sin,cos,PI,round}=Math,W=1672,H=941
+const {min,max,sin,cos,PI,round}=Math,W=1672,H=941
 const clamp=a=>max(0,min(1,a)),smooth=x=>(x=clamp(x),x*x*(3-2*x)),ease=(x,a,b)=>smooth((x-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x
 let seed=1997
 const rand=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -107,6 +108,7 @@ const accents=[
  'M949 518 L970 515 Q908 634 827 735 L826 848 L812 834 L799 850 L808 722Z'
 ]
 const plates=art.map((im,i)=>{
+ if(!im)return null
  const g=surface(W,H)
  g.filter='grayscale(1) contrast(1.09) brightness(1.09)'
  g.drawImage(im,0,0);g.filter='none'
@@ -127,11 +129,6 @@ const plates=art.map((im,i)=>{
  g.globalCompositeOperation='source-over'
  graphite(g,i);return g.canvas
 })
-const paper=surface(320,216)
-paper.fillStyle='#ede7d8';paper.fillRect(0,0,320,216)
-for(let y=20;y<216;y+=17){paper.fillStyle='#46392f55';paper.fillRect(0,y,320,1)}
-paper.fillStyle='#702732aa';paper.fillRect(46,0,1,216)
-for(let [x,y,a,b] of grains){paper.fillStyle='rgba(35,28,29,'+.23*a+')';paper.fillRect(x*320,y*216,1+3*b,1)}
 const media=matchMedia('(prefers-reduced-motion: reduce)')
 
 let w,h,clock=0,still=media.matches,flight=false,start,fromX,fromY,inside=false,until=0,saved=0
@@ -154,53 +151,47 @@ function rain(t,x,y,b,d){
  }
  ctx.stroke();ctx.restore()
 }
-function flyingPage(i,z,t,S){
- const [a,b,c,d]=grains[i+41],theta=2*PI*a+i*2.3+1.8*t
- const dist=(.07+.19*b)*S/z,sz=S*(.032+.036*c)/z
- if(dist>1.3*S||sz<4)return
- ctx.save();ctx.translate(cos(theta)*dist,sin(theta)*dist*.78)
- ctx.rotate(theta+1.6+(d-.5)*2.6+t*3)
- ctx.globalAlpha=.91*ease(t,.02,.20)*(1-ease(t,.72,.87))*ease(z,1.02,.63)
- const turn=t*5+i*1.23,fold=cos(turn)*.88
- const source=i%4===0?plates[0]:paper.canvas,sw=source.width,sh=source.height
- const N=16
- for(let j=0;j<N;j++){
-   const x=j/N-.5,u=(j+1)/N-.5
-   const y=.19*sin(x*4+turn),y2=.19*sin(u*4+turn)
-   const p=1/(1+.31*x*sin(turn)),p2=1/(1+.31*u*sin(turn))
-   ctx.save()
-   ctx.transform((u*p2-x*p)*sz,(y2*p2-y*p)*sz,sz*fold*.07,sz*(.69-.18*sin(turn))*p,sz*x*p,sz*y*p)
-   ctx.drawImage(source,j*sw/N,0,sw/N,sh,0,-.5,1.07,1)
-   ctx.fillStyle='rgba(22,19,18,'+(.12+.27*(1-cos(turn+x*4)))+')'
-   ctx.fillRect(0,-.5,1.05,1)
-   ctx.restore()
- }
- ctx.restore()
-}
-function passage(t){
- const S=hypot(w,h),into=ease(t,0,.34),rush=ease(t,.1,.94),end=ease(t,.76,1)
- const cx=lerp(fromX,w*.5,into)+w*.079*sin(PI*2*rush),cy=lerp(fromY,h*.46,into)-h*.066*sin(PI*rush)
+const {abs}=Math
+const flakes=Array.from({length:640},()=>[rand(),rand(),rand(),rand()])
 
- ctx.save();ctx.translate(cx,cy)
- if(into<1){
-   const radius=1.12*S*into
-   ctx.rotate(-.105*(1-into));box(-radius,-radius*.67,radius*2,radius*1.34)
+function passage(progress){
+ const t=progress*2.5,g=ctx,x=fromX,y=fromY,d=canvas.width/w
+ const open=ease(t,.76,2.22),reach=ease(t,.23,1.12),s=max(2,Math.round(w/355))
+ const fog=g.createRadialGradient(x,y,0,x,y,max(w,h)*.8)
+ fog.addColorStop(0,'rgba(0,0,0,'+(.65*ease(t,0,.7))+')')
+ fog.addColorStop(.52,'rgba(3,1,7,'+(.58*ease(t,.18,1.7))+')')
+ fog.addColorStop(1,'rgba(3,1,7,'+(.95*ease(t,.36,1.96))+')')
+ g.fillStyle=fog;g.fillRect(0,0,w,h)
+ const edge=(j,sign)=>{
+ const f=(j-y)/h,a=flakes[Math.abs(Math.round(j/s))%640]
+ const spine=x+w*(.022*sin(f*13)+.009*sin(f*48)+.004*sin(f*129)+.008*(a[0]-.5))
+ const swell=1-.46*abs(f)+.045*sin(f*27+sign*3+t*5)+.019*sin(f*95-sign*t*8)
+ return Math.round((spine+sign*(s*.7+open*w*1.24*swell+(a[sign+2]-.5)*s*11*open))/s)*s
  }
- ctx.fillStyle='#0b0b0b';ctx.fillRect(-S,-S,S*2,S*2)
- const mag=max(w/1180,h/610)*(1+1.29*rush+2.46*end)
- ctx.save();ctx.rotate(-.15+.31*rush)
- ctx.drawImage(plates[2],-1041*mag,-315*mag,W*mag,H*mag)
- ctx.restore()
- ctx.globalAlpha=.5*sin(PI*rush)
- ctx.beginPath()
- for(let [a,b,c,d] of grains.slice(0,164)){
-   let angle=a*PI*2,r=S*(.09+.6*((b+1.45*rush)%1)),l=r*(.07+.29*c)
-   ctx.moveTo(cos(angle)*r,sin(angle)*r);ctx.lineTo(cos(angle)*(r+l),sin(angle)*(r+l))
+ for(let j=0;j<h;j+=s){
+ if(abs(j-y)>reach*h)continue
+ const l=edge(j,-1),b=edge(j,1),a=flakes[(j/s)%640]
+ for(const sign of [-1,1]){
+ const z=sign<0?l:b
+ for(let k=4;k>0;k--){
+ g.fillStyle=['','#280f19','#130915bc','#140d1d60','#110d192a'][k]
+ g.fillRect(z,j,sign*k*k*(s*.26+open*w*.012)*(1+.3*sin(j*.03+t*6)+a[1]*.4),s+.4)
  }
- ctx.strokeStyle='#fffbef';ctx.lineWidth=.9;ctx.stroke();ctx.globalAlpha=1
- const pages=Array.from({length:16},(_,i)=>[i,1.04-((i/16+rush*1.25)%1)]).sort((a,b)=>b[1]-a[1])
- for(const [i,z] of pages)flyingPage(i,z,t,S)
- ctx.restore();ctx.fillStyle='rgba(0,0,0,'+end+')';ctx.fillRect(0,0,w,h)
+ if(a[2]>.71) {g.fillStyle=a[3]>.83?'#c38d78':'#74313d';g.fillRect(z,j,sign*s*(1+a[1]*2),s)}
+ }
+ g.fillStyle='#020103';g.fillRect(l,j,b-l,s+.6)
+ }
+ for(const [a,b,c,e] of flakes){
+ const u=(t-.46-b*.97)/.76
+ if(u<=0||u>=1)continue
+ const sign=a>.5?1:-1,j=h*c
+ if(abs(j-y)>reach*h)continue
+ const z=edge(j,sign)+sign*w*(.02+.38*e)*(1-u*u)
+ g.save();g.translate(z,j+(y-j)*.24*u*u);g.rotate(a*20+u*5)
+ g.globalAlpha=sin(u*Math.PI);g.fillStyle=e>.91?'#b79179':e>.8?'#612532':'#09060a'
+ g.fillRect(0,0,s*(1+e*3),s*(1+4*b));g.restore()
+ }
+ g.fillStyle='rgba(0,0,0,'+ease(t,1.86,2.5)+')';g.fillRect(0,0,w,h)
 }
 
 const frames=[
@@ -281,7 +272,7 @@ function paint(now){
 }
 function enter(){
  if(flight||inside)return
- const r=photo.getBoundingClientRect();fromX=r.left+r.width*.5;fromY=r.top+r.height*.35
+ const r=photo.getBoundingClientRect();fromX=r.left+r.width*.5;fromY=r.top+r.height*.5
  saved=scrollY;flight=true;schedule();start=performance.now();canvas.hidden=false;main.inert=true
  document.documentElement.style.overflow='hidden'
 }
@@ -363,23 +354,23 @@ function removePage(){
  if(page){page.focus();page.contentWindow.postMessage('resume','*')}
  else{announce.focus({preventScroll:true});schedule()}
 }
-function openChapter(second){
- if(turning||stack.length!==(second?2:1))return
+function openChapter(index){
+ if(turning||stack.length!==index)return
  page=document.createElement('iframe')
- page.title=second?'The Explanation and The Goodbye':'The Announcement'
+ page.title=['','The Announcement','The Explanation and The Goodbye','29 November'][index]
  page.style.visibility='hidden'
- page.src='files/announcement/'+(second?'goodbye':'index')+'.html'+(still?'#still':'')
- if(!second)announce.textContent='Opening…'
+ page.src='files/announcement/'+['','index','goodbye','day'][index]+'.html'+(still?'#still':'')
+ if(index===1)announce.textContent='Opening…'
  stack.push(page)
  root.append(page)
  const pending=page
  setTimeout(()=>{if(page===pending&&page.style.visibility==='hidden')closePage()},15000)
 }
-announce.onclick=()=>openChapter(false)
+announce.onclick=()=>openChapter(1)
 addEventListener('message',e=>{
  if(!page||e.source!==page.contentWindow)return
  if(e.data==='announcement-back'||e.data==='prev')closePage()
- if(e.data==='next')openChapter(true)
+ if(e.data==='next')openChapter(stack.length===2?2:3)
  if(e.data==='announcement-ready'){
   page.style.visibility='visible';stack.at(-2).inert=true;announce.textContent='← The Announcement';turn(1)
  }
