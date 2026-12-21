@@ -9,7 +9,7 @@ document.querySelector('#previous').onclick=document.querySelector('#back').oncl
 addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();leave()}})
 const im=new Image();im.src='ink.png';await im.decode()
 const [boy,girl]=await Promise.all(['notebook.png','wave.png'].map(async src=>{const img=new Image();img.src=src;await img.decode();return img}))
-const panels=[...document.querySelectorAll('section')],media=matchMedia('(prefers-reduced-motion:reduce)')
+const panels=[...document.querySelectorAll('main > section:not(#a):not(#b)')],media=matchMedia('(prefers-reduced-motion:reduce)')
 const {sin,cos,min,max,PI}=Math,clamp=t=>min(1,max(0,t)),mix=(a,b,t)=>a+(b-a)*t
 function ease(t,a=0,b=1){let v=clamp((t-a)/(b-a));return v*v*(3-2*v)}
 let g,w,h,time=0,start=0,still=false
@@ -114,6 +114,19 @@ function lunch(t){
  for(const [a,c] of [[0,'#14111200'],[.36,'#1411122d'],[.5,'#14111233'],[1,'#14111200']])shadow.addColorStop(a,c)
  g.fillStyle=shadow;g.fillRect(0,0,w,h-band)
 }
+const $=q=>document.querySelector(q)
+function drawClosing(){
+ function progress(id){const r=$(id).getBoundingClientRect();return still?1:-r.top/Math.max(1,r.height-innerHeight)}
+ const u=progress('#a'),v=progress('#b')
+ $('#pair').style.setProperty('--light',(ease(u,0,.36)*170-85)+'%')
+ $('#alone').style.clipPath='inset(0 0 0 '+100*(1-ease(u,.14,.49))+'%)'
+ $('.second').style.opacity=ease(u,.49,.7)
+ $('#point').style.clipPath='inset(0 '+100*(1-ease(v,-.32,.14))+'% 0 0)'
+ $('#point').style.setProperty('--stroke',ease(v,-.12,.07)*19+'%')
+ $('#words').style.opacity=ease(v,.08,.29)
+ $('#earlier').style.opacity=ease(v,.54,.75)
+ $('#b').style.setProperty('--line',100*ease(v,.71,.96)+'%')
+}
 let queued=false,timer
 function queue(){if(!queued){queued=true;requestAnimationFrame(paint)}}
 function paint(now){
@@ -121,6 +134,7 @@ function paint(now){
  if(!start)start=now
  time=(now-start)/1000
  still=fixed||media.matches||innerHeight<=600
+ drawClosing()
  let alive=false
  panels.forEach((s,i)=>{
  const r=s.getBoundingClientRect(),c=s.querySelector('canvas')

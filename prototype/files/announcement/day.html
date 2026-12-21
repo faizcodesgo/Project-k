@@ -32,6 +32,34 @@ main{width:90%}p{max-width:94%;font-size:clamp(18px,5.6cqw,23px)}canvas{height:4
 @media(max-height:600px){article{position:relative;min-height:auto}section,#reply,#lunch{height:auto}canvas,#lunch canvas,#reply canvas{height:60svh}}
 @media(prefers-reduced-motion:reduce){article{position:relative;min-height:auto}section,#reply,#lunch{height:auto}}
 html.still article{position:relative;min-height:auto}html.still section,html.still #reply,html.still #lunch{height:auto}
+#a,#b{height:205svh}
+#a p,#b p{max-width:92%;z-index:2;font-size:clamp(20px,2vw,26px)}
+#a .second{font:clamp(32px,4vw,52px) ink}
+#a header{margin-bottom:3svh}
+html.still #a,html.still #b{height:auto}
+figure{position:relative;margin:0;overflow:hidden;outline:2px solid;background:#191813}
+img{display:block;position:absolute;max-width:none;pointer-events:none}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#pair figure{height:min(31vw,40svh);min-height:min(24vw,40svh)}#pair img{min-width:202%;height:406%;top:-102%;width:auto;left:50%;transform:translateX(-25%)}
+#pair figure:first-child img{transform:translateX(-75%)}
+#pair figure:first-child{grid-column:1;grid-row:1}
+#pair figure:last-child{grid-column:2;grid-row:1}
+#pair figure:last-child:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 42%,#ffffed77 48%,transparent 54%);transform:translateX(var(--light))}
+.first{margin:0 3% -1% auto}.second{margin:-1% 0 0 4%;font:clamp(32px,4vw,52px) ink}#a .first small{color:#3d594a}
+#study,#point{height:min(24vw,30svh)}#study img,#point img{height:409%;left:43%;transform:translateX(-43%);top:-205%;min-width:100%}
+#point{margin:12px 0 0;height:min(19vw,22svh)}#point img{top:-308%;left:39%;transform:translateX(-39%);height:410%}
+#point:after{content:"";position:absolute;top:81%;left:39%;height:1px;width:var(--stroke);background:#372819;transform-origin:left;transform:rotate(-2deg)}
+#b .first{margin-bottom:-12px}
+#words{margin:-36px 3% 0 auto}
+#earlier{margin:16px 3% 0 auto}
+mark{background:linear-gradient(#ad5c5045,#ad5c5045) left 92%/var(--line) 32% no-repeat;color:inherit}
+@media(max-width:680px){
+#pair{grid-template-columns:1fr}#pair figure{height:26svh}#pair figure:last-child{grid-area:1/1}#pair figure:first-child{grid-area:2/1}
+#study{height:28svh}#point{height:18svh}#words{margin-top:-14px}#pair img{min-width:202%}
+}
+@media(prefers-reduced-motion:reduce),(max-height:620px){#a,#b{height:auto}#pair figure{min-height:140px}#study,#point{min-height:140px}}
+
+@media(max-height:620px){#a article,#b article{position:relative}}
 </style>
 <main>
 <section><article>
@@ -49,6 +77,18 @@ html.still article{position:relative;min-height:auto}html.still section,html.sti
 <section id=lunch><article>
 <p><span class=voice>Kruti · 16:04</span>I can't live alone there,he dad goes to work,I have go clg alone,eat alone sleep alone no one to trust or talk</p>
 <canvas aria-label="An imagined lunch alone. The view widens to reveal the long table."></canvas>
+
+</article></section>
+<section id=a><article><header><span>The Files &nbsp; / &nbsp; IV</span><span>29 November 2026</span></header>
+<p class=first><small>Faiz · 16:06</small>I'll cry orelse 😭</p>
+<div id=pair><figure id=alone><img src=absence.png alt="Faiz sits with his glasses dangling from one hand."></figure><figure id=glasses><img src=absence.png alt="His eyes close as he removes his glasses."></figure></div>
+<p class=second><small>Kruti</small>Don't cry</p></article></section>
+<section id=b><article>
+<p class=first><small>Kruti · 16:10</small>What else can I do</p>
+<figure id=study><img src=absence.png alt="Kruti leans over an unfinished sketch."></figure>
+<figure id=point><img src=absence.png alt="Her pencil stops."></figure>
+<p id=words><small>Kruti · 16:10</small>Nthg to do heree!!!!<mark>everything is planned</mark> in my absence</p>
+<p id=earlier><small>Kruti · 28 November · 18:56</small>Faiz <mark>everything is planned</mark></p>
 <footer><button id="previous">← The Goodbye</button><button onclick="window.scrollTo(0,0)">↑ Read again</button></footer>
 </article></section>
 </main><script src=day.js></script></html>
