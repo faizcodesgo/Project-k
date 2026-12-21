@@ -37,7 +37,7 @@ function paint(now){
   if(id==='read'&&r.width/r.height<2)x=634
   if(id==='phone'&&r.width/r.height<1){y=449;x=431}
   if(id==='book'&&r.width/r.height<.8){x=1390;y=412;h=872}
-  const scale=Math.max(c.width/w,c.height/h)*(1+p*(id==='eyes'?.075:.035))
+  const scale=Math.max(c.width/w,c.height/h)*(1+p*(id==='eyes'?.39:.035))
   g.setTransform(scale,0,0,scale,c.width/2-x*scale,c.height/2-y*scale)
   g.drawImage(imgs[i],0,0)
   g.save()
@@ -80,6 +80,10 @@ function leave(){
  else history.back()
 }
 $('#return').onclick=leave
+$('#explain').onclick=()=>{
+ if(parent===window)location.href='goodbye.html'
+ else parent.postMessage('next','*')
+}
 addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();leave()}})
 if(parent!==window)parent.postMessage('announcement-ready','*')
 })()

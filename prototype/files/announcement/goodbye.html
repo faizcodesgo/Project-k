@@ -1,0 +1,161 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The Explanation · The Goodbye</title><style>
+@font-face{font-family:ink;src:url(../visitor-italic.ttf)}
+@font-face{font-family:book;src:url(../ninth-serif.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#eeeadd;color:#211d19;font:22px/1.15 book,Georgia}
+main{width:min(90vw,840px);margin:4vh auto 9vh;container-type:inline-size}
+header,footer{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid;padding:10px 0}
+footer{border:0;border-top:1px solid}
+header,footer,small,button{font:600 11px/1.4 monospace;text-transform:uppercase;letter-spacing:.08em}
+button{cursor:pointer;border:none;color:inherit;background:none;padding:10px 0}
+h1{font:normal clamp(35px,6.6cqw,58px)/1 ink;margin:4cqw 0}
+section{position:relative;display:flex;flex-direction:column;margin:0 0 3cqw;background:#161512;isolation:isolate;overflow:hidden;outline:2px solid;padding:3cqw;gap:2cqw}
+.art{position:absolute;inset:0;z-index:-1;background:center/cover url(phone.png);transform:scale(var(--scale,1));filter:grayscale(.36)}
+p{margin:0;background:#fffaf1;padding:.6em .75em;max-width:52%;width:fit-content;box-shadow:0 0 0 1.5px #171514,3px 3px #0004;font-size:clamp(18px,2.8cqw,25px)}
+small{display:block;color:#802637;margin-bottom:4px}.f{background:#eff1e7;align-self:end}.f small{color:#334937}
+.open{min-height:48cqw;justify-content:space-between}.open p:last-child{margin-top:4cqw}
+.middle{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}.middle section{min-height:43cqw;justify-content:end}.middle p{max-width:100%}
+.kruti{background:url(kruti.png) left 0 top 0/200% auto no-repeat #1a1815;filter:grayscale(.74) brightness(1.055)}
+.faiz{background:url(faiz.png) 40% 0/285% auto no-repeat #151413;filter:grayscale(.88);clip-path:inset(0 0 max(0px,calc(100% - 50cqw)) 0)}
+.finish{min-height:42cqw;justify-content:space-between}.finish .art{background:url(phone.png) 0 65%/188% auto;filter:grayscale(.65) brightness(.69)}
+.finish .f{font:normal clamp(30px,5.4cqw,48px)/1 ink;transform:rotate(-2deg)}
+@media(max-width:620px){p{max-width:86%}section{gap:6cqw;padding:4cqw;margin-bottom:5cqw}.open{min-height:111cqw}.open .art{background-position:72% center}.middle{gap:3cqw}.middle section{padding:44cqw 2cqw 3cqw;justify-content:start}.middle p{font-size:17px}.finish{min-height:76cqw}.finish .art{background-size:235% auto}small{font-size:10px}}
+
+.open{height:56.28cqw;min-height:0;display:block;padding:0}
+.open .device{position:absolute;inset:0;background:url(phone.png) center/cover;transform:scale(var(--scale));transform-origin:68% 41%}
+.display{position:absolute;top:15.4%;left:53.5%;width:22.4%;height:46.7%;transform-origin:top left;transform:rotate(-12deg) skewX(1deg);border-radius:2.3cqw 2.3cqw 0 0;overflow:hidden;background:linear-gradient(#102026 65%,transparent);color:white;font:1.38cqw/1.21 Arial,sans-serif;padding:0 .65cqw}
+.display:after{content:'';position:absolute;inset:0;background:linear-gradient(128deg,transparent 20%,#fff1 39%,transparent 55%);pointer-events:none}
+.display strong{display:flex;align-items:center;background:#1d353b;margin:0 -.7cqw;padding:2.1cqw .7cqw .8cqw;gap:.6cqw}
+.display strong:before{content:'';position:absolute;border-radius:50%;width:1cqw;height:1cqw;background:#060808;top:.4cqw;left:48%}
+.display strong:after{content:'⋮';margin-left:auto}
+.display i{background:url(kruti.png) 6% 37%/260%;width:2.3cqw;height:2.3cqw;border-radius:50%}
+.bubble{width:90%;padding:.6cqw;background:#26373f;margin:.64cqw 0;border-radius:.65cqw}
+.bubble:first-of-type{margin-left:auto;background:#08594d}
+.bubble time{font-size:1cqw;display:block;text-align:right;color:#c0d6d2}
+.open p{position:absolute;max-width:46%;left:3%;bottom:8%}.open p.f{bottom:auto;top:10%;left:6%;max-width:39%}
+h2{font:normal clamp(38px,7cqw,70px)/1 ink;margin:9cqw 0 4cqw;border-top:1px solid #867e6f;padding-top:5cqw;position:relative}
+h2:after{content:'';position:absolute;right:13%;top:-9cqw;background:#752236;width:2.4cqw;height:17cqw;clip-path:polygon(0 0,100% 0,100% 100%,50% 85%,0 100%)}
+.rainy{min-height:34cqw;justify-content:space-between}.rainy .art{background:url(../04-notification.png) center 8%/cover;filter:grayscale(.85) brightness(.62)}
+.past .art{background:url(../lecture.png) center/cover;filter:grayscale(.72)}
+.past{padding-top:39cqw;gap:1.4cqw}.past p{max-width:76%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;margin:5cqw 0 3cqw}
+.pair section{padding:0;aspect-ratio:1;margin:0}
+.pair .art{background:url(together.png) 0 0/200% auto;filter:grayscale(.56)}
+.pair section:last-child .art{background-position:100% 0}
+.closing{background:#191919;gap:3cqw;padding:4cqw}.closing p{max-width:78%}.closing .last{font:normal clamp(32px,6cqw,54px)/1 ink;margin-top:4cqw;transform:rotate(-2deg)}
+@media(max-width:620px){
+.open{height:143cqw;display:flex;justify-content:end;gap:2cqw;padding:3cqw}
+.open .device{width:200%;height:112.56cqw;left:-92%;transform-origin:70% 25%}
+.display{font-size:2.76cqw;padding:0 1.3cqw;border-radius:4cqw 4cqw 0 0}
+.display strong{padding:4cqw 1.4cqw 2cqw;margin:0 -1.4cqw}
+.display i{width:5cqw;height:5cqw}.display strong:before{top:1cqw;width:2cqw;height:2cqw}
+.bubble{padding:1.2cqw;margin:1.4cqw 0}.bubble time{font-size:2cqw}
+.open p,.open p.f{position:relative;inset:auto;max-width:89%;margin:0}
+.rainy{min-height:65cqw}.past{padding-top:54cqw;gap:3cqw}.past .art{background-size:108% auto;background-position:top}.past p,.closing p{max-width:94%}
+}.display strong{white-space:nowrap;letter-spacing:-.02em;font-size:1.32cqw}@media(max-width:620px){.display strong{font-size:2.64cqw}}.past .art:after,.finish .art:after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(var(--sweep))}
+.past .art:after{background:linear-gradient(108deg,transparent 30%,#28222142 32% 34%,transparent 36% 51%,#28222132 53% 55%,transparent 58%)}
+.finish .art:after{background:linear-gradient(95deg,#101010a8,transparent 48%)}
+h2:after{transform-origin:top;transform:scaleY(var(--length,1))}
+.rainy svg{position:absolute;left:30%;width:37%;top:0;height:50%;overflow:hidden;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .rainy g{animation:fall 2.6s linear infinite}
+ .rainy g:last-child{animation-duration:1.7s}
+ .display:after{animation:reflection 1.8s ease-out both}
+}
+@keyframes fall{to{transform:translate(-6px,100px)}}
+@keyframes reflection{from{transform:translateX(-90%)}to{transform:translateX(52%)}}
+</style>
+<main><header><button data-turn=prev onclick="if(parent===window)history.back()">↶ Back</button>28 Nov 2026<button id=motion hidden>Still frames</button></header><h1>The explanation</h1>
+<section class=open><div class=device><div class=display aria-hidden=true><strong>‹ <i></i>single braincell 🤓</strong></div></div>
+<p class=f><small>Faiz · 18:45</small>Why not???? It's just 2.5 years no 😭</p>
+<p><small>Kruti · 18:46</small>He got transferred and wants me to be theree too,even mummy is taking his side</p></section>
+<div class=middle>
+<section style="grid-area:1/2"><div class="art faiz"></div><p class=f><small>Faiz · 18:47</small>So basically what'll u doooo</p></section>
+<section style="grid-area:1/1"><div class="art kruti"></div><p><small>Kruti · 18:53</small>Thats what I said,he already planned everythingg</p></section>
+</div>
+<section class=finish><div class=art></div><p><small>Kruti · 18:56</small>Faiz everything is planned</p>
+<p class=f><small>Faiz · 18:57</small>No it's not</p></section>
+<h2>The goodbye</h2>
+<section class=rainy><div class=art></div>
+<p><small>Kruti · 18:59</small>The thing is,I can't do this</p>
+<p class=f><small>Faiz · 19:00</small>It's fyn kruti don't stress</p></section>
+<section class=past><div class=art></div>
+<p><small>Kruti · 19:02 · Edited</small>If I knew this i would nvr make friendship with u</p>
+<p class=f><small>Faiz · 19:03</small>Shadup I'm happy for whatever happened</p>
+<p class=f><small>Faiz · 19:05</small>No don't say that u won't leave</p></section>
+<section class=closing>
+<p><small>Kruti · 19:06</small>Stop being like beforee,if I get attached its veryy hard for me to leavee</p>
+<p class=f><small>Faiz · 19:09</small>Same goes for me tooo</p>
+<p class=f><small>Faiz · 19:09</small>But listen see if we have little time why spend the remaining ones like that</p>
+</section>
+<div class=pair><section><div class=art role=img aria-label="Faiz looks up from his phone."></div></section><section><div class=art role=img aria-label="Kruti looks down at her phone."></div></section></div>
+<section class=closing><p class="f last"><small>Faiz · 19:09</small>Why not go crazy?</p></section>
+<footer>III<button onclick="scrollTo(0,0)">↑ Read again</button></footer></main>
+<script>
+function leave(){
+ if(parent===window)history.back()
+ else parent.postMessage('prev','*')
+}
+document.querySelector('[data-turn]').onclick=leave
+addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();leave()}})
+let still=matchMedia('(prefers-reduced-motion:reduce)').matches
+const display=document.querySelector('.display')
+document.querySelectorAll('.open p').forEach((p,i)=>{
+ const el=document.createElement('div'),stamp=document.createElement('time')
+ el.className='bubble';el.textContent=p.lastChild.textContent
+ stamp.textContent=p.firstChild.textContent.slice(-5)+(i===0?' ✓✓':'')
+ el.append(stamp);display.append(el)
+})
+const sections=document.querySelectorAll('section')
+const lines=document.querySelectorAll('p')
+const heading=document.querySelector('h2')
+// Two depths of pencil strokes, tiled vertically over the window.
+const ns='http://www.w3.org/2000/svg'
+const rain=document.createElementNS(ns,'svg')
+rain.setAttribute('viewBox','0 0 200 100')
+rain.setAttribute('preserveAspectRatio','none')
+rain.setAttribute('aria-hidden','true')
+for(let layer=0;layer<2;layer++){
+ const group=document.createElementNS(ns,'g')
+ const streaks=document.createElementNS(ns,'path')
+ let path=''
+ for(let n=1;n<60;n++){
+  const x=(n*71+layer*13)%210,y=n*n*17%101
+  path+='M'+x+' '+y+'l-.3 4M'+(x+6)+' '+(y-100)+'l-.3 4'
+ }
+ streaks.setAttribute('d',path)
+ streaks.setAttribute('stroke',layer?'#fff9df66':'#fff9df44')
+ streaks.setAttribute('stroke-width','.65')
+ group.append(streaks);rain.append(group)
+}
+document.querySelector('.rainy').prepend(rain)
+function draw(){
+ const h=innerHeight,range=document.body.parentNode.scrollHeight-h
+ heading.style.setProperty('--length',still?1:Math.min(1,Math.max(0,(h-heading.getBoundingClientRect().top)/140)))
+ sections.forEach(s=>{
+ const r=s.getBoundingClientRect(),v=Math.min(1,Math.max(0,(h-r.top)/(h+r.height)))
+ if(r.bottom<0||r.top>h)return
+ const move=still?0:v
+ s.style.setProperty('--sweep',still?'-100%':(move*105-54)+'%')
+ const zoom=s.matches('.open')?.06:s.matches('.past')?.085:0
+ s.style.setProperty('--scale',1+move*zoom)
+ if(s.matches('.finish'))s.querySelector('.art').style.backgroundPositionY=(60+move*12)+'%'
+ if(s.matches('.rainy'))s.querySelector('.art').style.backgroundPositionY=(5+move*10)+'%'
+ })
+ lines.forEach((p,i)=>{
+ const v=still||range<=0?1:Math.min(1,Math.max(0,(h-p.getBoundingClientRect().top)/Math.min(h*.25,150)+Math.max(0,1-(range-scrollY)/120)))
+ p.style.opacity=i<2?1:v
+ p.style.translate='0 '+(1-v)*10+'px'
+ })
+
+}
+const preference=matchMedia('(prefers-reduced-motion:reduce)')
+preference.onchange=e=>{still=e.matches;draw()}
+addEventListener('scroll',draw,{passive:true})
+addEventListener('resize',draw)
+draw()
+addEventListener('load',async()=>{
+ await document.fonts.ready
+ draw()
+ if(parent!==window)parent.postMessage('announcement-ready','*')
+})
+</script></html>

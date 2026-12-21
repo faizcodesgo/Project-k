@@ -66,11 +66,15 @@ main,article{width:89vw}header,footer,button{font-size:10px}h1{margin:7cqw 0}
 #after{position:fixed;inset:0;background:#080807;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;z-index:20;outline:0}
 #flight{z-index:21}#room{overflow:visible}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:24;background:#eeeadd}
+
+em{display:block;margin-top:1.2cqw;color:#211414;font:normal 3.75cqw/1 VisitorItalic;text-shadow:0 3px 7px #0006,0 0 17px #0004}
+#black{height:300svh}#words{font-size:clamp(26px,5vw,80px);text-wrap:balance}
+@media(max-width:620px){#ask{height:137cqw}#ask p{top:3%;font-size:5.65cqw}em{margin-top:4cqw;font-size:5.65cqw;line-height:1.12}#photo{top:55%}}
 </style>
-<main><header><button id=albumBack>← Album &nbsp; / &nbsp; <b>IX</b></button><button id=motion>Still frames</button></header>
+<main><header><button id=albumBack>← Album &nbsp; / &nbsp; <b>IX</b></button><button id=motion hidden>Still frames</button></header>
 <h1>The ninth photograph</h1>
 <section id=book><canvas id=wide aria-label="Faiz tugs a print from the album"></canvas><canvas id=hand aria-label="His hands grip the print"></canvas><canvas id=eye aria-label="A glance through his glasses"></canvas></section>
-<section id=ask><canvas id=face aria-label="Faiz adjusts his glasses"></canvas><p>I have one last dare for you.</p>
+<section id=ask><canvas id=face aria-label="Faiz adjusts his glasses"></canvas><p>I have one last dare for you.<em>dare ya to enter it "Mental"</em></p>
 <button id=photo aria-label="Enter the photograph"><span class=print><canvas id=print></canvas></span><i aria-hidden=true>↗</i></button></section>
 <footer><i>IX</i><span>01 &nbsp; / &nbsp; 02</span></footer></main>
 <div id=after tabindex="-1" hidden><div id=black><div id=words></div><button id=down>Scroll ↓</button></div>
@@ -266,12 +270,12 @@ function paint(now){
  if((!still&&(!inside||after.scrollTop>h))||now<until+700){clearTimeout(timer);timer=setTimeout(schedule,32)}
  clock=still?0:now/1000
  if(inside){
-   const s=after.scrollTop/h,second=s>.59
+   const s=after.scrollTop/h,second=s>1.02
    after.style.overflow=now>=until?'auto':'hidden'
    const text=second?'WE WERE WRONG.':'WE THOUGHT THE STORY WAS OVER.'
    if(words.textContent!==text)words.textContent=text
-   words.style.opacity=still?1:ease(now,until,until+630)*(second?.22+.78*ease(s,.59,.83):1-.78*ease(s,.38,.59))
-   down.hidden=now<until+500||s>1.24
+   words.style.opacity=still?1:ease(now,until,until+630)*(second?ease(s,1.02,1.3):1-ease(s,.67,1.02))
+   down.hidden=now<until+500||s>2.03
  }
  frames.slice(inside?5:0,inside?9:5).forEach(draw)
 }
@@ -282,26 +286,30 @@ function enter(){
  document.documentElement.style.overflow='hidden'
 }
 const announce=$('#announce')
-let page
+let page,turning=false
+const stack=[after]
 function createTurn(){
  const sheet=document.createElement('canvas'),g=sheet.getContext('2d')
  sheet.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26'
  root.append(sheet)
  let w,h,active=false,progress=0,goal=0,then=0
- const front=after,ink=art[3]
+ let front
+ const ink=art[3]
  function size(){w=innerWidth;h=innerHeight;const d=Math.min(1.6,devicePixelRatio);sheet.width=w*d;sheet.height=h*d;g.setTransform(d,0,0,d,0,0)}
 size();addEventListener('resize',size)
 
  function settle(i){
-  active=false;front.style.clipPath='';front.style.zIndex=''
+  turning=active=false;front.style.clipPath='';front.style.zIndex=''
   g.clearRect(0,0,w,h)
   if(!i){removePage();return}
-  after.style.visibility='hidden';page.inert=false;page.focus()
+  front.style.visibility='hidden';page.inert=false;page.focus()
  }
  function turn(dir){
   if(active){goal=dir>0?1:0;return}
+  front=stack.at(-2)
+  turning=true
   if(still){settle(dir>0);return}
-  front.style.zIndex=25;front.style.visibility='visible';page.inert=true
+  front.inert=true;front.style.zIndex=25;front.style.visibility='visible';page.inert=true
   progress=dir>0?0:1;goal=1-progress;active=true;then=performance.now()
   draw(then)
  }
@@ -342,28 +350,35 @@ function closePage(){
  else turn(-1)
 }
 function removePage(){
- after.style.visibility='visible'
  if(!page)return
- page.remove();page=null;after.inert=false
+ stack.pop().remove()
+ const previous=stack.at(-1)
+ previous.inert=false
+ previous.style.visibility='visible'
+ page=previous===after?null:previous
  announce.textContent='← The Announcement'
- announce.focus({preventScroll:true});schedule()
+ if(page){page.focus();page.contentWindow.postMessage('resume','*')}
+ else{announce.focus({preventScroll:true});schedule()}
 }
-announce.onclick=()=>{
- if(page)return
+function openChapter(second){
+ if(turning||stack.length!==(second?2:1))return
  page=document.createElement('iframe')
- page.title='The Announcement'
+ page.title=second?'The Explanation and The Goodbye':'The Announcement'
  page.style.visibility='hidden'
- page.src='files/announcement/index.html'+(still?'#still':'')
- announce.textContent='Opening…'
+ page.src='files/announcement/'+(second?'goodbye':'index')+'.html'+(still?'#still':'')
+ if(!second)announce.textContent='Opening…'
+ stack.push(page)
  root.append(page)
  const pending=page
  setTimeout(()=>{if(page===pending&&page.style.visibility==='hidden')closePage()},15000)
 }
+announce.onclick=()=>openChapter(false)
 addEventListener('message',e=>{
  if(!page||e.source!==page.contentWindow)return
- if(e.data==='announcement-back')closePage()
+ if(e.data==='announcement-back'||e.data==='prev')closePage()
+ if(e.data==='next')openChapter(true)
  if(e.data==='announcement-ready'){
-  page.style.visibility='visible';after.inert=true;announce.textContent='← The Announcement';turn(1)
+  page.style.visibility='visible';stack.at(-2).inert=true;announce.textContent='← The Announcement';turn(1)
  }
 })
 function back(){
@@ -373,7 +388,7 @@ function back(){
 }
 function toggle(v){still=v;host.classList.toggle('still',v);schedule();$('#motion').textContent=v?'Use motion':'Still frames'}
 photo.onclick=enter;$('#back').onclick=back;$('#motion').onclick=()=>toggle(!still);media.onchange=()=>toggle(media.matches)
-down.onclick=()=>after.scrollTo({top:after.scrollTop<h*.59?h*.96:h*2.2,behavior:still?'instant':'smooth'})
+down.onclick=()=>after.scrollTo({top:after.scrollTop<h*1.02?h*1.55:h*3,behavior:still?'instant':'smooth'})
 function jump(top){scrollTo({top,behavior:still?'instant':'smooth'})}
 function album(){jump(scrollY+host.getBoundingClientRect().top-h)}
 $('#albumBack').onclick=album
