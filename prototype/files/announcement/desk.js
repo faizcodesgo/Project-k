@@ -68,7 +68,7 @@ function drop(e){
 trace.onpointerup=trace.onpointercancel=drop
 function paint(){
  const end=range(),t=scrollY/Math.max(1,end)
- const f=(a,b)=>media.matches?Number(t>=(a+b)/2):ease(t,a,b)
+ const f=(a,b)=>stillMode()?Number(t>=(a+b)/2):ease(t,a,b)
  const hide=f(.08,.32),black=f(.78,.97)
  $('#work').style.opacity=1-hide
  $('#work').inert=hide>.8||!ready
@@ -86,7 +86,7 @@ function open(){
  $('#work').style.opacity=1;paint()
 }
 function intro(){
- if(media.matches||scrollY>0)return open()
+ if(stillMode()||scrollY>0)return open()
  const start=performance.now()
  function tick(now){
  if(ready)return
@@ -121,7 +121,7 @@ addEventListener('keydown',e=>{
  if(!ready||scrollY>innerHeight*.6)return
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();choose((current+(e.key==='ArrowLeft'?3:1))%4);all[current].focus({preventScroll:true})}
 })
-addEventListener('scroll',()=>{if(!ready)open();paint()},{passive:true})
+addEventListener('scroll',()=>{if(!ready)open();update()},{passive:true})
 addEventListener('resize',()=>{position();paint()})
 media.onchange=()=>{stopTour();open();paint()}
 
@@ -136,26 +136,80 @@ $('#return').onclick=leave
 $('#review').onclick=()=>go(0)
 $('#continue').onclick=()=>truth.scrollIntoView({behavior:media.matches?'instant':'smooth'})
 $('#album').onclick=()=>{if(parent===window)location.href='../../files.html#album';else parent.postMessage('case-closed','*')}
-const beats=[...truth.querySelectorAll('.title h2,.evidence,.portrait,.name,.memory,.duel>*,.relief h3,.twins>*,.echo p,.coda>*,.close strong')]
+
+// Use native scrolling as the single clock for the notebook and the final drawing.
+const echo=$('.echo'),leaf=$('.leaf'),sheet=$('.sheet')
+const lines=[...sheet.querySelectorAll('p')],flight=$('#route'),plane=$('#plane')
+const routeLength=flight.getTotalLength()
+const boy=$('#boy'),girl=$('#girl'),replyMark=$('#replyMark')
+const stillMode=()=>media.matches||location.hash==='#still'
+function notebook(h,still){
+ const rect=echo.getBoundingClientRect()
+ if(rect.top>h||rect.bottom<0)return
+ const u=still?1:Math.min(1,Math.max(0,-rect.top/Math.max(1,rect.height-leaf.offsetHeight)))
+ const narrow=matchMedia('(max-aspect-ratio:1/1)').matches
+ const send=ease(u,.35,.63),reply=ease(u,.69,.94)
+ const t=send-reply
+ const dash=routeLength
+ const tip=flight.getPointAtLength(dash*t)
+ const next=flight.getPointAtLength(Math.min(dash,dash*t+1))
+ const theta=t>=.999?25:Math.atan2(next.y-tip.y,next.x-tip.x)*180/Math.PI
+ plane.style.left=tip.x/10+'%'
+ plane.style.top=((narrow?71:52)+tip.y/300*(narrow?27:48))+'%'
+ plane.style.transform='translate(-50%,-50%) rotate('+theta+'deg) scaleX('+(u>=.66?-1:1)+')'
+ plane.style.opacity=still?1:Math.min(ease(u,.28,.38),1-ease(u,.62,.65)+ease(u,.67,.7))
+ flight.style.strokeDashoffset=-dash*t
+ flight.parentElement.style.clipPath='inset(0 '+(1-send)*80+'% 0 0)'
+ for(let i=0;i<lines.length;i++){
+  const a=[-.24,.05,.26,.63][i]
+  const v=still?1:ease(u,a,a+.18)
+  lines[i].style.clipPath='inset(0 '+(1-v)*100+'% 0 0)'
+ }
+ const impact=Math.sin(Math.PI*ease(u,.86,.99))
+ $('#spark').style.opacity=still?0:impact
+ $('#spark').style.transform='translateY('+(-impact*35)+'%) scale('+impact+')'
+ const launch=Math.sin(Math.PI*ease(u,.26,.46)),catchIt=Math.sin(Math.PI*ease(u,.59,.74))
+ boy.style.transform='translateY('+(-launch*9)+'%) rotate('+(launch*8-reply*3-impact*9)+'deg)'
+ girl.style.transform='translateY('+(-catchIt*13)+'%) rotate('+(-catchIt*9)+'deg)'
+ replyMark.style.opacity=ease(u,.62,.69)
+ replyMark.style.transform='scale('+(1+catchIt*.5)+')'
+}
+const beats=[...truth.querySelectorAll('.title h2,.evidence,.portrait,.name,.memory,.duel>*,.relief h3,.twins>*,.coda>*,.close strong')]
 let queued=false,played=false
 function story(){
  queued=false
- const h=innerHeight
- for(const beat of beats){
-  const rect=beat.getBoundingClientRect()
+ paint()
+ const h=innerHeight,still=stillMode()
+ if(scrollY+innerHeight<chapter.offsetHeight){played=false;return}
+ const rects=beats.map(el=>el.getBoundingClientRect())
+ const heard=$('.memory').getBoundingClientRect().top<h*.65
+ notebook(h,still)
+ for(const [i,beat] of beats.entries()){
+  const rect=rects[i]
   if(rect.bottom< -h||rect.top>2*h)continue
-  const k=media.matches?1:ease(h-rect.top,0,Math.min(.36*h,rect.height+110))
+  const delayed=beat.matches('.grin,.laugh')
+  const k=still?1:ease(h-rect.top,delayed?.18*h:0,Math.min((delayed?.57:.4)*h,rect.height+180))
+  const travel=still?1:ease(h-rect.top,0,h+rect.height)
   if(beat.matches('.evidence'))beat.style.setProperty('--u',k)
-  if(beat.matches('.cell,.portrait'))beat.style.clipPath='inset(0 '+100*(1-k)+'% 0 0)'
-  else if(beat.matches('strong')){
-   beat.style.transform='scale('+(1+.6*(1-k))+')'
+  if(beat.matches('.cell,.portrait,.memory-print')){
+   const edge=(1-k)*114
+   const reverse=beat.matches('.eyes,.grin')
+   beat.style.setProperty('--shine',(travel*215-105)+'%')
+   if(still||k>=1)beat.style.clipPath='none'
+   else if(!k)beat.style.clipPath='inset(0 100% 0 0)'
+   else beat.style.clipPath=reverse?'polygon('+edge+'% 0,100% 0,100% 100%,'+(edge-12)+'% 100%)':'polygon(0 0,'+(112-edge)+'% 0,'+(100-edge)+'% 100%,0 100%)'
+  }else if(beat.matches('strong')){
+   beat.style.transform='scale('+(1+.36*(1-k))+')'
    beat.style.opacity=k
-  }else beat.style.opacity=k
+  }else{
+   beat.style.opacity=k
+   if(beat.matches('.coda h2'))beat.style.setProperty('--left',still?0:1-ease(h-rect.top,.32*h,.69*h))
+  }
  }
- if($('.memory').getBoundingClientRect().top<h*.65){
-  if(!played){played=true;chime()}
- }else played=false
+ if(heard&&!played)chime()
+ played=heard
 }
+
 function update(){if(!queued){queued=true;requestAnimationFrame(story)}}
 addEventListener('scroll',update,{passive:true})
 addEventListener('resize',update)
