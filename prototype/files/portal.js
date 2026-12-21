@@ -300,6 +300,7 @@ size();addEventListener('resize',size)
 
  function settle(i){
   turning=active=false;front.style.clipPath='';front.style.zIndex=''
+  front.style.pointerEvents=''
   g.clearRect(0,0,w,h)
   if(!i){removePage();return}
   front.style.visibility='hidden';page.inert=false;page.focus()
@@ -309,7 +310,9 @@ size();addEventListener('resize',size)
   front=stack.at(-2)
   turning=true
   if(still){settle(dir>0);return}
-  front.inert=true;front.style.zIndex=25;front.style.visibility='visible';page.inert=true
+  // The outgoing sheet is visual only. Let a swipe reach the chapter beneath it.
+  front.inert=true;front.style.pointerEvents='none';front.style.zIndex=25
+  front.style.visibility='visible';page.inert=false
   progress=dir>0?0:1;goal=1-progress;active=true;then=performance.now()
   draw(then)
  }
