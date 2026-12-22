@@ -156,7 +156,7 @@ const flakes=Array.from({length:640},()=>[rand(),rand(),rand(),rand()])
 
 function passage(progress){
  const t=progress*2.5,g=ctx,x=fromX,y=fromY,d=canvas.width/w
- const open=ease(t,.76,2.22),reach=ease(t,.23,1.12),s=max(2,Math.round(w/355))
+ const open=ease(t,.76,2.22),reach=ease(t,.23,1.12),s=w<=620?Math.max(3,Math.round(w/145)):max(2,Math.round(w/355))
  const fog=g.createRadialGradient(x,y,0,x,y,max(w,h)*.8)
  fog.addColorStop(0,'rgba(0,0,0,'+(.65*ease(t,0,.7))+')')
  fog.addColorStop(.52,'rgba(3,1,7,'+(.58*ease(t,.18,1.7))+')')
@@ -200,15 +200,29 @@ const frames=[
  ['rain',3,821,180,950,323],['cup',3,254,512,490,561],['desk',3,836,470,1610,880],['phone',3,700,582,685,456]]
 function resize(){
  w=innerWidth;h=innerHeight
- const d=min(devicePixelRatio,1750/w,1750/h)
+ const d=min(w<=620?1:devicePixelRatio,1750/w,1750/h)
  canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)
  for(const [id] of frames){
-   const el=$('#'+id);el.width=round(el.offsetWidth*min(2,devicePixelRatio));el.height=round(el.offsetHeight*min(2,devicePixelRatio))
+   const el=$('#'+id)
+   const mobile=w<=620
+   el.style.backgroundImage=mobile?'url(files/announcement/mobile-'+id+'.png)':''
+   el.style.backgroundSize=mobile?'cover':''
+   el.style.filter=mobile?'grayscale(.82)':''
+   el.style.backgroundPosition=mobile?'center':''
+   el.width=mobile?1:round(el.offsetWidth*min(2,devicePixelRatio))
+   el.height=mobile?1:round(el.offsetHeight*min(2,devicePixelRatio))
  }
 }
 function draw([id,i,x,y,b,d]){
  const el=$('#'+id),rect=el.getBoundingClientRect()
  if(rect.bottom< -90||rect.top>h+90)return
+ if(w<=620){
+   if(id==='phone'){
+     const lit=still?1:ease((h-rect.top)/rect.height,.62,1.02)
+     el.style.filter='grayscale(.82) brightness('+(0.48+lit*.52)+')'
+   }
+   return
+ }
  const progress=still?.5:clamp((h-rect.top)/(h+rect.height))
  const k=max(el.width/b,el.height/d)*(1+progress*(id==='hand'?.18:.06))
  const g=el.getContext('2d')
