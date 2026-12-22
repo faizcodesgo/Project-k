@@ -1,7 +1,8 @@
 (async()=>{
 const $=s=>document.querySelector(s),media=matchMedia('(prefers-reduced-motion:reduce)')
+const mobile=matchMedia('(max-width:620px)').matches
 let still=media.matches||location.hash==="#still",opened=null
-const imgs=await Promise.all(['../04-notification.png','faiz.png','kruti.png'].map(async src=>{
+const imgs=mobile?[]:await Promise.all(['../04-notification.png','faiz.png','kruti.png'].map(async src=>{
  const im=new Image();im.src=src;await im.decode()
  const c=document.createElement('canvas');c.width=im.width;c.height=im.height
  const g=c.getContext('2d');g.filter='grayscale(1) contrast(1.05)';g.drawImage(im,0,0);g.filter='none'
@@ -23,7 +24,11 @@ const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
 function size(){
  for(const [id] of frames){
  const c=$('#'+id),r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio)
- c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d)
+ if(mobile){
+  c.style.backgroundImage='url(panel-'+id+'.webp)'
+  c.style.backgroundSize='cover';c.style.backgroundPosition='center'
+  c.width=1;c.height=1
+ }else{c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d)}
  }
 }
 function paint(now){
@@ -33,6 +38,7 @@ function paint(now){
  for(let [id,i,x,y,w,h] of frames){
   const c=$('#'+id),r=c.getBoundingClientRect()
   if(r.top>H||r.bottom<0)continue
+  if(mobile)continue
   const g=c.getContext('2d'),p=still?.65:ease((H-r.top)/(H+r.height))
   if(id==='read'&&r.width/r.height<2)x=634
   if(id==='phone'&&r.width/r.height<1){y=449;x=431}

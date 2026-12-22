@@ -284,14 +284,22 @@ function paint(now){
  }
  frames.slice(inside?5:0,inside?9:5).forEach(draw)
 }
+let chapterWarm
+function warmAnnouncement(){
+ if(chapterWarm)return
+ chapterWarm=['phone','rain','read','eyes','hand','book'].map(id=>{
+  const im=new Image();im.src='files/announcement/panel-'+id+'.webp';return im
+ })
+}
 function enter(){
+ warmAnnouncement()
  if(flight||inside)return
  const r=photo.getBoundingClientRect();fromX=r.left+r.width*.5;fromY=r.top+r.height*.5
  saved=scrollY;flight=true;schedule();start=performance.now();canvas.hidden=false;main.inert=true
  document.documentElement.style.overflow='hidden'
 }
 const announce=$('#announce')
-let page,turning=false
+let page,turning=false,pendingNext=false
 const stack=[after]
 function createTurn(){
  const sheet=document.createElement('canvas'),g=sheet.getContext('2d')
@@ -309,6 +317,7 @@ size();addEventListener('resize',size)
   g.clearRect(0,0,w,h)
   if(!i){removePage();return}
   front.style.visibility='hidden';page.inert=false;page.focus()
+  if(pendingNext){pendingNext=false;openChapter(stack.length)}
  }
  function turn(dir){
   if(active){goal=dir>0?1:0;return}
@@ -322,7 +331,7 @@ size();addEventListener('resize',size)
   draw(then)
  }
  function draw(now){
- const step=(now-then)/820;then=now
+ const step=(now-then)/(w<=620?420:820);then=now
  progress=Math.min(1,Math.max(0,progress+(goal?step:-step)))
  if(progress===goal){settle(goal);return}
  const t=progress*progress*(3-2*progress),s=Math.sin(Math.PI*t)
@@ -332,6 +341,12 @@ size();addEventListener('resize',size)
  const pts=[]
  for(let k=0;k<=32;k++)pts.push(line(k/32)+'px '+k*3.125+'%')
  front.style.clipPath='polygon('+pts.join(',')+',100% 100%,100% 0%)'
+ if(w<=620){
+  sheet.style.visibility='hidden'
+  requestAnimationFrame(draw)
+  return
+ }
+ sheet.style.visibility=''
  g.clearRect(0,0,w,h)
  g.save();g.beginPath()
  for(let i=0;i<=64;i++)g.lineTo(line(i/64)-1,i*h/64)
@@ -384,7 +399,10 @@ announce.onclick=()=>openChapter(1)
 addEventListener('message',e=>{
  if(!page||e.source!==page.contentWindow)return
  if(e.data==='announcement-back'||e.data==='prev')closePage()
- if(e.data==='next'&&stack.length<5)openChapter(stack.length)
+ if(e.data==='next'&&stack.length<5){
+  if(turning)pendingNext=true
+  else openChapter(stack.length)
+ }
  if(e.data==='case-closed'&&stack.length===5&&!turning){
   while(page)removePage()
   back();album()
