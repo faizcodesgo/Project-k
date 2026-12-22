@@ -65,8 +65,7 @@ main,article{width:89vw}header,footer,button{font-size:10px}h1{margin:7cqw 0}
 :host(.still) *{transition:none!important}
 #after{position:fixed;inset:0;background:#080807;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;z-index:20;outline:0}
 #flight{z-index:21}#room{overflow:visible}
-iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;z-index:24;background:#eeeadd;overscroll-behavior:contain}
-@media(max-width:700px){#after{height:100dvh;-webkit-overflow-scrolling:touch}iframe{touch-action:pan-y}}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:24;background:#eeeadd}
 
 em{display:block;margin-top:1.2cqw;color:#211414;font:normal 3.75cqw/1 VisitorItalic;text-shadow:0 3px 7px #0006,0 0 17px #0004}
 #black{height:300svh}#words{font-size:clamp(26px,5vw,80px);text-wrap:balance}
@@ -156,8 +155,8 @@ const {abs}=Math
 const flakes=Array.from({length:640},()=>[rand(),rand(),rand(),rand()])
 
 function passage(progress){
- const t=progress*2.5,g=ctx,mobile=w<=620,settle=ease(t,0,.85),x=mobile?fromX+(w*.5-fromX)*settle:fromX,y=mobile?fromY+(h*.5-fromY)*settle:fromY,d=canvas.width/w
- const open=ease(t,.76,2.22),reach=ease(t,.23,1.12),s=mobile?Math.max(3,Math.round(w/145)):max(2,Math.round(w/355))
+ const t=progress*2.5,g=ctx,x=fromX,y=fromY,d=canvas.width/w
+ const open=ease(t,.76,2.22),reach=ease(t,.23,1.12),s=max(2,Math.round(w/355))
  const fog=g.createRadialGradient(x,y,0,x,y,max(w,h)*.8)
  fog.addColorStop(0,'rgba(0,0,0,'+(.65*ease(t,0,.7))+')')
  fog.addColorStop(.52,'rgba(3,1,7,'+(.58*ease(t,.18,1.7))+')')
@@ -167,7 +166,7 @@ function passage(progress){
  const f=(j-y)/h,a=flakes[Math.abs(Math.round(j/s))%640]
  const spine=x+w*(.022*sin(f*13)+.009*sin(f*48)+.004*sin(f*129)+.008*(a[0]-.5))
  const swell=1-.46*abs(f)+.045*sin(f*27+sign*3+t*5)+.019*sin(f*95-sign*t*8)
- return Math.round((spine+sign*(s*.7+open*w*(mobile?2.2:1.24)*swell+(a[sign+2]-.5)*s*11*open))/s)*s
+ return Math.round((spine+sign*(s*.7+open*w*1.24*swell+(a[sign+2]-.5)*s*11*open))/s)*s
  }
  for(let j=0;j<h;j+=s){
  if(abs(j-y)>reach*h)continue
