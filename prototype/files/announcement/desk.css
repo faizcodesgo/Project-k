@@ -206,3 +206,20 @@ footer{top:94%;text-align:center;gap:8px}
 @media(max-aspect-ratio:1/1){#spark{bottom:23%;left:24%;width:8%}}
 @media(max-height:480px) and (orientation:landscape){#truth .sheet p:nth-of-type(2){top:36%}}
 @media(prefers-reduced-motion:reduce){.cell:before,.memory-print:before{display:none}}
+
+/* Narrow screens retain native vertical scrolling around the tracing paper. */
+@media(max-width:700px),(max-aspect-ratio:1/1){
+ #chapter{height:340svh}
+ #stage{height:100svh}
+ #work{max-height:94svh}
+ #trace{touch-action:pan-y}
+ #board button{touch-action:manipulation}
+ #truth .sheet{width:88vw}
+ #truth .echo{height:230svh}
+}
+@media(max-width:700px) and (max-height:620px){
+ #work{height:92svh;width:min(88vw,58svh)}
+ #paper{padding:2cqw 5cqw}
+ #notes p{font-size:3.7svh}
+ #truth .sheet p{font-size:3.4svh}
+}

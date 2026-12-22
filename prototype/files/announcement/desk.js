@@ -127,7 +127,7 @@ media.onchange=()=>{stopTour();open();paint()}
 
 // Scroll the last thread into the reveal. Keep the date separate from the confession.
 const chapter=$('#chapter'),truth=$('#truth')
-function range(){return Math.max(1,chapter.offsetHeight-innerHeight)}
+function range(){return Math.max(1,chapter.offsetHeight-document.documentElement.clientHeight)}
 function leave(){
  if(parent!==window)parent.postMessage('prev','*')
  else location.href='day.html'
