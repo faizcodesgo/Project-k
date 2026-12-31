@@ -29,7 +29,7 @@
     const resolve=finish;finish=null;settleActive=null
     resolve?.({completed:false,id:cancelledId})
   }
-  function animate(open) {
+  function animate(open, duration=500) {
     cancelTransition()
     const id=sequence
     if (reduced.matches) return Promise.resolve({completed:true,id})
@@ -65,7 +65,7 @@
       settleActive=()=>complete(!open)
       const start=performance.now()
       function tick(now) {
-        const t=clamp((now-start)/760)
+        const t=clamp((now-start)/duration)
         const eased=t*t*(3-2*t), progress=open?eased:1-eased
         const r=Math.max(.01,max*progress)
         const d=blob(cx,cy,r,t*3.8, .15*Math.sin(Math.PI*t))

@@ -8,7 +8,7 @@
     if(entry.dataset.transitioning==='true')return
     entry.dataset.transitioning='true'
     entry.classList.add('firing')
-    setTimeout(()=>window.ProjectKBoothIris.leave(entry.href),100)
+    window.ProjectKBoothIris.leave(entry.href)
   })
   addEventListener('pageshow',()=>{
     entry.classList.remove('firing')

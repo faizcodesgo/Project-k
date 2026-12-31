@@ -173,6 +173,7 @@
         }
         if (token !== generation) return
         count = ''
+        say('Developing photo…')
         const blob = await photograph()
         if (token !== generation) return
         if (dirty.has(i) && own[i]?.url) URL.revokeObjectURL(own[i].url)
@@ -181,7 +182,6 @@
         window.dispatchEvent(new Event('booth:expose'))
         cell.classList.remove('expose'); void cell.offsetWidth; cell.classList.add('expose')
         active = -1; draw()
-        await delay(reduced.matches ? 20 : 550)
         cell.classList.remove('expose')
       }
       if (token !== generation) return
