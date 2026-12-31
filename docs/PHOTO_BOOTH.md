@@ -35,4 +35,4 @@ The shutter transition now cancels older motion without resolving it as a succes
 
 Node parsed the changed JavaScript. Chromium checked the desktop Files, booth and reader views, a normal booth to Files round trip, a canceled shutter return, and the 390 × 844 booth with reduced motion. The small-book hover pseudo-element resolves to a transparent background with no shadow. The mobile reader screenshot tool stalled, and browser camera permission and database uploads were not tested.
 
-Production release is still gated by the private archive setup in the root README. The remote repository currently reports Public, and no signed-in Vercel session was available to verify deployment protection. No push or production deployment was made.
+Faiz authorized publishing the Photo Booth commits and archive media to the public GitHub Pages site. The Files page 59 camera, Photo Booth and Memory book are live. Direct checks returned 200 for both pages and the camera, menu cat and Lobby paper assets. All 18 Files page images loaded. The separate Vercel preview was not used for this release.

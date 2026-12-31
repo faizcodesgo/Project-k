@@ -1,8 +1,8 @@
 # Project-k
 
-Private friendship archive. Keep this repository private. Open `prototype/index.html` locally to start. The last eight photos in The Files link to their original chapters. Scroll past the album to meet Faiz. Entering the portal is optional.
+Public Project K friendship archive. The main site is [GitHub Pages](https://faizcodesgo.github.io/Project-k/prototype/index.html); commits to `main` publish the repository pages. Open `prototype/index.html` locally to start. The last eight photos in The Files link to their original chapters. Scroll past the album to meet Faiz. Entering the portal is optional.
 
-## Private Vercel review
+## Optional private Vercel preview
 
 1. Import this repository at its root from https://vercel.com/new. Select **Other** and keep the settings from `vercel.json`. Leave the environment variables empty. Deploy once. The only output should be a private preview offline message.
 2. In the project's **Settings → Deployment Protection**, enable **Vercel Authentication** for **All Deployments**, then save. Standard Protection leaves production domains public.
