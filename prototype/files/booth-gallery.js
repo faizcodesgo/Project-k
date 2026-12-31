@@ -5,7 +5,14 @@
   entry.addEventListener('click',e=>{
     if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||reduced.matches)return
     e.preventDefault()
-    window.ProjectKBoothIris.leave(entry.href)
+    if(entry.dataset.transitioning==='true')return
+    entry.dataset.transitioning='true'
+    entry.classList.add('firing')
+    setTimeout(()=>window.ProjectKBoothIris.leave(entry.href),100)
+  })
+  addEventListener('pageshow',()=>{
+    entry.classList.remove('firing')
+    delete entry.dataset.transitioning
   })
   if(new URLSearchParams(location.search).get('return')==='album'){
     const restore=()=>{

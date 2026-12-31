@@ -107,3 +107,56 @@ button:focus-visible, a:focus-visible, input:focus-visible, .finder:focus-visibl
 @media(max-width:700px) {
   .cat-divider { width: 18px; height: 18px }
 }
+
+/* Lobby palette and rainfall carried into the booth. */
+:root {
+  --ink:#161618;
+  --paper:#f5e6cf;
+  --gold:#ed5d26;
+  --red:#b43117;
+  --muted:#57534c;
+  --line:#b4311766;
+}
+body { background-color:var(--paper); color:var(--ink) }
+.back,.secondary {
+  color:var(--ink);
+  background:#f8ecd8d9;
+  border-color:#5c4b3c80;
+}
+.sound,.kicker { color:#554a40 }
+.kicker span,h1 em { color:var(--red) }
+.primary {
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+  box-shadow:0 3px 9px #3b302b40;
+}
+.primary:hover { background:#34251f }
+.primary span { color:var(--gold);border-color:#f6e4c766 }
+.finder {
+  background:linear-gradient(135deg,#ba9872,#ead5b1 8%,#c5a984 80%,#8d6a50);
+  border-color:#5e4936;
+}
+.finder-screen {
+  border-color:#705443;
+  background:#e8d9bc url("lobby-paper.webp") 20% 0/200% auto;
+  box-shadow:inset 0 0 22px #352b2033;
+}
+.finder-guides i { border-color:#b4311788 }
+.finder-trim { color:#b43117 }
+.cell {
+  background:repeating-linear-gradient(135deg,#c9b99f 0 1px,#d9c9ae 1px 4px);
+}
+.cell+.cell { border-color:#f0e2c9 }
+.liquid-curtain svg image { opacity:.96 }
+.lobby-rain {
+  position:fixed;
+  z-index:0;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  pointer-events:none;
+  opacity:.48;
+}
+.top,.scene,.turtle-trail { position:relative;z-index:1 }
+@media(prefers-reduced-motion:reduce) { .lobby-rain { display:none } }

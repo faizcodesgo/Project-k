@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384">
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="23" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 .48"/></feComponentTransfer>
+  </filter>
+  <rect width="384" height="384" fill="#e7c9aa" opacity=".28" filter="url(#grain)"/>
+  <g fill="none" stroke="#e2b99c" stroke-opacity=".16" stroke-linecap="round">
+    <path d="M29 62c14-8 26-9 40-4m-17 13c9-4 18-3 27 1M94 34c17 4 28 2 41-4m-9 16c7 3 14 2 21-1M236 74c13-6 22-4 32 2m-9 9c8 1 13 0 19-3M312 46c10 4 19 4 28 0m-20 13c8 1 14 0 20-3M55 148c9-4 17-3 25 1m-7 10c12 3 19 2 29-2M173 129c14 2 24 0 34-5m-19 18c7 2 15 1 23-2M288 159c8-5 16-5 23 0m-10 12c9 1 17-1 24-5M34 253c12-4 20-2 29 3m-17 11c9 1 16 0 23-3M119 219c11 4 20 3 30-2m-20 16c8 2 14 1 20-2M236 279c12-6 23-4 32 2m-17 11c8 1 14 0 20-3M326 236c8 2 15 1 21-2m-19 15c6 2 11 1 16-1M78 331c8-4 16-4 23 0m-11 11c7 1 13 0 18-3M181 318c10 3 19 2 27-2m-13 15c7 1 13 0 19-3M286 343c9-5 17-4 25 1m-12 11c7 1 13 0 19-3"/>
+  </g>
+  <g fill="none" stroke="#291411" stroke-opacity=".18" stroke-linecap="round">
+    <path d="M14 109c5-3 9-3 13-1m45 27c4-2 7-2 11 0m67-83c5 1 8 0 12-2m102 78c4-2 8-2 12 1m52 32c4-2 7-2 10 0M39 193c4-3 8-3 12-1m75 58c5-1 9 0 12 2m109-65c4-2 7-1 11 1m57 105c5-2 9-2 13 0M58 302c4-2 8-2 12 0m74 26c5-2 9-2 13 0m124-12c4-2 8-2 12 1"/>
+  </g>
+</svg>

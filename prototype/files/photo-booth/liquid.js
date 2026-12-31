@@ -21,14 +21,18 @@
       return [cx+Math.cos(a)*radius,cy+Math.sin(a)*radius]
     }))
   }
-  let curtain=null, frame=0, finish=null
-  function remove() {
-    cancelAnimationFrame(frame); curtain?.remove(); curtain=null; frame=0
-    if (finish) { const f=finish; finish=null; f() }
+  let curtain=null, frame=0, finish=null, settleActive=null, sequence=0
+  function cancelTransition() {
+    const cancelledId=sequence++
+    cancelAnimationFrame(frame);frame=0
+    curtain?.remove();curtain=null
+    const resolve=finish;finish=null;settleActive=null
+    resolve?.({completed:false,id:cancelledId})
   }
   function animate(open) {
-    remove()
-    if (reduced.matches) return Promise.resolve()
+    cancelTransition()
+    const id=sequence
+    if (reduced.matches) return Promise.resolve({completed:true,id})
     const w=innerWidth,h=innerHeight,cx=w*.5,cy=h*.5,max=Math.hypot(w,h)*.75
     curtain=document.createElement('div')
     curtain.className='liquid-curtain'
@@ -41,16 +45,24 @@
         <g class="drops" fill="black"><circle/><circle/><circle/></g>
       </mask></defs>
       <g mask="url(#liquid-mask)">
-        <rect width="${w}" height="${h}" fill="#f1e2c9"/>
+        <rect width="${w}" height="${h}" fill="#f5e6cf"/>
         <image href="${paper}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>
       </g>
-      <path class="rim" fill="none" stroke="#718894" stroke-width="3" opacity=".85"/>
+      <path class="rim" fill="none" stroke="#ed5d26" stroke-width="3" opacity=".85"/>
     </svg>`
     document.body.append(curtain)
     const aperture=curtain.querySelector('.aperture'),rim=curtain.querySelector('.rim')
     const drops=[...curtain.querySelectorAll('.drops circle')]
     return new Promise(resolve => {
       finish=resolve
+      const complete=(keepCurtain=false)=>{
+        if(id!==sequence)return
+        cancelAnimationFrame(frame);frame=0
+        if(!keepCurtain){curtain?.remove();curtain=null}
+        finish=null;settleActive=null
+        resolve({completed:true,id})
+      }
+      settleActive=()=>complete(!open)
       const start=performance.now()
       function tick(now) {
         const t=clamp((now-start)/760)
@@ -66,19 +78,19 @@
           el.setAttribute('r',Math.max(0,r*(.022+i*.008)*Math.sin(Math.PI*t)))
         })
         if (t<1) frame=requestAnimationFrame(tick)
-        else if (open) remove()
-        else { frame=0; const f=finish; finish=null; f?.() }
+        else complete(!open)
       }
       frame=requestAnimationFrame(tick)
     })
   }
   window.ProjectKBoothIris={
     enter:()=>animate(true),
-    leave:url=>animate(false).then(()=>location.assign(url))
+    leave:url=>animate(false).then(result=>{
+      if(result.completed&&result.id===sequence)location.assign(url)
+    })
   }
-  addEventListener('pageshow',e=>{if(e.persisted){remove();animate(true)}})
-  reduced.addEventListener('change',()=>{if(reduced.matches)remove()})
-  addEventListener('resize',()=>{if(curtain)remove()})
+  addEventListener('pageshow',e=>{if(e.persisted){cancelTransition();animate(true)}})
+  reduced.addEventListener('change',()=>{if(reduced.matches)settleActive?.()})
 
   let energy=0, phase=0, aimX=0, aimY=0, liquidFrame=0, last=0
   function ripple() {

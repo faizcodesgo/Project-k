@@ -300,20 +300,28 @@
     try { await navigator.clipboard.writeText(url.href); say('Invitation copied.') }
     catch { $('#invite-field').hidden = false; $('#invite-url').value = url.href; $('#invite-url').select() }
   }
+  let returning=false
   function leave() { generation++; releaseCamera(); audio.pause() }
+  function returnToFiles() {
+    if(returning)return
+    returning=true
+    leave()
+    window.ProjectKBoothIris.leave($('#return').href)
+  }
   $('#return').addEventListener('click', e => {
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    e.preventDefault(); leave()
-    window.ProjectKBoothIris.leave($('#return').href)
+    e.preventDefault();returnToFiles()
   })
-  $('#finish-return').onclick = () => { leave(); $('#return').click() }
+  $('#finish-return').onclick = e => { e.preventDefault();returnToFiles() }
   addEventListener('keydown', e => { if (e.key === 'Escape' && (stream || running)) stop() })
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && (stream || running || opening)) { stop(); say('Camera closed while the page was in the background.') }
     if (!document.hidden && session) scheduleSync()
   })
   addEventListener('pagehide', () => { leave(); unsubscribe?.(); clearInterval(poll) })
-  addEventListener('pageshow', e => { if (e.persisted && session) { watchSession(session.id); scheduleSync() } })
+  addEventListener('pageshow', e => {
+    if(e.persisted){returning=false;if(session){watchSession(session.id);scheduleSync()}}
+  })
   window.ProjectKLiveBooth = {connect}
   window.ProjectKBoothAudio = {
     setSource(url) {

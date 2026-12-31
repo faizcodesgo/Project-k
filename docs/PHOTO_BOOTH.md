@@ -27,3 +27,12 @@ The booth page is `prototype/booth.html`. The reader is `prototype/memory-book.h
 ## Verification
 
 Verified the booth and separate reader JavaScript with Node syntax checks and confirmed the live camera path uses `getUserMedia`. The local book reads completed strips only and starts blank when no shared data is configured. Browser verification of the latest capture and storage changes is still needed. The Supabase project and participant IDs have not been provided, so database upload, merging and cross-device viewing remain unavailable until connection setup.
+## Visual update
+
+The Files page 59 control now uses a hand drawn, watermark free pixel camera in the blue casing and orange lens colors of Faiz's reference. Its press response leads into the liquid shutter. The booth uses the same still black cat artwork as the four page menu. A new canvas follows the Lobby's three layer rain timing, color and wind; reduced motion hides the rain. The small launch book and reader cover use the leather grain texture, binding edge and warm pressed gold detail. The book link keeps its magnetic response without a dark hover plate.
+
+The shutter transition now cancels older motion without resolving it as a successful navigation. The return control starts one exit path, including from the completed strip state. The book remains empty until the connected shared service returns a strip uploaded by both participants.
+
+Node parsed the changed JavaScript. Chromium checked the desktop Files, booth and reader views, a normal booth to Files round trip, a canceled shutter return, and the 390 × 844 booth with reduced motion. The small-book hover pseudo-element resolves to a transparent background with no shadow. The mobile reader screenshot tool stalled, and browser camera permission and database uploads were not tested.
+
+Production release is still gated by the private archive setup in the root README. The remote repository currently reports Public, and no signed-in Vercel session was available to verify deployment protection. No push or production deployment was made.

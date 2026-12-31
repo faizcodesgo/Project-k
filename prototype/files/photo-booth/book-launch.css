@@ -10,6 +10,10 @@
   box-shadow: none;
 }
 .book-launch .magnetic-face { gap: 0 }
+.book-launch.magnetic { color: inherit !important; }
+.book-launch.magnetic::after { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.book-launch.magnetic.is-near::after { background: transparent !important; box-shadow: none !important; }
+.book-launch.magnetic.is-near { color: inherit !important; }
 .book-screen-reader-label {
   position: absolute!important;
   width: 1px!important;
@@ -28,15 +32,41 @@
   height: 93px;
   transform: rotate(-8deg);
   transform-origin: 50% 85%;
-  background: repeating-linear-gradient(93deg,#ffffff08 0 1px,transparent 1px 4px),
-    linear-gradient(110deg,#49251f,#743c2d 45%,#542920);
+  background-color: #552a22;
+  background-image: url("leather-grain.svg"),linear-gradient(110deg,#3e201b 0%,#713c30 46%,#50261f 100%);
+  background-size: 160px 160px,100% 100%;
+  background-blend-mode: soft-light,normal;
   border: 1px solid #422820;
   border-radius: 4px 8px 8px 4px;
-  box-shadow: 3px 4px 0 #c7ad83,5px 6px 0 #633a2b,7px 9px 12px #41352b55,
-    inset 5px 0 5px #351d1b99;
+  box-shadow: 2px 3px 0 #b89b76,4px 5px 0 #5a3028,0 10px 16px #4932222b,
+    inset 4px 0 5px #351d1b88,inset 0 0 0 1px #bb7956;
   transition: transform .4s cubic-bezier(.22,1,.36,1);
 }
+.mini-volume::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 2px;
+  top: 2px;
+  bottom: 2px;
+  width: 7px;
+  border-right: 1px solid #d6a46d66;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(90deg,#2f1917,#7a4030 54%,#4b261f);
+  pointer-events: none;
+}
+.mini-volume::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("leather-grain.svg") center/160px 160px;
+  opacity: .15;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
 .mini-frame {
+  z-index: 2;
   position: absolute;
   inset: 7px 6px 7px 10px;
   border: 1px solid #c89a5b;
@@ -50,6 +80,7 @@
 }
 .mini-frame i { font: italic 12px Georgia,serif }
 .mini-frame b { font: 17px Georgia,serif }
+.mini-frame i { font-size: 10px; letter-spacing: .03em }
 .book-launch:hover .mini-volume,.book-launch:focus-visible .mini-volume {
   transform: translateY(-5px) rotate(-3deg) scale(1.04);
 }

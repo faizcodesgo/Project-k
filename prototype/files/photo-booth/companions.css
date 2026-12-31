@@ -2,32 +2,15 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 38%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
+  width: min(43%, 270px);
+  height: auto;
+  transform: translate(-50%,-50%);
   pointer-events: none;
-  filter: drop-shadow(0 3px 2px #36494f55);
+  filter: drop-shadow(0 2px 2px #614b3a2b);
   transition: opacity .25s;
 }
-.cat-companion svg { display: block; width: 100%; height: 100% }
+.cat-companion { display: block; object-fit: contain }
 .camera-on .cat-companion { opacity: 0 }
-.cat-body {
-  animation: cat-breathe 3.4s steps(2,end) infinite;
-}
-.cat-tail {
-  transform-origin: 26px 31px;
-  animation: cat-tail 4.7s steps(2,end) infinite;
-}
-.cat-eyes { transform-origin: 16px 18px }
-.cat-companion.blinking .cat-eyes { transform: scaleY(.16) }
-@keyframes cat-breathe {
-  0%,100% { transform: translateY(0) }
-  50% { transform: translateY(-.6px) }
-}
-@keyframes cat-tail {
-  0%,65%,100% { transform: rotate(0) }
-  75%,90% { transform: rotate(-9deg) }
-}
 
 .memory-book-section {
   position: relative;

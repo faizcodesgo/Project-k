@@ -32,6 +32,11 @@
   transform: translate3d(var(--mag-x,0px),var(--mag-y,0px),0) scale(var(--mag-scale,1));
 }
 .album-booth.magnetic.is-near::before { background: #292722 !important }
+.album-booth.magnetic.is-near::after {
+  background: linear-gradient(145deg,#f8ead0,#e6d0ad) !important;
+  box-shadow: 0 2px 0 #b28b65,0 5px 12px #170f0d55,inset 0 1px 0 #fff5df !important;
+}
+.album-booth.magnetic.is-near::before { background: #4386a1 !important }
 .retake.magnetic { position: absolute }
 @media (prefers-reduced-motion: reduce) {
   .magnetic::after, .magnetic-face, .album-booth.magnetic::before { transform: none !important }

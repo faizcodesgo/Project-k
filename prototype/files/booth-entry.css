@@ -1,22 +1,22 @@
 #album .album-booth{
   position:absolute;top:11svh;right:4vw;z-index:3;pointer-events:auto;
   display:inline-flex;align-items:center;justify-content:center;
-  color:#33322b;background:#f4e8d2;border:1px solid #706451;
-  border-radius:8px;width:44px;height:36px;padding:5px;box-shadow:0 2px 5px #57372533;
+  color:#1a2f40;background:linear-gradient(145deg,#f8ead0,#e6d0ad);border:1px solid #594c3c;
+  border-radius:8px;width:82px;height:62px;padding:6px;box-shadow:0 2px 0 #b28b65,0 5px 12px #170f0d55,inset 0 1px 0 #fff5df;
   text-decoration:none;font:italic 400 16px/1.2 Georgia,serif;letter-spacing:0
 }
-#album .album-booth::before{content:"";position:absolute;top:-5px;left:12px;width:16px;height:5px;background:#f4e8d2;border:1px solid #706451;border-bottom:0;border-radius:3px 3px 0 0}
-#album .album-booth svg{width:23px;height:23px;fill:currentColor}
+#album .album-booth::before{content:"";position:absolute;top:-6px;right:13px;width:13px;height:7px;background:#4386a1;border:1px solid #203b4d;border-bottom:0;border-radius:3px 3px 0 0}
+#album .album-booth .pixel-camera{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 0 #203343)}
 #album .album-booth:focus-visible{outline:2px solid #a5422c;outline-offset:4px}
-#album .album-booth.firing svg{animation:booth-aperture .42s ease-in-out}
-@keyframes booth-aperture{50%{transform:rotate(50deg) scale(.75)}}
+#album .album-booth.firing .pixel-camera{animation:camera-shutter .43s steps(2,end)}
+@keyframes camera-shutter{35%{transform:scale(.91) rotate(-1deg);filter:brightness(.86)}70%{transform:scale(1.04) rotate(1deg)}100%{transform:none}}
 #album .booth-gallery{margin-top:3cqw;border-top:1px solid #b89c77;padding-top:2cqw;pointer-events:auto}
 #album .booth-gallery h3{font:italic 400 3cqw Georgia,serif;margin:0 0 1cqw}
 #album .booth-gallery a{display:block;color:#681c36;text-decoration:none;margin-top:1cqw;font:14px Georgia,serif}
 .booth-mini-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;background:#362a23;padding:6px;margin-bottom:5px}
 .booth-mini-strip img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
-@media(max-width:760px){#album .album-booth{top:12svh;right:5vw;width:42px;height:36px;padding:5px}}
-@media(prefers-reduced-motion:reduce){#album .album-booth.firing svg{animation:none}}
+@media(max-width:760px){#album .album-booth{top:12svh;right:5vw;width:70px;height:54px;padding:5px}}
+@media(prefers-reduced-motion:reduce){#album .album-booth.firing .pixel-camera{animation:none}}
 .booth-return-dialog{
   border:1px solid #b99e78;border-radius:12px;background:#f5ebdc;color:#302329;
   padding:20px;max-width:min(90vw,410px);max-height:92svh;text-align:center
