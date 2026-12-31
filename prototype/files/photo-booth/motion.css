@@ -1,0 +1,35 @@
+.stage {
+  perspective: 1150px;
+  perspective-origin: 48% 42%;
+}
+.finder {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), var(--mz, 0px))
+    rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg));
+  box-shadow: inset 0 0 0 2px #17171e, inset 0 0 0 3px #574537,
+    var(--sx, 0px) var(--sy, 18px) var(--blur, 35px) #08090d99, 0 3px 5px #0008;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+.finder.dragging { cursor: grabbing }
+.finder.camera-on { cursor: default; touch-action: auto }
+.finder:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px }
+.finder-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at var(--light-x, 35%) var(--light-y, 20%),
+    #f5d4a526, transparent 55%);
+  opacity: var(--light, 0);
+}
+.paper-shadow {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), var(--mz, 0px))
+    rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(calc(1.5deg + var(--rz, 0deg)));
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .finder, .paper-shadow { transform: none !important; will-change: auto }
+  .finder { cursor: default; touch-action: auto }
+  .finder-screen::after { display: none }
+}

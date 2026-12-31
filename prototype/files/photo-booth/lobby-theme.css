@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  --ink: #25231f;
+  --paper: #f1e2c9;
+  --gold: #a5422c;
+  --red: #b84e32;
+  --muted: #4d6269;
+  --line: #546b7480;
+}
+body {
+  background: var(--paper) url("lobby-paper.webp") center / cover fixed;
+  color: var(--ink);
+}
+body::before { display: none }
+.back, .secondary {
+  color: var(--ink);
+  background: #f4e8d2c9;
+  border-color: #514a3e80;
+}
+.sound, .kicker { color: #465f68 }
+.kicker span, h1 em { color: var(--red) }
+.primary {
+  background: var(--ink);
+  color: #f8ecd5;
+  border-color: var(--ink);
+  box-shadow: 0 3px 9px #3b302b40;
+}
+.primary:hover { background: #455b65 }
+.primary span { border-color: #f6e4c766 }
+button:focus-visible, a:focus-visible, input:focus-visible, .finder:focus-visible {
+  outline-color: var(--red);
+}
+.finder {
+  background: linear-gradient(135deg,#c7b697,#eee0c4 8%,#c7b89c 80%,#9e8f77);
+  border-color: #595347;
+  box-shadow: inset 0 0 0 2px #b2a487, inset 0 0 0 3px #6f6858,
+    var(--sx,0px) var(--sy,18px) var(--blur,35px) #3d393451, 0 3px 5px #39302944;
+}
+.finder-screen {
+  border-color: #6b746e;
+  background: #d7d6c0 url("lobby-paper.webp") 20% 0 / 200% auto;
+  box-shadow: inset 0 0 22px #435e6533;
+}
+.finder-guides i { border-color: #516975aa }
+.finder-trim { color: #8f472f }
+.finder-screen::after {
+  background: radial-gradient(ellipse at var(--light-x,35%) var(--light-y,20%),
+    #fff5df66, transparent 55%);
+}
+.engraving .lens-cat {
+  position: absolute;
+  width: 32%;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 2px #36494f55);
+}
+.liquid-surface { transform-origin: 120px 120px }
+.paper-shadow:before { background: #b5a486 }
+.print { background: #f5e7cd }
+.half-head, .print { color: #3c3b32 }
+.cell {
+  background: repeating-linear-gradient(135deg,#b5c0bc 0 1px,#bec7be 1px 4px);
+}
+.cell+.cell { border-color: #eee1c7 }
+.cat-divider {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 29px;
+  height: 29px;
+  background: #f1e2c9;
+  border: 1px solid #7a7462;
+  border-radius: 50%;
+  z-index: 2;
+  pointer-events: none;
+}
+.cat-divider img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  animation: none;
+}
+.print-foot { color: var(--red) }
+.retake { background: #f1e2c9; color: var(--ink); border-color: #625c50 }
+.invite-field input { background: #f5e7cd; color: var(--ink) }
+.finder.expose::after { background: #fff4dd }
+.finder.expose::after { display: none }
+.liquid-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: auto;
+}
+.liquid-curtain svg, .liquid-exposure {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.liquid-exposure {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+@media(max-width:700px) {
+  .cat-divider { width: 18px; height: 18px }
+}

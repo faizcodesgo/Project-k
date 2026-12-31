@@ -1,0 +1,35 @@
+#album .album-booth{
+  position:absolute;top:11svh;right:4vw;z-index:3;pointer-events:auto;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#33322b;background:#f4e8d2;border:1px solid #706451;
+  border-radius:8px;width:44px;height:36px;padding:5px;box-shadow:0 2px 5px #57372533;
+  text-decoration:none;font:italic 400 16px/1.2 Georgia,serif;letter-spacing:0
+}
+#album .album-booth::before{content:"";position:absolute;top:-5px;left:12px;width:16px;height:5px;background:#f4e8d2;border:1px solid #706451;border-bottom:0;border-radius:3px 3px 0 0}
+#album .album-booth svg{width:23px;height:23px;fill:currentColor}
+#album .album-booth:focus-visible{outline:2px solid #a5422c;outline-offset:4px}
+#album .album-booth.firing svg{animation:booth-aperture .42s ease-in-out}
+@keyframes booth-aperture{50%{transform:rotate(50deg) scale(.75)}}
+#album .booth-gallery{margin-top:3cqw;border-top:1px solid #b89c77;padding-top:2cqw;pointer-events:auto}
+#album .booth-gallery h3{font:italic 400 3cqw Georgia,serif;margin:0 0 1cqw}
+#album .booth-gallery a{display:block;color:#681c36;text-decoration:none;margin-top:1cqw;font:14px Georgia,serif}
+.booth-mini-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;background:#362a23;padding:6px;margin-bottom:5px}
+.booth-mini-strip img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+@media(max-width:760px){#album .album-booth{top:12svh;right:5vw;width:42px;height:36px;padding:5px}}
+@media(prefers-reduced-motion:reduce){#album .album-booth.firing svg{animation:none}}
+.booth-return-dialog{
+  border:1px solid #b99e78;border-radius:12px;background:#f5ebdc;color:#302329;
+  padding:20px;max-width:min(90vw,410px);max-height:92svh;text-align:center
+}
+.booth-return-dialog::backdrop{background:#17121bb3}
+.booth-return-dialog img{
+  display:block;max-width:100%;max-height:65svh;margin:12px auto;
+  box-shadow:0 8px 22px #35231f55;animation:booth-print .85s ease-out both
+}
+.booth-return-dialog button{
+  background:#681c36;color:#fff5e8;border:0;border-radius:999px;
+  padding:9px 16px;font:600 13px Arial,sans-serif;cursor:pointer
+}
+@keyframes booth-print{from{clip-path:inset(0 0 100% 0);transform:translateY(-15px) rotate(-3deg)}to{clip-path:inset(0);transform:none}}
+@media(prefers-reduced-motion:reduce){.booth-return-dialog img{animation:none}}
+#album .booth-session-book{display:inline-block;margin-top:1em;color:#681c36;font:italic 400 16px Georgia,serif;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Memory book · Photo booth</title>
+  <link rel="stylesheet" href="files/photo-booth/book-launch.css">
+  <link rel="stylesheet" href="files/photo-booth/magnetic.css">
+  <link rel="stylesheet" href="files/photo-booth/companions.css">
+  <link rel="stylesheet" href="files/photo-booth/memory-book.css">
+  <script defer src="files/booth-service.js"></script>
+  <script defer src="files/photo-booth/magnetic.js"></script>
+  <script defer src="files/photo-booth/turtle.js"></script>
+  <script defer src="files/photo-booth/book-navigation.js"></script>
+  <script defer src="files/photo-booth/memory-book.js"></script>
+</head>
+<body class="memory-reader">
+  <header class="reader-top">
+    <a class="back" href="booth.html">← &nbsp; Photo booth</a>
+  </header>
+  <main class="reader-layout">
+    <h1>Memory <em>book</em></h1>
+    <div class="volume-scene">
+      <img class="menu-cat" src="files/photo-booth/menu-cat.png" alt="">
+      <div class="open-volume" id="volume" aria-label="Memory book">
+        <div class="leaf left-leaf" id="left-leaf"></div>
+        <div class="leaf right-leaf" id="right-leaf"></div>
+        <div class="reader-cover" id="reader-cover" aria-hidden="true" hidden>
+          <span>✧</span><b>Memory book</b><i>✦</i>
+        </div>
+        <span class="ribbon" aria-hidden="true"></span>
+      </div>
+    </div>
+    <nav class="turn-controls" aria-label="Turn book pages" hidden>
+      <button id="previous" aria-label="Previous pages">←</button>
+      <span id="page-indicator" aria-live="polite"></span>
+      <button id="next" aria-label="Next pages">→</button>
+    </nav>
+  </main>
+  <footer class="turtle-trail" aria-hidden="true">
+    <div class="turtle-walk">
+      <svg viewBox="0 0 52 32" class="turtle" shape-rendering="crispEdges">
+        <g class="turtle-feet"><path fill="#8b4928" d="M13 23h7v5h-8v-2h1zM31 23h7v5h-8v-2h1z"/></g>
+        <path fill="#603a25" d="M3 20h6v-5h4v-5h6V7h13v3h6v5h3v3h6v-4h4v2h1v7h-3v2H9v-2H4z"/>
+        <path fill="#d77530" d="M10 17h4v-5h6V9h11v3h6v3h3v5H10z"/>
+        <path fill="#ef9c48" d="M15 15h4v-3h6v5h-6v3h-5zM27 11h4v3h4v4h-5v-3h-3z"/>
+        <path fill="#9b5129" d="M19 17h4v-4h2v7h-6v3h-4zM10 22h30v2H10z"/>
+        <g class="turtle-head"><path fill="#e98d39" d="M41 18h5v-3h4v3h1v5h-4v2h-6z"/><path fill="#30291f" d="M47 17h2v2h-2z"/></g>
+        <g class="turtle-front-foot"><path fill="#d67a32" d="M15 23h6v4h-2v2h-6v-3h2zM32 23h6v4h-3v2h-6v-3h3z"/></g>
+      </svg>
+    </div>
+  </footer>
+</body>
+</html>

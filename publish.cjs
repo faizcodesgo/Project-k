@@ -11,7 +11,7 @@ if (process.env.PROJECT_K_PRIVATE_REVIEW !== 'enabled') {
     '<!doctype html><meta charset="utf-8"><title>Private preview</title><p>Private preview is offline.</p>')
   process.exit(0)
 }
-for (const page of ['index.html', 'blocks.html', 'pages.html', 'files.html']) {
+for (const page of ['index.html', 'blocks.html', 'pages.html', 'files.html', 'booth.html', 'memory-book.html']) {
   fs.copyFileSync(path.join(__dirname, 'prototype', page), path.join(out, page))
 }
 fs.cpSync(path.join(__dirname, 'prototype', 'files'), path.join(out, 'files'), {recursive: true})

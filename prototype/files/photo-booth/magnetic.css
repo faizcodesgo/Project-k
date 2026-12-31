@@ -1,0 +1,38 @@
+.magnetic {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.magnetic::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--mag-bg);
+  border: var(--mag-border);
+  border-radius: var(--mag-radius);
+  box-shadow: var(--mag-shadow);
+  transform: translate3d(var(--mag-x,0px),var(--mag-y,0px),0) scale(var(--mag-scale,1));
+  pointer-events: none;
+}
+.magnetic-face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  transform: translate3d(var(--mag-x,0px),var(--mag-y,0px),0) scale(var(--mag-scale,1));
+  pointer-events: none;
+}
+.magnetic.is-near:not(:disabled)::after { background: #292722; box-shadow: 0 4px 12px #30271e40 }
+.magnetic.is-near:not(:disabled) { color: #f5e8cf !important }
+.album-booth.magnetic::before {
+  transform: translate3d(var(--mag-x,0px),var(--mag-y,0px),0) scale(var(--mag-scale,1));
+}
+.album-booth.magnetic.is-near::before { background: #292722 !important }
+.retake.magnetic { position: absolute }
+@media (prefers-reduced-motion: reduce) {
+  .magnetic::after, .magnetic-face, .album-booth.magnetic::before { transform: none !important }
+}

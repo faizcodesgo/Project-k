@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Photo booth · The Files</title>
+  <link rel="stylesheet" href="files/photo-booth/booth.css">
+  <link rel="stylesheet" href="files/photo-booth/motion.css">
+  <link rel="stylesheet" href="files/photo-booth/lobby-theme.css">
+  <link rel="stylesheet" href="files/photo-booth/companions.css">
+  <link rel="stylesheet" href="files/photo-booth/liquid.css">
+  <link rel="stylesheet" href="files/photo-booth/magnetic.css">
+  <link rel="stylesheet" href="files/photo-booth/book-launch.css">
+  <script defer src="files/photo-booth/liquid.js"></script>
+  <script defer src="files/booth-strip.js"></script>
+  <script defer src="files/booth-service.js"></script>
+  <script defer src="files/photo-booth/motion.js"></script>
+  <script defer src="files/photo-booth/companions.js"></script>
+  <script defer src="files/photo-booth/magnetic.js"></script>
+  <script defer src="files/photo-booth/turtle.js"></script>
+  <script defer src="files/photo-booth/book-navigation.js"></script>
+  <script defer src="files/photo-booth/booth.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="back" id="return" href="files.html?return=album#album">
+      <span aria-hidden="true">←</span> The Files
+    </a>
+    <button class="sound" id="sound" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8c3 2 3 6 0 8M19 5c5 4 5 10 0 14"/></svg>
+      <span>Sound on</span>
+    </button>
+  </header>
+  <main class="scene">
+    <section class="words">
+      <div class="kicker"><span aria-hidden="true">✦</span> 4 poses · 1 song · 2 cities</div>
+      <h1 id="title">Photo <em>booth</em></h1>
+      <p id="intro">Take your half. Invite your other half to finish the strip, wherever they are.</p>
+      <div class="actions">
+        <button class="primary" id="main-action">Open camera <span aria-hidden="true">→</span></button>
+        <button class="secondary" id="stop" hidden>Stop capture</button>
+        <button class="secondary" id="invite" hidden>Copy invitation</button>
+        <button class="secondary" id="finish-return" hidden>Return to The Files <span aria-hidden="true">→</span></button>
+
+      </div>
+      <a class="book-launch" href="memory-book.html" aria-label="Open the memory book">
+        <span class="mini-volume" aria-hidden="true"><span class="mini-frame"><b>✧</b><i>Memories</i><b>✦</b></span></span>
+        <span class="book-screen-reader-label">Open the memory book</span>
+      </a>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+      <label class="invite-field" id="invite-field" hidden>Invitation link
+        <input id="invite-url" readonly>
+      </label>
+    </section>
+    <section class="stage" aria-label="Shared photo strip">
+      <div class="finder" tabindex="0" role="group" aria-label="Camera viewfinder. Drag or use arrow keys to tilt.">
+        <div class="finder-screen">
+          <div class="engraving" aria-hidden="true"></div>
+          <div class="cat-companion" aria-hidden="true"></div>
+          <video id="live" autoplay muted playsinline hidden></video>
+          <span class="finder-count" aria-hidden="true"></span>
+          <div class="finder-guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="finder-trim" aria-hidden="true"><i></i><b>✦</b><i></i></div>
+      </div>
+      <div class="paper-shadow">
+        <div class="print">
+          <div class="half-head" id="half-head"><span>Your half</span><span>Their half</span></div>
+          <div class="rows" id="rows"></div>
+          <div class="print-foot" aria-hidden="true"><i></i><b>✦</b><i></i></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <template id="cat-art">
+    <svg viewBox="0 0 40 40" shape-rendering="crispEdges">
+      <g class="cat-tail">
+        <path fill="#282722" d="M26 30h4v-2h3v-4h3v7h-3v3h-7z"/>
+        <path fill="#56666b" d="M28 31h3v-2h3v-3h1v4h-3v3h-4z"/>
+      </g>
+      <g class="cat-body">
+        <path fill="#282722" d="M6 5h3v3h3v3h10V8h3V5h3v4h2v10h-2v4h-3v3h3v7h-2v3H9v-2H6v-8h3v-4H6v-3H4V10h2z"/>
+        <path fill="#56666b" d="M7 9h2v3h3v2h10v-2h3V9h2v9h-2v4h-4v2H11v-2H8v-4H6v-6h1zM11 26h12v3h3v5H9v-5h2z"/>
+        <path fill="#b96b55" d="M7 10h2v4H7zM25 10h2v4h-2z"/>
+        <path fill="#eaddbf" d="M10 20h3v-2h7v2h4v2h-3v2h-9v-2h-2zM12 30h4v4h-5v-2h1zM20 30h3v4h-4v-2h1z"/>
+        <g class="cat-eyes" fill="#f0c678">
+          <path d="M9 16h4v3H9zM21 16h4v3h-4z"/>
+          <g class="cat-pupils" fill="#282722"><path d="M11 16h1v3h-1zM22 16h1v3h-1z"/></g>
+        </g>
+        <path fill="#ae513d" d="M16 19h3v2h-3zM9 24h15v3H9zM22 26h4v3h-2v3h-3v-4h1z"/>
+        <path fill="#282722" d="M3 19h5v1H3zM4 22h4v1H4zM26 19h5v1h-5zM26 22h4v1h-4zM9 35h7v2H9zM20 35h7v2h-7z"/>
+      </g>
+    </svg>
+  </template>
+  <footer class="turtle-trail" aria-hidden="true">
+    <div class="turtle-walk">
+      <svg viewBox="0 0 52 32" class="turtle" shape-rendering="crispEdges">
+        <g class="turtle-feet"><path fill="#8b4928" d="M13 23h7v5h-8v-2h1zM31 23h7v5h-8v-2h1z"/></g>
+        <path fill="#603a25" d="M3 20h6v-5h4v-5h6V7h13v3h6v5h3v3h6v-4h4v2h1v7h-3v2H9v-2H4z"/>
+        <path fill="#d77530" d="M10 17h4v-5h6V9h11v3h6v5h3v5H10z"/>
+        <path fill="#ef9c48" d="M15 15h4v-3h6v5h-6v3h-5zM27 11h4v3h4v5h-7v-3h-3v-3h2z"/>
+        <path fill="#9b5129" d="M19 17h7v-4h2v6h-7v3h-2zM10 22h30v2H10z"/>
+        <g class="turtle-head"><path fill="#e98d39" d="M41 18h5v-3h4v3h1v5h-4v2h-6z"/><path fill="#30291f" d="M47 17h2v2h-2z"/></g>
+        <g class="turtle-front-foot"><path fill="#d67a32" d="M15 23h6v4h-2v2h-6v-3h2zM32 23h6v4h-3v2h-6v-3h3z"/></g>
+      </svg>
+    </div>
+  </footer>
+  <audio id="song" preload="none"></audio>
+</body>
+</html>
