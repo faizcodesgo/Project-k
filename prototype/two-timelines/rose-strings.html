@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<!--
+  PULL A STRING, WAKE THE ROSE  ·  code by @arpita_techai (Instagram)
+  How to run: save this file as index.html and open it in Chrome. Nothing to install.
+  Make it yours: change the words and colours in PART 1.
+  You may use it for yourself and your loved ones. Please keep the credit and do not sell it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Pull a string</title>
+<style>
+  body   { margin: 0; overflow: hidden; background: #edb7b8 url('./assets/pink-sunset.png') center / cover no-repeat; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  canvas:focus-visible { outline: 2px solid rgba(76,48,35,.52); outline-offset: -8px; }
+  #special-action { position: fixed; z-index: 3; left: 50%; top: 0; transform: translateX(-50%); color: #4a332a; text-align: center; white-space: nowrap; font: 12px Georgia, serif; }
+  #special-action[hidden] { display: none; }
+  #special-action a, #special-action button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; touch-action: manipulation; }
+  #special-action :focus-visible { outline: 2px solid #71503d; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Twelve hanging message strings. Use the arrow keys to select one, then Enter or Space to pull it."></canvas>
+<div id="special-action" aria-live="polite" hidden></div>
+<script>
+/* ------------------------------------------------------------------
+   PART 1 · MAKE IT YOURS
+   ------------------------------------------------------------------ */
+const START  = 'pull a string';               // shown before the first pull
+const LINES  = [                              // one string for every line
+  'For finding your way into my life.',
+  "For understanding me, even when I'm difficult.",
+  'For being my favourite kind of chaos.',
+  'For listening to all my nonsense.',
+  'For making ordinary days memorable.',
+  "For supporting me in ways you probably don't realise.",
+  "For the little moments I'll always remember.",
+  'For making me laugh and lifting up my mood without even trying without even trying.',
+  'For being someone I can always appreciate.',
+  'For all the care hidden in your little gestures.',
+  'For being you, without having to be anything else.',
+  'And honestly… I\'d still choose to know you all over again.'
+];
+const FINISH = LINES[LINES.length - 1];       // shown when the rose is fully open
+const DRY  = ['#2e1a12', '#7a5138'];          // petals before: dark, light
+const RED  = ['#4d0411', '#d8344c'];          // petals after:  dark, light
+const INK  = '#4a332a';                       // words before a pull
+const GLOW = '#a81228';                       // words after a pull
+
+// Four source indices retain stable identities and reveal their configured action on release.
+const SPECIAL_BY_INDEX = new Map([
+  [1, { id: 'gift', label: 'Gift Website', kind: 'link', href: 'https://gift-for-a-person-with-zero-braince.vercel.app/', tint: '#a98252', glow: 'rgba(169,130,82,.28)' }],
+  [4, { id: 'photo-booth', label: 'Photo Booth', kind: 'link', href: '../../prototype/booth.html', tint: '#748d84', glow: 'rgba(116,141,132,.28)' }],
+  [7, { id: 'sorry', label: 'Sorry', kind: 'view', tint: '#a36d75', glow: 'rgba(163,109,117,.28)' }],
+  [10, { id: 'love-words', label: 'Flower', kind: 'view', tint: '#a98252', glow: 'rgba(169,130,82,.28)' }]
+]);
+const specialActionEl = document.getElementById('special-action');
+
+/* ------------------------------------------------------------------
+   PART 2 · THE STAGE
+   ------------------------------------------------------------------ */
+const canvas = document.getElementById('c'), pen = canvas.getContext('2d');
+const backdrop = new Image();
+backdrop.decoding = 'async';
+backdrop.src = './assets/pink-sunset.png';
+const { sin, cos, PI, hypot, abs, min, max, floor, pow } = Math;
+const clamp = (v, a = 0, b = 1) => min(b, max(a, v));
+const ease  = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const mix   = (a, b, t) => a + (b - a) * t;
+const rgb   = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const blend = (a, b, t) => { a = rgb(a); b = rgb(b); return `rgb(${a.map((v, i) => mix(v, b[i], t) | 0)})`; };
+
+let W, H, S, roseX, roseY, R;                 // screen size, scale, rose centre and size
+let strings = [], held = null, last = null;   // held: string in your hand, last: the last one let go
+let keyboardIndex = 0;
+let life = 0, bump = 0, time = 0;             // life 0 = dry, 1 = full bloom
+const GAP = 10;                               // distance between two points of a string
+
+/* ------------------------------------------------------------------
+   PART 3 · THE STRINGS
+   Each string is a row of points. Every frame a point keeps moving the
+   way it was moving, falls a little, and is then pulled back to its
+   proper distance from its neighbour. (This is called Verlet physics.)
+   ------------------------------------------------------------------ */
+function build() {
+  const d = min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * d; canvas.height = H * d; pen.setTransform(d, 0, 0, d, 0, 0);
+  S = min(W / 420, H / 780); roseX = W / 2; roseY = H * .36; R = 128 * S;
+  specialActionEl.style.top = (roseY - 155 * S) + 'px';
+
+  strings = LINES.map((text, i) => {
+    const u = i / (LINES.length - 1), side = abs(u * 2 - 1);
+    const x = roseX + (u - .5) * 250 * S, y = roseY + (70 - 44 * side * side) * S;
+    const count = floor((25 + (i * 7) % 4 - side * 3));
+    const points = Array.from({ length: count }, (_, k) =>
+      ({ x, y: y + k * GAP * S, oldX: x, oldY: y + k * GAP * S }));
+    const old = strings[i];
+    return { i, text, x, y, points, on: old ? old.on : false, colour: old && old.on ? 1 : 0, ring: 0, special: SPECIAL_BY_INDEX.get(i) || null };
+  });
+}
+
+function moveStrings(dt) {
+  for (const s of strings) {
+    const p = s.points, end = p[p.length - 1];
+    for (let k = 1; k < p.length; k++) {
+      const q = p[k], vx = (q.x - q.oldX) * .985, vy = (q.y - q.oldY) * .985;
+      q.oldX = q.x; q.oldY = q.y;
+      const wind = sin(time * 1.1 + s.i * .5 + k * .09) * 5 * S;
+      q.x += vx + wind * dt * dt * k * .3;
+      q.y += vy + 1500 * S * dt * dt;
+      // a moving hand pushes the strings it passes
+      if (hand.down && s !== held) {
+        const dx = q.x - hand.x, dy = q.y - hand.y, far = hypot(dx, dy), reach = 20 * S;
+        if (far < reach && far > .01) q.x += dx / far * (reach - far) * .5;
+      }
+    }
+    for (let round = 0; round < 14; round++) {
+      if (s === held) { end.x = hand.x; end.y = min(hand.y, s.y + p.length * GAP * S * 1.22); }
+      p[0].x = s.x; p[0].y = s.y;
+      for (let k = 1; k < p.length; k++) {
+        const a = p[k - 1], b = p[k], dx = b.x - a.x, dy = b.y - a.y, far = hypot(dx, dy) || 1;
+        const stretch = s === held ? 1.18 : 1, fix = (far - GAP * S * stretch) / far / 2;
+        a.x += dx * fix; a.y += dy * fix; b.x -= dx * fix; b.y -= dy * fix;
+      }
+    }
+    p[0].x = s.x; p[0].y = s.y;
+    if (s.on) s.colour = min(1, s.colour + dt * 2.4);   // red climbs up the string
+    s.ring *= pow(.02, dt);
+  }
+}
+
+function drawStrings() {
+  pen.textAlign = 'center'; pen.textBaseline = 'middle';
+  pen.font = `${11.5 * S}px Georgia, serif`;
+  for (const s of strings) {
+    const p = s.points, n = p.length;
+    pen.globalAlpha = held && s !== held ? .28 : 1;
+    pen.shadowColor = s.special ? s.special.glow : 'transparent';
+    pen.shadowBlur = s.special ? (s.on ? 4.8 : 2.3) * S : 0;
+    pen.shadowOffsetX = 0; pen.shadowOffsetY = 0;
+    pen.strokeStyle = s.special ? blend('#806c5a', s.special.tint, s.on ? .78 : .38) : 'rgba(90,60,45,.3)';
+    pen.lineWidth = (s.special ? 1 : .7) * S; pen.beginPath();
+    p.forEach((q, k) => k ? pen.lineTo(q.x, q.y) : pen.moveTo(q.x, q.y)); pen.stroke();
+
+    // write the words along the string, letter by letter
+    let along = GAP * S * .8, letter = 0;
+    const words = s.text + '     ', whole = (n - 1.6) * GAP * S;
+    while (along < whole) {
+      const ch = words[letter++ % words.length], wide = pen.measureText(ch).width + .5 * S;
+      const at = (along + wide / 2) / (GAP * S), k = min(n - 2, floor(at)), t = at - k, a = p[k], b = p[k + 1];
+      if (ch !== ' ') {
+        const shake = sin(time * 70 + k) * s.ring * 2.4 * S;
+        pen.save();
+        pen.translate(mix(a.x, b.x, t) + shake, mix(a.y, b.y, t));
+        pen.rotate(Math.atan2(b.y - a.y, b.x - a.x));
+        pen.fillStyle = s.special ? blend(INK, s.special.tint, s.on ? 1 : .4) : (1 - along / whole < s.colour ? GLOW : INK);
+        pen.fillText(ch, 0, 0); pen.restore();
+      }
+      along += wide;
+    }
+    const e = p[n - 1];
+    pen.fillStyle = s.special ? blend(INK, s.special.tint, s.on ? 1 : .65) : (s.on ? GLOW : INK);
+    pen.beginPath(); pen.arc(e.x, e.y, (s.special ? 4 : 3.4) * S, 0, 7); pen.fill();
+  }
+  pen.globalAlpha = 1;
+  pen.shadowBlur = 0;
+  pen.shadowColor = 'transparent';
+}
+
+/* ------------------------------------------------------------------
+   PART 4 · THE ROSE
+   34 petals, drawn from the outside to the middle. "wake" tells each
+   petal how alive it is, and the middle petals wake up first.
+   ------------------------------------------------------------------ */
+function drawRose() {
+  const N = 34;
+  pen.save(); pen.translate(roseX, roseY); pen.scale(1 + bump * .035, 1 + bump * .035);
+  for (const [turn, long] of [[2.72, 1.28], [.42, 1.28], [2.2, 1.08], [.95, 1.08], [3.35, 1.1], [-.2, 1.1]]) drawLeaf(turn, long);
+  for (let i = 0; i < N; i++) {
+    const out = 1 - i / (N - 1);                                // 1 = outside, 0 = middle
+    const wake = ease((life * 1.5 - out * .5));
+    const tired = 1 - wake, wild = sin(i * 12.9);
+    const turn = i * 2.39996 + wild * .3 * tired;
+    const dist = R * .5 * pow(out, .85) * mix(.62, 1, wake);
+    const wide = R * mix(.13, .54, pow(out, .8)) * mix(.74, 1, wake);
+    const tall = wide * mix(.8, .92, wake) * (1 + wild * .22 * tired);
+    pen.save();
+    pen.rotate(turn); pen.translate(0, -dist);
+    pen.shadowColor = 'rgba(25,4,4,.5)'; pen.shadowBlur = 9 * S; pen.shadowOffsetY = 2 * S;
+    const g = pen.createRadialGradient(0, tall * .75, wide * .1, 0, tall * .2, wide * 1.25);
+    const dark = blend(DRY[0], RED[0], wake), light = blend(DRY[1], RED[1], wake);
+    g.addColorStop(0, dark); g.addColorStop(.62, blend(DRY[0], RED[1], wake * .62)); g.addColorStop(1, light);
+    pen.fillStyle = g;
+    const c = tired * tall * .3 * wild;                         // dry petals are crooked
+    pen.beginPath(); pen.moveTo(0, tall * .9);
+    pen.bezierCurveTo(-wide * 1.05, tall * .7, -wide * 1.12, -tall * .55 + c, -wide * .42, -tall * .74);
+    pen.quadraticCurveTo(0, -tall * mix(.98, .8, wake) - c, wide * .42, -tall * .74 + c);
+    pen.bezierCurveTo(wide * 1.12, -tall * .55 - c, wide * 1.05, tall * .7, 0, tall * .9);
+    pen.fill();
+    pen.shadowColor = 'transparent';
+    pen.strokeStyle = blend(DRY[1], '#ff8f9b', wake); pen.globalAlpha = .55; pen.lineWidth = 1.1 * S; pen.stroke();
+    pen.restore();
+  }
+  pen.restore();
+}
+
+function drawLeaf(turn, long) {
+  const L = R * long * mix(.8, 1, life), w = L * .24;
+  pen.save(); pen.rotate(turn + (1 - life) * .18 * (cos(turn) > 0 ? 1 : -1));
+  const g = pen.createLinearGradient(0, -w, 0, w);
+  g.addColorStop(0, blend('#6b5a36', '#5d8a52', life)); g.addColorStop(1, blend('#3b2f1c', '#1f4a2b', life));
+  pen.shadowColor = 'rgba(60,35,15,.35)'; pen.shadowBlur = 12 * S; pen.shadowOffsetY = 6 * S;
+  pen.fillStyle = g; pen.beginPath(); pen.moveTo(L * .2, 0);
+  pen.quadraticCurveTo(L * .62, -w * 1.7, L, 0); pen.quadraticCurveTo(L * .62, w * 1.7, L * .2, 0); pen.fill();
+  pen.shadowColor = 'transparent'; pen.strokeStyle = 'rgba(255,255,230,.22)'; pen.lineWidth = S;
+  pen.beginPath(); pen.moveTo(L * .2, 0); pen.lineTo(L * .97, 0); pen.stroke(); pen.restore();
+}
+
+/* ------------------------------------------------------------------
+   PART 5 · THE SOUND
+   A small bell-string made from four sine waves. No sound files.
+   After every pull, the neighbours answer 50 milliseconds apart.
+   ------------------------------------------------------------------ */
+let audio;
+const SCALE = [0, 2, 4, 7, 9];                                  // five notes that always sound good together
+const pitch = n => 261.6 * pow(2, (SCALE[n % 5] + 12 * floor(n / 5)) / 12);
+
+function pluck(n, loud, wait = 0) {
+  if (!audio) return;
+  const t = audio.currentTime + .01 + wait;
+  for (const [times, vol, long] of [[1, 1, 1.3], [1.5, .2, .8], [2, .42, .7], [2.76, .4, .45]]) {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = pitch(n) * times;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(loud * vol * .22, t + .003);
+    g.gain.exponentialRampToValueAtTime(.0001, t + long);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + long + .05);
+  }
+}
+
+/* ------------------------------------------------------------------
+   PART 6 · YOUR HAND
+   ------------------------------------------------------------------ */
+const hand = { x: 0, y: 0, down: false };
+
+canvas.addEventListener('pointerdown', e => {
+  audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+  specialActionEl.hidden = true;
+  specialActionEl.replaceChildren();
+  hand.x = e.clientX; hand.y = e.clientY; hand.down = true;
+  let best = 46 * S;                                            // pick the closest string
+  for (const s of strings) for (const p of s.points) {
+    const far = hypot(p.x - hand.x, p.y - hand.y);
+    if (far < best) { best = far; held = s; }
+  }
+  if (held) keyboardIndex = held.i;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => { hand.x = e.clientX; hand.y = e.clientY; });
+for (const name of ['pointerup', 'pointercancel']) canvas.addEventListener(name, () => {
+  hand.down = false;
+  if (held) { letGo(held); held = null; }
+});
+
+canvas.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    keyboardIndex = (keyboardIndex + direction + strings.length) % strings.length;
+    canvas.setAttribute('aria-label', `Selected string: ${strings[keyboardIndex].text}. Press Enter or Space to pull it.`);
+    return;
+  }
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  const strand = strings[keyboardIndex];
+  if (!strand) return;
+  audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume().catch(() => {});
+  const end = strand.points.at(-1);
+  end.x += (strand.i % 2 ? 1 : -1) * 20 * S;
+  end.y += 42 * S;
+  end.oldX = end.x - (strand.i % 2 ? 8 : -8) * S;
+  end.oldY = end.y - 24 * S;
+  letGo(strand);
+  const punctuation = /[.!?…]$/.test(strand.text) ? '' : '.';
+  canvas.setAttribute('aria-label', `Released string: ${strand.text}${punctuation}${strand.special ? ` Action available: ${strand.special.label}.` : ''}`);
+});
+
+function showSpecialAction(strand) {
+  specialActionEl.replaceChildren();
+  const action = strand.special;
+  specialActionEl.hidden = !action;
+  if (!action) return;
+  const control = document.createElement(action.kind === 'link' ? 'a' : 'button');
+  if (action.kind === 'link') {
+    control.href = action.href;
+    control.target = '_blank';
+    control.rel = 'noopener noreferrer';
+    control.textContent = 'Open ' + action.label + ' ↗';
+  } else {
+    control.type = 'button';
+    control.textContent = 'Open ' + action.label;
+    control.addEventListener('click', () => {
+      window.parent.postMessage({ type: 'two-timelines:rose-action', action: action.id }, window.location.origin);
+    }, { once: true });
+  }
+  specialActionEl.append(control);
+}
+
+function letGo(s) {
+  s.on = true; s.ring = 1; bump = 1; last = s;
+  showSpecialAction(s);
+  pluck(s.i + 2, .8);
+  for (let k = 1; k <= 3; k++) pluck(max(0, s.i + 2 - k), .32 - k * .06, .05 * k + .04);
+}
+
+/* ------------------------------------------------------------------
+   PART 7 · EVERY FRAME
+   ------------------------------------------------------------------ */
+function drawWords() {
+  const all = strings.every(s => s.on), text = held ? held.text : all ? FINISH : last ? last.text : START;
+  const maxWidth = W * .9;
+  let size = 40 * S;
+  let lines = [];
+  const lineLimit = specialActionEl.hidden ? 3 : 2;
+  while (size >= 12 * S) {
+    pen.font = `${size}px Georgia, serif`;
+    lines = wrapWords(text, maxWidth);
+    if (lines.length <= lineLimit) break;
+    size -= Math.max(1, 2 * S);
+  }
+  pen.font = `${size}px Georgia, serif`;
+  pen.textAlign = 'center'; pen.textBaseline = 'middle'; pen.fillStyle = all && !held ? GLOW : '#3a251f';
+  const lineHeight = size * 1.12;
+  const centerY = max(70 * S, roseY - 215 * S);
+  const titleBottom = centerY + (lines.length - 1) * lineHeight / 2 + size * .6;
+  if (!specialActionEl.hidden) specialActionEl.style.top = `${max(roseY - 155 * S, titleBottom + 8 * S)}px`;
+  lines.forEach((line, index) => pen.fillText(line, W / 2, centerY + (index - (lines.length - 1) / 2) * lineHeight));
+}
+
+function wrapWords(text, maxWidth) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && pen.measureText(next).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawBackdrop() {
+  pen.fillStyle = '#edb7b8';
+  pen.fillRect(0, 0, W, H);
+  if (backdrop.complete && backdrop.naturalWidth > 0) {
+    const scale = max(W / backdrop.naturalWidth, H / backdrop.naturalHeight);
+    const width = backdrop.naturalWidth * scale;
+    const height = backdrop.naturalHeight * scale;
+    pen.drawImage(backdrop, (W - width) / 2, (H - height) / 2, width, height);
+  }
+  const warmth = pen.createLinearGradient(0, 0, 0, H);
+  warmth.addColorStop(0, 'rgba(255,229,224,.06)');
+  warmth.addColorStop(.62, 'rgba(240,166,173,.07)');
+  warmth.addColorStop(1, 'rgba(91,42,57,.14)');
+  pen.fillStyle = warmth;
+  pen.fillRect(0, 0, W, H);
+}
+
+function frame(dt) {
+  time += dt;
+  moveStrings(dt);
+  life += (strings.filter(s => s.on).length / strings.length - life) * min(1, dt * 3);
+  bump *= pow(.01, dt);
+  drawBackdrop();
+  drawStrings(); drawRose(); drawWords();
+}
+
+let before = 0, frameId = 0, running = true, loopErrorLogged = false;
+function loop(now) {
+  if (!running) return;
+  try {
+    frame(clamp((now - before) / 1000, .001, .033));
+    loopErrorLogged = false;
+  } catch (error) {
+    if (!loopErrorLogged) {
+      console.error('Rose Strings frame failed; the loop will retry.', error);
+      loopErrorLogged = true;
+    }
+  }
+  before = now;
+  if (running) frameId = requestAnimationFrame(loop);
+}
+function pauseLoop() {
+  running = false;
+  if (frameId) cancelAnimationFrame(frameId);
+  frameId = 0;
+  before = 0;
+}
+function resumeLoop() {
+  if (running) return;
+  running = true;
+  before = 0;
+  frameId = requestAnimationFrame(loop);
+}
+addEventListener('message', event => {
+  if (event.source !== window.parent || event.origin !== window.location.origin) return;
+  if (event.data?.type === 'two-timelines:pause-rose') pauseLoop();
+  if (event.data?.type === 'two-timelines:resume-rose') resumeLoop();
+});
+document.addEventListener('visibilitychange', () => document.hidden ? pauseLoop() : resumeLoop());
+addEventListener('pagehide', pauseLoop, { once: true });
+addEventListener('resize', build);
+build(); frameId = requestAnimationFrame(loop);
+</script>
+</body>
+</html>

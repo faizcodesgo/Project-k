@@ -96,6 +96,7 @@ function pageMotion(dt){
    else {
     enter('room')
     if(selected===1) showFiles()
+    else if(selected===3) location.href='./two-timelines.html'
    }
   }else if(zoomPage===0&&mode==='closing')enter('menu')
  }
