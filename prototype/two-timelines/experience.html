@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#e9a8ac" />
     <link rel="icon" href="data:," />
-    <title>Two Timelines · Flower and Sorry study</title>
+    <title>Two Timelines · Flower and strings</title>
     <link rel="stylesheet" href="./study.css" />
   </head>
   <body>
@@ -15,14 +15,15 @@
       <canvas id="sorry-canvas" aria-hidden="true"></canvas>
       <button id="sorry-return" class="return-action" type="button">← Return to the rose</button>
       <button id="sorry-replay" class="replay-action" type="button">Replay</button>
+      <button id="sorry-music-toggle" class="music-action" type="button" aria-pressed="false">♪ Music</button>
       <p id="sorry-status" class="sr-only" aria-live="polite">The apology letter is ready.</p>
       <p id="sorry-error" class="error-message" role="alert" hidden></p>
     </section>
 
-    <section id="flower-view" class="experience-view flower-view" aria-label="I hateeeeee youuu flower experience" hidden>
-      <iframe id="flower-frame" title="The I hateeeeee youuu flower is forming from multilingual words." allow="autoplay; fullscreen"></iframe>
-      <button id="flower-return" class="return-action" type="button">← Return to the rose</button>
-      <p id="flower-status" class="sr-only" aria-live="polite">The I hateeeeee youuu flower is ready.</p>
+    <section id="repository-view" class="experience-view repository-view" aria-label="Linked repository experience" hidden>
+      <iframe id="repository-frame" title="Linked Project K experience" allow="autoplay; fullscreen"></iframe>
+      <button id="repository-return" class="return-action" type="button">← Return to the strings</button>
+      <p id="repository-status" class="sr-only" aria-live="polite"></p>
     </section>
 
     <p id="stage-status" class="sr-only" aria-live="polite"></p>

@@ -86,16 +86,16 @@ function drawEnvelope(context, now) {
   context.fillStyle = "#e1a8ff";
   context.fill();
 
-  context.font = "bold 145px Arial, Helvetica, sans-serif";
+  context.font = "bold 110px Arial, Helvetica, sans-serif";
   context.textAlign = "center";
   context.textBaseline = "middle";
   const labelY = y + height - 85;
   context.fillStyle = "#0a0414";
   for (const offsetX of [-6, 0, 6]) {
-    for (const offsetY of [-6, 0, 6]) context.fillText("FOR YOU", x + width / 2 + offsetX, labelY + offsetY);
+    for (const offsetY of [-6, 0, 6]) context.fillText("I'M SORRY", x + width / 2 + offsetX, labelY + offsetY);
   }
   context.fillStyle = COLORS.cream;
-  context.fillText("FOR YOU", x + width / 2, labelY);
+  context.fillText("I'M SORRY", x + width / 2, labelY);
   context.restore();
 }
 
@@ -328,9 +328,14 @@ export function createSorryTeddy(canvas, { onPhase = () => {} } = {}) {
 
   function makeRows() {
     const random = makeRandom(0x5eed7edd);
-    return Array.from({ length: ROWS }, () => {
+    const firstEnvelopeRow = Math.floor(230 / CELL_HEIGHT) - 1;
+    const finalEnglishRow = Math.ceil((230 + 130) / CELL_HEIGHT);
+    return Array.from({ length: ROWS }, (_, row) => {
       let line = "";
-      while (line.length < 400) line += `${SORRY[Math.floor(random() * SORRY.length)]} · `;
+      const phrase = row >= firstEnvelopeRow && row < finalEnglishRow
+        ? SORRY[0]
+        : SORRY[1 + Math.floor(random() * (SORRY.length - 1))];
+      while (line.length < 400) line += `${phrase} · `;
       const direction = random() < 0.5 ? -1 : 1;
       const rowCanvas = document.createElement("canvas");
       rowCanvas.width = Math.ceil(1800 * artScale);
@@ -638,6 +643,24 @@ export function createSorryTeddy(canvas, { onPhase = () => {} } = {}) {
       drawHeartGlow(display, time);
       display.restore();
       drawCompanionTeddy(display, time);
+    }
+    if (time < 4) {
+      const sorryReveal = ease((time - 0.22) / 0.7);
+      if (sorryReveal > 0) {
+        display.save();
+        display.globalAlpha = sorryReveal;
+        display.font = "bold 76px Georgia, 'Times New Roman', serif";
+        display.textAlign = "center";
+        display.textBaseline = "middle";
+        display.lineWidth = 8;
+        display.strokeStyle = "rgba(5, 3, 10, .78)";
+        display.strokeText("SORRY", DESIGN_SIZE / 2, 330);
+        display.shadowColor = "rgba(226, 196, 255, .55)";
+        display.shadowBlur = 18;
+        display.fillStyle = COLORS.cream;
+        display.fillText("SORRY", DESIGN_SIZE / 2, 330);
+        display.restore();
+      }
     }
     display.restore();
   }

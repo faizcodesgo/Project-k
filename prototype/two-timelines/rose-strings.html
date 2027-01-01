@@ -49,12 +49,13 @@ const RED  = ['#4d0411', '#d8344c'];          // petals after:  dark, light
 const INK  = '#4a332a';                       // words before a pull
 const GLOW = '#a81228';                       // words after a pull
 
-// Four source indices retain stable identities and reveal their configured action on release.
+// Source indices retain stable identities and reveal their configured action on release.
 const SPECIAL_BY_INDEX = new Map([
   [1, { id: 'gift', label: 'Gift Website', kind: 'link', href: 'https://gift-for-a-person-with-zero-braince.vercel.app/', tint: '#a98252', glow: 'rgba(169,130,82,.28)' }],
   [4, { id: 'photo-booth', label: 'Photo Booth', kind: 'link', href: '../../prototype/booth.html', tint: '#748d84', glow: 'rgba(116,141,132,.28)' }],
   [7, { id: 'sorry', label: 'Sorry', kind: 'view', tint: '#a36d75', glow: 'rgba(163,109,117,.28)' }],
-  [10, { id: 'love-words', label: 'Flower', kind: 'view', tint: '#a98252', glow: 'rgba(169,130,82,.28)' }]
+  [8, { id: 'one-tree-four-seasons', label: 'One Tree · Four Seasons', kind: 'view', tint: '#778b70', glow: 'rgba(119,139,112,.28)' }],
+  [9, { id: 'sakura-opening', label: 'Sakura opening', kind: 'view', tint: '#d47e9a', glow: 'rgba(212,126,154,.30)' }]
 ]);
 const specialActionEl = document.getElementById('special-action');
 

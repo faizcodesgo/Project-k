@@ -20,7 +20,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // --------------------------------------------------------------- renderer --
 let W = Math.max(1, window.innerWidth), H = Math.max(1, window.innerHeight);
-const pixelRatio = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75);
+const pixelRatio = Math.min(window.devicePixelRatio || 1, isMobile ? 0.9 : 1.75);
 const UPX = { value: pixelRatio * H };   // used to size the blossom sprites
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: isMobile ? 'low-power' : 'high-performance' });
 renderer.setPixelRatio(pixelRatio); renderer.setSize(W, H, false);
@@ -154,13 +154,13 @@ const petalTex = (() => { const c = document.createElement('canvas'); c.width = 
   const g = x.createLinearGradient(0, 48, 0, 0); g.addColorStop(0, '#d8d8d8'); g.addColorStop(1, '#ffffff'); x.fillStyle = g;
   x.beginPath(); x.moveTo(16, 46); x.bezierCurveTo(-4, 30, 2, 4, 12, 2); x.lineTo(16, 7); x.lineTo(20, 2); x.bezierCurveTo(30, 4, 36, 30, 16, 46); x.fill();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-const NP = isMobile ? 700 : 1400, petals = new THREE.InstancedMesh(new THREE.PlaneGeometry(.09, .13), new THREE.MeshBasicMaterial({ map: petalTex, transparent: true, side: THREE.DoubleSide, depthWrite: false, color: 0xffffff }), NP);
+const NP = isMobile ? 300 : 1400, petals = new THREE.InstancedMesh(new THREE.PlaneGeometry(.09, .13), new THREE.MeshBasicMaterial({ map: petalTex, transparent: true, side: THREE.DoubleSide, depthWrite: false, color: 0xffffff }), NP);
 petals.frustumCulled = false; scene.add(petals);
 for (let i = 0; i < NP; i++) petals.setColorAt(i, PINKS[(R() * PINKS.length) | 0].clone().lerp(new THREE.Color(1, 1, 1), .25));
 const PD = [...Array(NP)].map(() => { const b = BLOS[(R() * BLOS.length) | 0]; return { x: b[0], y: b[1], z: b[2], o: R() * 6, sp: .35 + R() * .45, sw: .3 + R() * .5, ph: R() * 6.28, rx: R() * 3, ry: R() * 3 }; });
 const dummy = new THREE.Object3D();
 // petals settled on the ground
-const NG = isMobile ? 1300 : 2600; { const g = new THREE.BufferGeometry(), p = new Float32Array(NG * 3), a = new Float32Array(NG);
+const NG = isMobile ? 520 : 2600; { const g = new THREE.BufferGeometry(), p = new Float32Array(NG * 3), a = new Float32Array(NG);
   for (let i = 0; i < NG; i++) { const r = Math.sqrt(R()) * 4.8, th = R() * 6.283; p[i * 3] = Math.cos(th) * r + .6; p[i * 3 + 1] = .03; p[i * 3 + 2] = Math.sin(th) * r; a[i] = R(); }
   g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('aR', new THREE.BufferAttribute(a, 1));
   var groundPetals = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: { uT: { value: 0 }, uTex: { value: petalTex }, uPx: UPX }, transparent: true, depthWrite: false,
@@ -181,20 +181,23 @@ ground.rotation.x = -Math.PI / 2; scene.add(ground);
 const ring = new THREE.Mesh(new THREE.RingGeometry(2.0, 2.04, 96), new THREE.MeshBasicMaterial({ color: 0x6dff8a, transparent: true, opacity: 0, side: THREE.DoubleSide }));
 ring.rotation.x = -Math.PI / 2; ring.position.y = .02; scene.add(ring);
 // floating dust
-const NDU = 500; { const g = new THREE.BufferGeometry(), p = new Float32Array(NDU * 3); for (let i = 0; i < NDU; i++) { p[i * 3] = (R() - .5) * 24; p[i * 3 + 1] = R() * 12; p[i * 3 + 2] = (R() - .5) * 24; }
+const NDU = isMobile ? 100 : 500; { const g = new THREE.BufferGeometry(), p = new Float32Array(NDU * 3); for (let i = 0; i < NDU; i++) { p[i * 3] = (R() - .5) * 24; p[i * 3 + 1] = R() * 12; p[i * 3 + 2] = (R() - .5) * 24; }
   g.setAttribute('position', new THREE.BufferAttribute(p, 3));
   var dust = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffd6e6, size: .035, transparent: true, opacity: .0, depthWrite: false })); scene.add(dust); }
 
 
 // ------------------------------------------------------------ post (glow) --
-const composer = new EffectComposer(renderer);
-composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(W, H);
-composer.addPass(new RenderPass(scene, cam));
-const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .7, .5, .55); composer.addPass(bloom);
-composer.addPass(new OutputPass());
+let composer = null, bloom = null;
+if (!isMobile) {
+  composer = new EffectComposer(renderer);
+  composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(W, H);
+  composer.addPass(new RenderPass(scene, cam));
+  bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .7, .5, .55); composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+}
 function resize() {
   W = Math.max(1, window.innerWidth); H = Math.max(1, window.innerHeight); cam.aspect = W / H; cam.updateProjectionMatrix();
-  renderer.setSize(W, H, false); composer.setSize(W, H); UPX.value = renderer.getPixelRatio() * H;
+  renderer.setSize(W, H, false); composer?.setSize(W, H); UPX.value = renderer.getPixelRatio() * H;
 }
 window.addEventListener('resize', resize, { signal: listeners.signal });
 
@@ -228,8 +231,8 @@ function setTime(t) {
     const vis = pa * (y > .05 ? 1 : 0) * (t > 10.2 ? 1 : 0); dummy.scale.setScalar(vis); dummy.updateMatrix(); petals.setMatrixAt(i, dummy.matrix); });
   petals.instanceMatrix.needsUpdate = true;
   groundPetals.material.uniforms.uT.value = ss(10.8, 16, t) * .9;
-  bloom.strength = lerp(.85, .55, wood) + .1 * blo - (manual ? 0 : .15 * ss(12.6, 16, t));
-  composer.render();
+  if (bloom) bloom.strength = lerp(.85, .55, wood) + .1 * blo - (manual ? 0 : .15 * ss(12.6, 16, t));
+  if (composer) composer.render(); else renderer.render(scene, cam);
   const st = t < 4.6 ? 0 : t < 7.6 ? 1 : t < 10.6 ? 2 : 3;
   stageIndicators.forEach((el, i) => { el.className = i < st ? 'done' : i === st ? 'on' : ''; });
 }
@@ -261,8 +264,8 @@ function dispose() {
   textures.forEach(texture => texture.dispose());
   materials.forEach(material => material.dispose());
 
-  composer.passes.forEach(pass => pass.dispose?.());
-  composer.dispose();
+  composer?.passes.forEach(pass => pass.dispose?.());
+  composer?.dispose();
   scene.clear();
   renderer.renderLists.dispose();
   renderer.dispose();

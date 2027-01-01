@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030405" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../sakura.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <title>Sakura · The opening bloom</title>
+  </head>
+  <body>
+    <main class="sakura-stage" id="sakura-stage" data-stage="growing" aria-label="Sakura opening bloom">
+      <canvas class="sakura-canvas" id="gl" aria-hidden="true"></canvas>
+      <header class="stage-hud stage-brand" aria-hidden="true">
+        <p class="project-name">TWO TIMELINES <span>·</span> SAKURA</p>
+        <p class="scene-name">The opening bloom</p>
+      </header>
+      <ol class="stage-hud stage-list" id="stages" aria-label="Sakura growth stages">
+        <li class="on">Skeleton</li>
+        <li>Wood</li>
+        <li>Blossoms</li>
+        <li>Petals</li>
+      </ol>
+      <p class="stage-hud stage-hint" aria-hidden="true">The introduction plays once <span>·</span> drag to look around</p>
+      <p class="sr-only" id="stage-status" aria-live="polite">The Sakura opening is beginning.</p>
+    </main>
+    <script type="module">
+      import { startSakuraIntro } from "../sakura-intro.js";
+      const stage = document.querySelector("#sakura-stage");
+      startSakuraIntro({ root: stage, onComplete: () => { stage.hidden = true; } });
+    </script>
+  </body>
+</html>
