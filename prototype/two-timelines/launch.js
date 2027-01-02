@@ -1,4 +1,4 @@
-import { startSakuraIntro } from "./sakura-intro.js";
+import { startSakuraIntro } from "./sakura-intro.js?v=two-timelines-audio-2";
 
 const sakuraStage = document.querySelector("#sakura-stage");
 const experience = document.querySelector("#timeline-experience");
@@ -31,7 +31,9 @@ function loadRoseStage() {
     roseReady = true;
     revealIfReady();
   }, { once: true, signal: lifecycle.signal });
-  frame.src = new URL("./experience.html", import.meta.url).href;
+  const nextExperience = new URL("./experience.html", import.meta.url);
+  nextExperience.searchParams.set("v", "two-timelines-audio-2");
+  frame.src = nextExperience.href;
 }
 
 function revealIfReady() {

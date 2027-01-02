@@ -1,6 +1,6 @@
-import { createSorryTeddy } from "./sorry-teddy.js";
-import { createSorryMusic } from "./sorry-music.js";
-import { createSceneMusic } from "./special-scene-music.js";
+import { createSorryTeddy } from "./sorry-teddy.js?v=two-timelines-audio-2";
+import { createSorryMusic } from "./sorry-music.js?v=two-timelines-audio-2";
+import { createSceneMusic } from "./special-scene-music.js?v=two-timelines-audio-2";
 
 const roseFrame = document.querySelector("#rose-frame");
 const sorryView = document.querySelector("#sorry-view");
@@ -16,9 +16,9 @@ const repositoryReturn = document.querySelector("#repository-return");
 const repositoryMusicButton = document.querySelector("#repository-music-toggle");
 const repositoryStatus = document.querySelector("#repository-status");
 const REPOSITORY_EXPERIENCES = {
-  "one-tree-four-seasons": { title: "One Tree · Four Seasons", src: "./experiences/one-tree-four-seasons.html", musicCue: "tree" },
-  "sakura-opening": { title: "Sakura · The opening bloom", src: "./experiences/sakura-opening.html" },
-  "love-words-flower": { title: "I hateeeeee youuu", src: "./love-words-flower.html", musicCue: "flower" },
+  "one-tree-four-seasons": { title: "One Tree · Four Seasons", src: "./experiences/one-tree-four-seasons.html?v=two-timelines-audio-2", musicCue: "tree" },
+  "sakura-opening": { title: "Sakura · The opening bloom", src: "./experiences/sakura-opening.html?v=two-timelines-audio-2" },
+  "love-words-flower": { title: "I hateeeeee youuu", src: "./love-words-flower.html?v=two-timelines-audio-2", musicCue: "flower" },
 };
 const lifecycle = new AbortController();
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");

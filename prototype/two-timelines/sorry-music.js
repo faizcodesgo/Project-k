@@ -1,7 +1,7 @@
-import { createAudioTrack } from "./audio-track.js";
+import { createAudioTrack } from "./audio-track.js?v=two-timelines-audio-2";
 
 export function createSorryMusic(button) {
-  const track = createAudioTrack("./assets/music/atlasaudio-valentines-day-647989.mp3", {
+  const track = createAudioTrack("./assets/music/atlasaudio-valentines-day-647989.mp3?v=two-timelines-audio-2", {
     volume: 0.4,
     loop: true,
   });

@@ -408,7 +408,9 @@ export function createSorryTeddy(canvas, { onPhase = () => {} } = {}) {
     const generation = workerGeneration;
     let worker;
     try {
-      worker = new Worker(new URL("./sorry-render-worker.js", import.meta.url), { type: "module" });
+      const workerUrl = new URL("./sorry-render-worker.js", import.meta.url);
+      workerUrl.searchParams.set("v", "two-timelines-audio-2");
+      worker = new Worker(workerUrl, { type: "module" });
       renderWorker = worker;
       worker.onmessage = event => {
         const message = event.data;
