@@ -1,5 +1,43 @@
+:root {
+  --tt-ink: #2b211d;
+  --tt-paper: rgba(246, 237, 222, .95);
+  --tt-gold: rgba(173, 132, 72, .68);
+  --tt-gold-focus: #745127;
+  --tt-control-shadow: 0 5px 18px rgba(7, 8, 13, .2), inset 0 1px 0 rgba(255, 255, 255, .52);
+}
 * { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #e9a8ac; }
+.project-return {
+  position: fixed;
+  z-index: 20;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--tt-gold);
+  border-radius: 999px;
+  background: var(--tt-paper);
+  box-shadow: var(--tt-control-shadow);
+  color: var(--tt-ink);
+  font: 600 12px/1 Georgia, "Times New Roman", serif;
+  letter-spacing: .035em;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 180ms cubic-bezier(.22,.72,.22,1);
+}
+.project-return__arrow { font: 18px/1 Georgia, "Times New Roman", serif; }
+.project-return:hover { transform: translateY(-1px); }
+.project-return:active { transform: scale(.98); }
+.project-return:focus-visible { outline: 2px solid var(--tt-gold-focus); outline-offset: 3px; }
+.project-return:focus:not(:focus-visible) { outline: none; }
+.project-return:visited { color: var(--tt-ink); }
+.is-leaving-project .project-return,
+.is-leaving-project .sakura-stage,
+.is-leaving-project .timeline-experience { opacity: 0; transition-duration: 320ms !important; }
 #timeline-experience[hidden] { display: none; }
 .timeline-experience { position: fixed; z-index: 4; inset: 0; overflow: hidden; background: #e9a8ac; opacity: 0; transition: opacity 900ms ease; }
 .timeline-experience.is-visible { opacity: 1; }
@@ -39,7 +77,17 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background:
   cursor: pointer;
   touch-action: manipulation;
 }
-.return-action { left: max(16px, env(safe-area-inset-left)); }
+.return-action {
+  top: max(66px, calc(env(safe-area-inset-top) + 56px));
+  left: max(14px, env(safe-area-inset-left));
+  padding: 0 14px;
+  border: 1px solid var(--tt-gold);
+  border-radius: 999px;
+  background: var(--tt-paper);
+  box-shadow: var(--tt-control-shadow);
+  color: var(--tt-ink);
+  text-shadow: none;
+}
 .replay-action { right: max(18px, env(safe-area-inset-right)); }
 .music-action {
   top: max(58px, calc(env(safe-area-inset-top) + 48px));
@@ -54,8 +102,32 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background:
   backdrop-filter: blur(8px);
 }
 .music-action[aria-pressed="true"] { border-color: rgba(255, 222, 174, .44); color: #ffe5c4; }
-.return-action:hover, .replay-action:hover, .music-action:hover { color: #fff; }
-.return-action:focus-visible, .replay-action:focus-visible, .music-action:focus-visible { outline: 1px solid #ffd68c; outline-offset: 4px; }
+.scene-music-action {
+  position: absolute;
+  z-index: 3;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid rgba(232, 200, 151, .34);
+  border-radius: 999px;
+  background: rgba(9, 10, 15, .72);
+  color: rgba(255, 242, 226, .84);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .16);
+  font: 12px/1 Georgia, "Times New Roman", serif;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .72);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 180ms cubic-bezier(.22,.72,.22,1);
+}
+.scene-music-action[aria-pressed="true"] { border-color: rgba(255, 222, 174, .62); color: #ffe5c4; }
+.scene-music-action:hover { transform: translateY(-1px); color: #fff; }
+.scene-music-action:focus-visible { outline: 1px solid #ffd68c; outline-offset: 4px; }
+.return-action:hover { color: #30231b; }
+.replay-action:hover, .music-action:hover { color: #fff; }
+.return-action:focus-visible { outline: 2px solid var(--tt-gold-focus); outline-offset: 3px; }
+.replay-action:focus-visible, .music-action:focus-visible { outline: 1px solid #ffd68c; outline-offset: 4px; }
 .error-message {
   position: absolute;
   z-index: 4;
@@ -81,4 +153,4 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background:
   white-space: nowrap;
   border: 0;
 }
-@media (prefers-reduced-motion: reduce) { .timeline-experience, #rose-frame, .sorry-view, .repository-view { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .project-return, .scene-music-action, .timeline-experience, #rose-frame, .sorry-view, .repository-view { transition: none; } }

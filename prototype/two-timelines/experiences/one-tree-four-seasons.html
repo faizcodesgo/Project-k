@@ -15,6 +15,11 @@ button{white-space:nowrap;font:600 14px system-ui,sans-serif;color:#fff;backgrou
 button:hover{background:rgba(255,255,255,.2)}
 #season{font:600 13px system-ui,sans-serif;letter-spacing:3px;opacity:.85;min-width:120px;text-align:center}
 #wm{display:none}
+@media(max-width:520px){
+  #ui{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));transform:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+  #season{grid-column:1/-1;min-width:0;text-align:center}
+  #ui button{width:100%;min-height:44px;padding:10px 8px;font-size:12px;border-radius:10px;backdrop-filter:blur(4px)}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head><body>

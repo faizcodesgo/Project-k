@@ -51,7 +51,7 @@ body {
 }
 
 .stage-brand {
-  top: max(22px, env(safe-area-inset-top));
+  top: max(74px, calc(env(safe-area-inset-top) + 62px));
   left: max(24px, env(safe-area-inset-left));
 }
 
@@ -125,7 +125,7 @@ body {
 }
 
 @media (max-width: 680px) {
-  .stage-brand { top: max(18px, env(safe-area-inset-top)); left: max(18px, env(safe-area-inset-left)); }
+  .stage-brand { top: max(70px, calc(env(safe-area-inset-top) + 58px)); left: max(18px, env(safe-area-inset-left)); }
   .stage-list {
     top: auto;
     right: auto;

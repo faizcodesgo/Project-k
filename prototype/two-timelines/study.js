@@ -1,5 +1,6 @@
 import { createSorryTeddy } from "./sorry-teddy.js";
 import { createSorryMusic } from "./sorry-music.js";
+import { createSceneMusic } from "./special-scene-music.js";
 
 const roseFrame = document.querySelector("#rose-frame");
 const sorryView = document.querySelector("#sorry-view");
@@ -12,10 +13,12 @@ const sorryError = document.querySelector("#sorry-error");
 const repositoryView = document.querySelector("#repository-view");
 const repositoryFrame = document.querySelector("#repository-frame");
 const repositoryReturn = document.querySelector("#repository-return");
+const repositoryMusicButton = document.querySelector("#repository-music-toggle");
 const repositoryStatus = document.querySelector("#repository-status");
 const REPOSITORY_EXPERIENCES = {
-  "one-tree-four-seasons": { title: "One Tree · Four Seasons", src: "./experiences/one-tree-four-seasons.html" },
+  "one-tree-four-seasons": { title: "One Tree · Four Seasons", src: "./experiences/one-tree-four-seasons.html", musicCue: "tree" },
   "sakura-opening": { title: "Sakura · The opening bloom", src: "./experiences/sakura-opening.html" },
+  "love-words-flower": { title: "I hateeeeee youuu", src: "./love-words-flower.html", musicCue: "flower" },
 };
 const lifecycle = new AbortController();
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -34,6 +37,7 @@ const sorry = createSorryTeddy(sorryCanvas, {
   },
 });
 const sorryMusic = createSorryMusic(sorryMusicButton);
+const sceneMusic = createSceneMusic(repositoryMusicButton);
 
 function sendRose(type) {
   roseFrame.contentWindow?.postMessage({ type }, location.origin);
@@ -46,6 +50,8 @@ function afterTransition(callback) {
 
 function openSorry() {
   if (disposed || activeView !== "rose") return;
+  sceneMusic.stop();
+  repositoryMusicButton.hidden = true;
   activeView = "sorry";
   sendRose("two-timelines:pause-rose");
   roseFrame.hidden = false;
@@ -73,6 +79,9 @@ function openSorry() {
 function openRepositoryExperience(id) {
   const item = REPOSITORY_EXPERIENCES[id];
   if (!item || disposed || activeView !== "rose") return;
+  sceneMusic.stop();
+  repositoryMusicButton.hidden = !item.musicCue;
+  if (item.musicCue) sceneMusic.play(item.musicCue);
   activeView = id;
   repositoryStatus.textContent = `${item.title} is opening.`;
   sendRose("two-timelines:pause-rose");
@@ -102,6 +111,8 @@ function returnToRose() {
   if (disposed || activeView === "rose" || activeView === "rose-returning") return;
   if (activeView === "sorry") sorry.stop();
   sorryMusic.stop();
+  sceneMusic.stop();
+  repositoryMusicButton.hidden = true;
   activeView = "rose-returning";
   roseFrame.hidden = false;
   roseFrame.classList.remove("is-fading");
@@ -141,6 +152,7 @@ function dispose() {
   sendRose("two-timelines:pause-rose");
   sorry.destroy();
   sorryMusic.destroy();
+  sceneMusic.destroy();
   repositoryFrame.src = "about:blank";
   lifecycle.abort();
 }

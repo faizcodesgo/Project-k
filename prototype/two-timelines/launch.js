@@ -3,6 +3,7 @@ import { startSakuraIntro } from "./sakura-intro.js";
 const sakuraStage = document.querySelector("#sakura-stage");
 const experience = document.querySelector("#timeline-experience");
 const frame = document.querySelector("#timeline-frame");
+const projectReturn = document.querySelector("#project-return");
 const lifecycle = new AbortController();
 let intro;
 let roseRequested = false;
@@ -11,6 +12,17 @@ let sakuraComplete = false;
 let completed = false;
 let revealFrame = 0;
 let removeSakuraTimer = 0;
+
+projectReturn.addEventListener("click", (event) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    location.assign(projectReturn.href);
+    return;
+  }
+  document.body.classList.add("is-leaving-project");
+  window.setTimeout(() => location.assign(projectReturn.href), 320);
+}, { signal: lifecycle.signal });
 
 function loadRoseStage() {
   if (roseRequested) return;
