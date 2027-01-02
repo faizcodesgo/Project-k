@@ -12,7 +12,7 @@ The existing adapter in `prototype/files/booth-service.js` accepts a host suppli
 
 No live Supabase project is connected by this change. Shared uploads and the book require the backend and participant identity to be configured on each page, including the new reader. A host that connects after load can call `ProjectKLiveBooth.connect(client, participantId)` on the booth and `ProjectKMemoryBook.connect(client, participantId)` on the reader. Captures stay in the current tab until the participant saves their half. Both halves must be uploaded before the completed strip appears in the book. Strip finalization currently runs in the browser and can be interrupted if both participants close their pages.
 
-The soundtrack is awaiting the supplied file. The host can provide its URL through `ProjectKBoothAudio.setSource(url)`.
+The booth plays the user-supplied `Khwabon Ki Baarish` MP3 from `prototype/files/photo-booth/music/` as a page-scoped loop at a restrained volume. It attempts playback when the booth opens. Browsers that block autoplay show the Music off/on control so the visitor can start it with a tap. Playback pauses when the page is hidden or leaves for The Files.
 
 ## Book correction
 

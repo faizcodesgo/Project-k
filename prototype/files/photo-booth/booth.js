@@ -28,7 +28,7 @@
   function setSound(enabled) {
     sound = enabled
     $('#sound').setAttribute('aria-pressed', String(sound))
-    $('#sound span:not(.magnetic-face)').textContent = sound ? 'Sound on' : 'Sound off'
+    $('#sound span:not(.magnetic-face)').textContent = sound ? 'Music on' : 'Music off'
     if (!sound) audio.pause()
   }
   function playSound() {
@@ -316,7 +316,11 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && (stream || running)) stop() })
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && (stream || running || opening)) { stop(); say('Camera closed while the page was in the background.') }
-    if (!document.hidden && session) scheduleSync()
+    if (document.hidden) audio.pause()
+    else {
+      if (sound) playSound()
+      if (session) scheduleSync()
+    }
   })
   addEventListener('pagehide', () => { leave(); unsubscribe?.(); clearInterval(poll) })
   addEventListener('pageshow', e => {
@@ -327,6 +331,8 @@
     setSource(url) {
       if (!url) return
       audio.src = url
+      audio.loop = true
+      audio.volume = 0.36
       $('#sound').hidden = false
       setSound(true); playSound()
     }
@@ -335,5 +341,5 @@
   makeCells(); draw()
   if (window.ProjectKPhotoBoothConnection?.client && window.ProjectKPhotoBoothConnection?.participantId) connect(window.ProjectKPhotoBoothConnection.client, window.ProjectKPhotoBoothConnection.participantId)
   window.ProjectKBoothIris.enter()
-  playSound()
+  window.ProjectKBoothAudio.setSource('files/photo-booth/music/predicson_music-khwabon-ki-baarish-318815.mp3')
 })()
