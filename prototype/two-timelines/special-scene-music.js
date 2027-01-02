@@ -1,4 +1,4 @@
-import { createAudioTrack } from "./audio-track.js?v=two-timelines-audio-2";
+import { createAudioTrack } from "./audio-track.js?v=two-timelines-audio-3";
 
 const BAR_SECONDS = 3.05;
 const PLUCK_TIMES = [0.08, 0.55, 1.06, 1.56, 2.08, 2.58];
@@ -15,7 +15,7 @@ const FLOWER_CUE = {
 export function createSceneMusic(button) {
   const Audio = window.AudioContext || window.webkitAudioContext;
   const listeners = new AbortController();
-  const treeTrack = createAudioTrack("./assets/music/the_mountain-violin-513168.mp3?v=two-timelines-audio-2", {
+  const treeTrack = createAudioTrack("./assets/music/the_mountain-violin-513168.mp3?v=two-timelines-audio-3", {
     volume: 0.38,
     loop: true,
   });

@@ -1,6 +1,6 @@
-import { createSorryTeddy } from "./sorry-teddy.js?v=two-timelines-audio-2";
-import { createSorryMusic } from "./sorry-music.js?v=two-timelines-audio-2";
-import { createSceneMusic } from "./special-scene-music.js?v=two-timelines-audio-2";
+import { createSorryTeddy } from "./sorry-teddy.js?v=two-timelines-audio-3";
+import { createSorryMusic } from "./sorry-music.js?v=two-timelines-audio-3";
+import { createSceneMusic } from "./special-scene-music.js?v=two-timelines-audio-3";
 
 const roseFrame = document.querySelector("#rose-frame");
 const sorryView = document.querySelector("#sorry-view");
@@ -16,9 +16,9 @@ const repositoryReturn = document.querySelector("#repository-return");
 const repositoryMusicButton = document.querySelector("#repository-music-toggle");
 const repositoryStatus = document.querySelector("#repository-status");
 const REPOSITORY_EXPERIENCES = {
-  "one-tree-four-seasons": { title: "One Tree · Four Seasons", src: "./experiences/one-tree-four-seasons.html?v=two-timelines-audio-2", musicCue: "tree" },
-  "sakura-opening": { title: "Sakura · The opening bloom", src: "./experiences/sakura-opening.html?v=two-timelines-audio-2" },
-  "love-words-flower": { title: "I hateeeeee youuu", src: "./love-words-flower.html?v=two-timelines-audio-2", musicCue: "flower" },
+  "one-tree-four-seasons": { title: "One Tree · Four Seasons", src: "./experiences/one-tree-four-seasons.html?v=two-timelines-audio-3", musicCue: "tree" },
+  "sakura-opening": { title: "Sakura · The opening bloom", src: "./experiences/sakura-opening.html?v=two-timelines-audio-3" },
+  "love-words-flower": { title: "I hateeeeee youuu", src: "./love-words-flower.html?v=two-timelines-audio-3", musicCue: "flower" },
 };
 const lifecycle = new AbortController();
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -133,8 +133,20 @@ function returnToRose() {
 function onRoseAction(event) {
   if (event.origin !== location.origin || event.source !== roseFrame.contentWindow) return;
   if (event.data?.type !== "two-timelines:rose-action") return;
-  if (event.data.action === "sorry") openSorry();
-  if (Object.hasOwn(REPOSITORY_EXPERIENCES, event.data.action)) openRepositoryExperience(event.data.action);
+  openRoseAction(event.data.action, event.source);
+}
+
+function openRoseAction(action, sourceWindow) {
+  if (sourceWindow !== roseFrame.contentWindow) return false;
+  if (action === "sorry") {
+    openSorry();
+    return true;
+  }
+  if (Object.hasOwn(REPOSITORY_EXPERIENCES, action)) {
+    openRepositoryExperience(action);
+    return true;
+  }
+  return false;
 }
 
 function onKey(event) {
@@ -150,6 +162,7 @@ function dispose() {
   disposed = true;
   clearTimeout(transitionTimer);
   sendRose("two-timelines:pause-rose");
+  delete window.openTwoTimelinesAction;
   sorry.destroy();
   sorryMusic.destroy();
   sceneMusic.destroy();
@@ -160,6 +173,7 @@ function dispose() {
 window.addEventListener("message", onRoseAction, { signal: lifecycle.signal });
 window.addEventListener("keydown", onKey, { signal: lifecycle.signal });
 window.addEventListener("pagehide", dispose, { once: true, signal: lifecycle.signal });
+window.openTwoTimelinesAction = openRoseAction;
 sorryReturn.addEventListener("click", returnToRose, { signal: lifecycle.signal });
 sorryReplay.addEventListener("click", () => {
   sorry.play();

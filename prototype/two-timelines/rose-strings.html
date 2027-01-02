@@ -305,7 +305,11 @@ function showSpecialAction(strand) {
     control.type = 'button';
     control.textContent = 'Open ' + action.label;
     control.addEventListener('click', () => {
-      window.parent.postMessage({ type: 'two-timelines:rose-action', action: action.id }, window.location.origin);
+      let opened = false;
+      try {
+        opened = window.parent.openTwoTimelinesAction?.(action.id, window) === true;
+      } catch {}
+      if (!opened) window.parent.postMessage({ type: 'two-timelines:rose-action', action: action.id }, window.location.origin);
     }, { once: true });
   }
   specialActionEl.append(control);
