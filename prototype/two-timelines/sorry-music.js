@@ -1,7 +1,7 @@
-import { createAudioTrack } from "./audio-track.js?v=two-timelines-audio-3";
+import { createAudioTrack } from "./audio-track.js?v=two-timelines-audio-4";
 
 export function createSorryMusic(button) {
-  const track = createAudioTrack("./assets/music/atlasaudio-valentines-day-647989.mp3?v=two-timelines-audio-3", {
+  const track = createAudioTrack("./assets/music/atlasaudio-valentines-day-647989.mp3?v=two-timelines-audio-4", {
     volume: 0.4,
     loop: true,
   });
@@ -19,6 +19,7 @@ export function createSorryMusic(button) {
   async function play() {
     const current = ++request;
     pending = true;
+    updateButton();
     const started = await track.play();
     if (current !== request) return false;
     pending = false;
@@ -36,10 +37,7 @@ export function createSorryMusic(button) {
     updateButton();
   }
 
-  button.addEventListener("click", () => {
-    if (playing || pending) stop();
-    else play();
-  }, { signal: listeners.signal });
+  button.addEventListener("click", () => playing ? stop() : play(), { signal: listeners.signal });
   updateButton();
 
   return {
